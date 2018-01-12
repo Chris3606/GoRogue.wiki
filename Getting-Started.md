@@ -1,4 +1,12 @@
-GoRogue is a .NET Standard library, and as such, can be used with .NET projects running on either a .NET Framework implementation (including Mono), or .NET Core.  The library is distributed as a NuGet package, so installation is exactly like that of any other NuGet package.  Instructions below outline the process for popular platforms and IDEs.
+GoRogue is a .NET Standard library, and as such, can be used with .NET projects running on either a .NET Framework implementation (including Mono), or .NET Core.  The library is distributed as a NuGet package, so installation is exactly like that of any other NuGet package.  Instructions below outline the process for popular platforms.
+
+# Platforms
+- [Windows](#windows)
+    - [.NET Framework](#net-framework)
+    - [.NET Core](#net-core)
+- [Linux](#linux)
+    - [.NET Framework](#net-framework-1)
+    - [.NET Core](#net-core-1)
 
 # Windows
 ## .NET Framework
@@ -25,7 +33,7 @@ static void Main(string[] args)
 [[images/windows_project/4_Run_Program.PNG]]
 
 ## .NET Core
-Setting GoRogue up in a .NET Core project is virtually identical to the .NET Framework instructions above, and also easiest using Visual Studio Community 2017, which can be downloaded for free [here](https://www.visualstudio.com/downloads/).  With Visual Studio installed, perform the following steps:
+Setting up GoRogue in a .NET Core project is virtually identical to the .NET Framework instructions above, and also easiest using Visual Studio Community 2017, which can be downloaded for free [here](https://www.visualstudio.com/downloads/).  With Visual Studio installed, perform the following steps:
 1. Open Visual Studio, and select **File->New->Project...**.  From templates, choose **Visual C#->Console App (.NET Core)**.  Note that any other .NET Core project type should also suffice.
 [[images/windows_project/1_Core_Create_Project.PNG]]
 2. Give the project any name and location you want, and click **Ok**.
