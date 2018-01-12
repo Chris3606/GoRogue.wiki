@@ -59,9 +59,9 @@ Once MonoDevelop is installed, perform the following steps:
 [[images/linux_project/1_Framework_Create_Project.PNG]]
 2. Give the project any name and location you want, and click **Create**.
 3. Next, we must add the NuGet package.  In the Solution view, under the project dropdown, right-click on **Packages**, and choose **Add Packages...**.
-[[images/windows_project/2_Framework_Manage_Nuget.PNG]]
+[[images/linux_project/2_Framework_Manage_Nuget.PNG]]
 4. Ensure that the **Package Source** dropdown is set to nuget.org, then search **GoRogue**.  Install the package.
-[[images/windows_project/3_Framework_Install_Nuget.PNG]]
+[[images/linux_project/3_Framework_Install_Nuget.PNG]]
 5. Replace the Main function in Program.cs with the following:
 
 ```C#
@@ -74,4 +74,4 @@ static void Main(string[] args)
 ```
 
 6. Run the project and you should see the coordinate printed out.
-[[images/windows_project/4_Framework_Run_Program.PNG]]
+[[images/linux_project/4_Framework_Run_Program.PNG]]
