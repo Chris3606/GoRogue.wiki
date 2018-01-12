@@ -110,3 +110,6 @@ static void Main(string[] args)
 
 4. Run the project with `dotnet run`.  You should see the coordinate printed out.
 [[images/linux_project/4_Core_Run_Program.PNG]]
+
+# Mac
+Mac instructions coming soon!
