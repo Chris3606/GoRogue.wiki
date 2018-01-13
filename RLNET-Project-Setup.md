@@ -3,7 +3,12 @@ Many of the explanatory documentation articles on this Wiki use the console libr
 For your convenience, a project that should compile on any .NET Framework/Mono-capable platform is provided [here](https://github.com/Chris3606/GoRogue-Demo).  However, should you wish to assemble the project yourself, instructions on how to do so are given below.
 
 # Creating the Project and Adding RLNET
-The process is virtually identical to that for installing the GoRogue NuGet package.  To install RLNET and setup the project used for the demo code on other pages on this wiki, follow the .NET Framework project setup instructions for your platform on the [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started) page, naming the project **GoRogue-Demo**. Then, perform the following steps:
+The process is virtually identical to that for installing the GoRogue NuGet package.  To install RLNET and setup the project used for the demo code on other pages on this wiki, follow the .NET Framework project setup instructions for your platform on the [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started) page, naming the project **GoRogue-Demo**. Then, perform the following steps according to platform:
+## Platforms
+- [Windows](#windows)
+- [Linux](#linux)
+- [Mac](#mac)
+
 ## Windows
 1. In Visual Studio, right-click the project in Solution Explorer, and select **Manage Nuget Packages**.
 
@@ -76,7 +81,44 @@ The process is virtually identical to that for installing the GoRogue NuGet pack
 8. Proceed with [adding test code](#adding-test-code).
 
 ## Mac
-Mac instructions coming soon!
+1. In Visual Studio, under the project dropdown, right-click on **Packages**, and choose **Add Packages...**.
+
+[[images/rlnet_setup/linux_project/1_Manage_Nuget.PNG]]
+
+2. Ensure that the **Package Source** dropdown is set to nuget.org, then search **RLNET**. Install the package.
+
+[[images/rlnet_setup/linux_project/2_Install_Nuget.PNG]]
+
+3. RLNET requires a bitmap font file, and as such we need to add one to the project.  The following image is the default font given with the RLNET Sample, and the one we will use.  Save the following image (**Right-Click->Save Image As** or similar, depending on browser) as **terminal8x8.png**.
+
+[[images/rlnet_setup/terminal8x8.png]]
+
+4. Place the font file in the root of the project directory (the same location as Program.cs).
+
+[[images/rlnet_setup/Terminal_Image.PNG]]
+
+5. RLNET will expect the font file to be in the same directory as the built executable.  Thus, we must add the font file to the project, and instruct Visual Studio to copy the font file to the output directory on build.  Right-Click the project in the solution explorer, and choose **Add->Add Files...**.
+
+[[images/rlnet_setup/linux_project/3_Add_Existing.PNG]]
+
+6. Choose the **terminal8x8.png** file in the project directory, and click **Open**.
+
+[[images/rlnet_setup/windows_project/4_Add_Terminal.PNG]]
+
+7. Right-click the **terminal8x8.png** file in the Solution Explorer, and select properties.  In the Properties window, from the **Copy to Output Directory** dropdown, choose **Copy if newer**.
+
+[[images/rlnet_setup/linux_project/5_Copy_If_Newer.PNG]]
+
+8. Finally, we will change the default namespace to GoRogue_Demo.  While not strictly required, all demonstration code on this Wiki uses **GoRogue_Demo** as the default namespace, so changing the project's to match will prevent the need to change the namespace in that code.
+    - Right-click the Project in the solution explorer, and choose **Options**.
+
+    [[images/rlnet_setup/linux_project/6_Project_Options.PNG]]
+
+    - Under **General->Main Settings**, change the text in the **Default Namespace:** field to **GoRogue_Demo**.  Press **OK**.
+
+    [[images/rlnet_setup/linux_project/7_Change_Namespace.PNG]]
+
+8. Proceed with [adding test code](#adding-test-code).
 
 # Adding Test Code
 Replace the contents of the Program.cs file with the code below.  This code is the basic RLNET setup used in the demonstrations, and serves to test that both RLNET and GoRogue are installed properly.
