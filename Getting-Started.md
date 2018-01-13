@@ -7,6 +7,7 @@ GoRogue is a .NET Standard library, and as such, can be used with .NET projects 
 - [Linux](#linux)
     - [.NET Framework](#net-framework-1)
     - [.NET Core](#net-core-1)
+- [Mac](#mac)
 
 # Windows
 ## .NET Framework
