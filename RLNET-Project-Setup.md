@@ -3,7 +3,12 @@ Many of the explanatory documentation articles on this Wiki use the console libr
 For your convenience, a project that should compile on any .NET Framework/Mono-capable platform is provided [here](https://github.com/Chris3606/GoRogue-Demo).  However, should you wish to assemble the project yourself, instructions on how to do so are given below.
 
 # Creating the Project and Adding RLNET
-The process is virtually identical to that for installing the GoRogue NuGet package.  To install RLNET and setup the project used for the demo code on other pages on this wiki, follow the .NET Framework project setup instructions for your platform on the [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started) page, naming the project **GoRogue-Demo**. Then, perform the following steps:
+The process is virtually identical to that for installing the GoRogue NuGet package.  To install RLNET and setup the project used for the demo code on other pages on this wiki, follow the .NET Framework project setup instructions for your platform on the [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started) page, naming the project **GoRogue-Demo**. Then, perform the following steps according to platform:
+## Platforms
+- [Windows](#windows)
+- [Linux](#linux)
+- [Mac](#mac)
+
 ## Windows
 1. In Visual Studio, right-click the project in Solution Explorer, and select **Manage Nuget Packages**.
 
