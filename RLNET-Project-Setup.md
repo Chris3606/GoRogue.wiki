@@ -9,8 +9,8 @@ The process is virtually identical to that for installing the GoRogue NuGet pack
 [[images/rlnet_setup/windows_project/1_Manage_Nuget.PNG]]
 2. Ensure that the **Browse** tab is selected, and that **Package Source** is set to nuget.org, then search **RLNET**. Install the package.
 [[images/rlnet_setup/windows_project/2_Install_Nuget.PNG]]
-3. RLNET requires a bitmap font file, and as such we need to add one to the project.  The following image is the default font given with the RLNET Sample, and the one we will use.  Save the following image (**Right-Click->Save Image As** or similar, depending on browser) as **terminal 8x8.png**.
-[[images/rlnet_setup/terminal_8x8.png]]
+3. RLNET requires a bitmap font file, and as such we need to add one to the project.  The following image is the default font given with the RLNET Sample, and the one we will use.  Save the following image (**Right-Click->Save Image As** or similar, depending on browser) as **terminal8x8.png**.
+[[images/rlnet_setup/terminal8x8.png]]
 4. Place the font file in the root of the project directory (the same location as Program.cs).
 [[images/rlnet_setup/Terminal_Image.PNG]]
 5. RLNET will expect the font file to be in the same directory as the built executable.  Thus, we must add the font file to the project, and instruct Visual Studio to copy the font file to the output directory on build.  Right-Click the project in the solution explorer, and choose **Add->Existing Item...**.
@@ -26,8 +26,8 @@ The process is virtually identical to that for installing the GoRogue NuGet pack
 [[images/rlnet_setup/linux_project/1_Manage_Nuget.PNG]]
 2. Ensure that the **Package Source** dropdown is set to nuget.org, then search **RLNET**. Install the package.
 [[images/rlnet_setup/linux_project/2_Install_Nuget.PNG]]
-3. RLNET requires a bitmap font file, and as such we need to add one to the project.  The following image is the default font given with the RLNET Sample, and the one we will use.  Save the following image (**Right-Click->Save Image As** or similar, depending on browser) as **terminal 8x8.png**.
-[[images/rlnet_setup/terminal_8x8.png]]
+3. RLNET requires a bitmap font file, and as such we need to add one to the project.  The following image is the default font given with the RLNET Sample, and the one we will use.  Save the following image (**Right-Click->Save Image As** or similar, depending on browser) as **terminal8x8.png**.
+[[images/rlnet_setup/terminal8x8.png]]
 4. Place the font file in the root of the project directory (the same location as Program.cs).
 [[images/rlnet_setup/Terminal_Image.PNG]]
 5. RLNET will expect the font file to be in the same directory as the built executable.  Thus, we must add the font file to the project, and instruct MonoDevelop to copy the font file to the output directory on build.  Right-Click the project in the solution explorer, and choose **Add->Add Files...**.
