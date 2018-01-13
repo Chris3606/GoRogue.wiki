@@ -8,6 +8,8 @@ GoRogue is a .NET Standard library, and as such, can be used with .NET projects 
     - [.NET Framework](#net-framework-1)
     - [.NET Core](#net-core-1)
 - [Mac](#mac)
+    - [.NET Framework](#net-framework-2)
+    - [.NET Core](#net-core-2)
 
 # Windows
 ## .NET Framework
@@ -16,7 +18,7 @@ On Windows, setup is easiest using Visual Studio Community 2017, which can be do
 
 [[images/getting_started/windows_project/1_Framework_Create_Project.PNG]]
 
-2. Give the project any name and location you want.  Although it is not required, demonstration projects on the Wiki also ensure **Create Directory For Solution** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **OK**.
+2. Give the project any name and location you want.  Although it is not required, demonstration projects on this Wiki also ensure **Create Directory For Solution** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **OK**.
 3. Next, we must add the NuGet package.  Right click on the project in the Solution explorer, and choose **Manage NuGet Packages**.
 
 [[images/getting_started/windows_project/2_Manage_Nuget.PNG]]
@@ -46,7 +48,7 @@ Setting up GoRogue in a .NET Core project is virtually identical to the .NET Fra
 
 [[images/getting_started/windows_project/1_Core_Create_Project.PNG]]
 
-2. Give the project any name and location you want.  Although it is not required, demonstration projects on the Wiki also ensure **Create Directory For Solution** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **OK**.
+2. Give the project any name and location you want.  Although it is not required, demonstration projects on this Wiki also ensure **Create Directory For Solution** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **OK**.
 3. Next, we must add the NuGet package.  Right click on the project in the Solution explorer, and choose **Manage NuGet Packages**.
 
 [[images/getting_started/windows_project/2_Manage_Nuget.PNG]]
@@ -82,7 +84,7 @@ Once MonoDevelop is installed, perform the following steps:
 
 [[images/getting_started/linux_project/1_Framework_Create_Project.PNG]]
 
-2. Give the project any name and location you want.  Although it is not required, demonstration projects on the Wiki also ensure **Create a project directory within the solution directory** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **Create**.
+2. Give the project any name and location you want.  Although it is not required, demonstration projects on this Wiki also ensure **Create a project directory within the solution directory** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **Create**.
 3. Next, we must add the NuGet package.  In the Solution view, under the project dropdown, right-click on **Packages**, and choose **Add Packages...**.
 
 [[images/getting_started/linux_project/2_Framework_Manage_Nuget.PNG]]
@@ -133,4 +135,64 @@ static void Main(string[] args)
 [[images/getting_started/linux_project/4_Core_Run_Program.PNG]]
 
 # Mac
-Mac instructions coming soon!
+On MacOS, the newest version of [Visual Studio for Mac](https://www.visualstudio.com/vs/visual-studio-mac/) has proper versions of Mono and .NET Core packaged with it, and can be used to create both project templates (with or without the XCode portion).
+
+## .NET Framework
+Once Visual Studio is installed, perform the following steps:
+1. Open Visual Studio, and select **File->New Solution...**.  From templates, choose **.NET->Console Project (C#)**.  Note that any other .NET Framework project type should also suffice.  Then, select next.
+
+[[images/getting_started/linux_project/1_Framework_Create_Project.PNG]]
+
+2. Give the project any name and location you want.  Although it is not required, demonstration projects on this Wiki also ensure **Create a project directory within the solution directory** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **Create**.
+3. Next, we must add the NuGet package.  In the Solution view, under the project dropdown, right-click on **Packages**, and choose **Add Packages...**.
+
+[[images/getting_started/linux_project/2_Framework_Manage_Nuget.PNG]]
+
+4. Ensure that the **Package Source** dropdown is set to nuget.org, then search **GoRogue**.  Install the package.
+
+[[images/getting_started/linux_project/3_Framework_Install_Nuget.PNG]]
+
+5. Replace the Main function in Program.cs with the following:
+
+```C#
+static void Main(string[] args)
+{
+    System.Console.WriteLine(GoRogue.Coord.Get(1, 2));
+    // Used to stop window from closing until a key is pressed.
+    int c = System.Console.Read();
+}
+```
+
+6. Run the project and you should see the coordinate printed out.
+
+[[images/getting_started/linux_project/4_Framework_Run_Program.PNG]]
+
+## .NET Core
+Setting up GoRogue in a .NET Core project is virtually identical to the .NET Framework instructions above, and also easiest using [Visual Studio for Mac](https://www.visualstudio.com/vs/visual-studio-mac/).  With Visual Studio installed, perform the following steps:
+1. Open Visual Studio, and select **File->New Solution...**.  From templates, choose **.NET Core->App->Console Project (C#)**.  Note that any other .NET Core project type should also suffice.  Then, select next.
+
+[[images/getting_started/mac_project/1_Core_Create_Project.PNG]]
+
+2. Give the project any name and location you want.  Although it is not required, demonstration projects on this Wiki also ensure **Create a project directory within the solution directory** is unchecked, as it will simplify the resulting file structure for single-project solutions (causing the project file to reside in the same location as the solution file, rather than a subdirectory). Click **Create**.
+3. Next, we must add the NuGet package.  In the Solution view, under the project dropdown, right-click on **Dependencies**, and choose **Add Packages...**.
+
+[[images/getting_started/mac_project/2_Core_Manage_Nuget.PNG]]
+
+4. Ensure that the **Package Source** dropdown is set to nuget.org, then search **GoRogue**.  Install the package.
+
+[[images/getting_started/linux_project/3_Framework_Install_Nuget.PNG]]
+
+5. Replace the Main function in Program.cs with the following:
+
+```C#
+static void Main(string[] args)
+{
+    System.Console.WriteLine(GoRogue.Coord.Get(1, 2));
+    // Used to stop window from closing until a key is pressed.
+    int c = System.Console.Read();
+}
+```
+
+6. Run the project and you should see the coordinate printed out.
+
+[[images/getting_started/linux_project/4_Framework_Run_Program.PNG]]
