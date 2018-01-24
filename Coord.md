@@ -1,5 +1,5 @@
 # Overview
-The Coord and Direction classes pair to provide a convenient system for dealing with grid positions.
+The Coord class, along with [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction), provides a convenient system for dealing with grid positions.
 
 # Creating a Coord
 Coord instances cannot be created using a constructor and instances cannot be modified -- instead, call the Get function:
@@ -90,7 +90,7 @@ System.Console.WriteLine(myDictionaryOfCoords[c1]); // Prints 1
 ```
 
 # Translating Coords to 1D-Array Indices
-When a 1D array or index representing 2D space is necessary (which is performed because it often results in better performance), Coord provides a convenient set of functions to translate Coords to 1D indices and back.  The ToIndex function takes the width of the array, and produces the 1-dimensional array index representing that location:
+When a 1D array or index representing 2D space is necessary (which is performed because it often results in better performance), Coord provides a convenient set of functions to translate Coords to 1D indices and back.  The ToIndex function takes the width of the array, and produces the 1-dimensional array index representing that location.  For convenience, a static function is also provided to allow retrieval of such an index without a Coord index:
 
 ```C#
 int width2D = 5;
@@ -102,11 +102,94 @@ bool[] myArray = new bool[width2D * height2D];
 
 // Index in the 1D array above representing the location c1
 int indexForCoord = c1.ToIndex(width2D);
+// Another way to get the same index, just without using a Coord instance
+int indexForCoord2 = Coord.ToIndex(1, 2, width2D);
+System.Console.WriteLine(indexForCoord == indexForCoord2); // Prints true
+
 myArray[indexForCoord] = true;
 System.Console.WriteLine(myArray[indexForCoord]); // Prints true
 ```
 
-// TODO: Discuss overloads and converting back
+Various functions are also provided to extract the Coord, or x and y values individually, from an index:
+
+```C#
+readonly int WIDTH = 5;
+readonly int HEIGHT = 4;
+
+// Get 1D index for (1, 2), assuming 2D width of WIDTH
+int indexForPosition = Coord.ToIndex(1, 2, WIDTH);
+
+// Get Coord for index, assuming it was created using width WIDTH
+Coord c1 = Coord.ToCoord(indexForPosition, WIDTH);
+System.Console.WriteLine(c1); // Prints (1, 2)
+
+// Get only the x-value of Coord represented by the index
+int xValue = Coord.ToXValue(indexForPosition, WIDTH);
+// Get only the y-value of Coord represented by the index
+int yValue = Coord.ToYValue(indexForPosition, WIDTH);
+System.Console.WriteLine(yValue); // Prints 2
+```
 
 # Utility
-TODO: Discuss Midpoint, EuclidianDistanceMagnitude, BearingOfLine, (Cardinal)PositionsOnLine...
+The Coord also offers a number of utility functions to assist with common distance-related functions.
+
+## Calculating Midpoint
+The Midpoint function implements the midpoint calculation, rounding the x and y values of the resulting point to the nearest integer:
+
+```C#
+Coord c1 = Coord.Get(1, 2);
+Coord c2 = Coord.Get(4, 5);
+
+Coord midpoint = Coord.Midpoint(c1, c2);
+System.Console.WriteLine(midpoint); // Prints (3, 4)
+```
+
+## Comparing Euclidean Distances Quickly
+The EuclideanDistanceMagnitude function is useful when comparing Euclidean distances.  Given two positions, instead of producing standard Euclidean distance, i.e. `sqrt((x2 - x1)^2 + (y2 - y1)^2)`, it instead produces simply `(x2 - x1)^2 + (y2 - y1)^2`.  This is exactly the Euclidean distance formula, but without the square root.  The square root is relatively time-expensive to compute, and does not change magnitude differential.  Thus, when one is simply comparing two distances (i.e. is the distance between points P1 and P2 greater than the distance between P3 and P4?), the square root is unnecessary, and as such using this function will produce the same result but in less time:
+
+```C#
+Coord c1 = Coord.Get(1, 2);
+Coord c2 = Coord.Get(6, 2);
+
+// Distance between c3 and c4 is greater than the distance between c1 and c2
+Coord c3 = Coord.Get(5, 7);
+Coord c4 = Coord.Get(15, 7)
+
+// See Distance documentation for details on usage -- simply produces the actual
+// Euclidean distance between the specified points
+int euclideanDist1 = Distance.Euclidean.DistanceBetween(c1, c2);
+int euclideanDist2 = Distance.Euclidean.DistanceBetween(c3, c4);
+
+// Calculate result from EuclideanDistanceMagnitude
+int euclideanDistMag1 = Coord.EuclideanDistanceMagnitude(c1, c2);
+int euclideanDistMag2 = Coord.EuclideanDistanceMagnitude(c3, c4);
+
+// The values calculated are different...
+System.Console.WriteLine("Distance: " + euclideanDist1 + ", " + euclideanDist2);
+System.Console.WriteLine("DistanceMagnitude: " + euclideanDistMag1 + ", " + euclideanDistMag2);
+
+bool distGreater = euclideanDist2 > euclideanDist1;
+bool distMagGreater = euclideanDistMag2 > euclideanDistMag1;
+
+// However, the relative magnitude is the same -- euclideanDistMag2 is still greater
+// than euclideanDistMag1, since euclideanDist2 > euclideanDist1.
+System.Console.WriteLine("Dist c2 > Dist c1: " + distGreater);
+System.Console.WriteLine("Dist Mag c2 > Dist Mag c1: " + distMagGreater);
+```
+
+## Degree Bearing of a Line
+The BearingOfLine function produces a heading in degrees that represents the bearing of a line drawn between two points specified:
+```C#
+// The heading of a line between these two points is 90 degrees
+Coord c1 = Coord.Get(0, 0);
+Coord c2 = Coord.Get(5, 0);
+
+double headingOfLine = Coord.BearingOfLine(c1, c2);
+System.Console.WriteLine(headingOfLine); // Prints 90.0
+```
+
+## Determining Positions on a Given Line
+GoRogue's Coord.PositionsOnLine function is simply an implementation of Brensham's line-drawing algorithm, and returns all coordinates on a direct line between two points.  This is by far the more common algorithm used when compared to Coord.CardinalPositionsOnLine. Coord.CardinalPositionsOnLine is theoretically similar, however all of the adjacent points
+must lie within one cardinal direction of movement from one another.  The following diagrams outline the difference in results between the two.  Both diagrams highlight the coordinates found by each function on a line between (0, 0) and (3, 5): (To Be Continued!)
+
+TODO: Discuss (Cardinal)PositionsOnLine, and YIncreasesUpwards (separate section)...
