@@ -2,7 +2,7 @@
 The Coord class, along with [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction), provides a convenient system for dealing with grid positions.
 
 # Code Examples
-Code examples in this section show only code in the main function.  The code provided assumes that the following "using" statements are at the top of the code file:
+Code examples in this section show only code in the Main function.  The code provided assumes that the following "using" statements are at the top of the code file:
 
 ```C#
 using GoRogue;
