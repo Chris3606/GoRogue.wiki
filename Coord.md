@@ -1,6 +1,14 @@
 # Overview
 The Coord class, along with [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction), provides a convenient system for dealing with grid positions.
 
+# Code Examples
+Code examples in this section show only code in the main function.  The code provided assumes that the following "using" statements are at the top of the code file:
+
+```C#
+using GoRogue;
+using System.Collections.Generic;
+```
+
 # Creating a Coord
 Coord instances cannot be created using a constructor and instances cannot be modified -- instead, call the Get function:
 
@@ -178,7 +186,6 @@ System.Console.WriteLine("Dist Mag c2 > Dist Mag c1: " + distMagGreater);
 ```
 
 ## Determining Positions on a Given Line
-GoRogue's Coord.PositionsOnLine function is simply an implementation of Brensham's line-drawing algorithm, and returns all coordinates on a direct line between two points.  This is by far the more common algorithm used when compared to Coord.CardinalPositionsOnLine. Coord.CardinalPositionsOnLine is theoretically similar, however all of the adjacent points
-must lie within one cardinal direction of movement from one another.  The following diagrams outline the difference in results between the two.  Both diagrams highlight the coordinates found by each function on a line between (0, 0) and (3, 5): (To Be Continued!)
+GoRogue's Coord.PositionsOnLine function is simply an implementation of Brensham's line-drawing algorithm, and returns all coordinates on a direct line between two points.
 
-TODO: Discuss (Cardinal)PositionsOnLine, and YIncreasesUpwards (separate section)...
+Coord.CardinalPositionsOnLine is theoretically similar, however all of the adjacent points must lie within one cardinal direction of movement from one another.  It is advised not to use Coord.CardinalPositionsOnLine currently, as there is a much better way to accomplish what it does, and enhanced line-drawing functionality is on the horizon.
