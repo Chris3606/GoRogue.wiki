@@ -177,17 +177,6 @@ System.Console.WriteLine("Dist c2 > Dist c1: " + distGreater);
 System.Console.WriteLine("Dist Mag c2 > Dist Mag c1: " + distMagGreater);
 ```
 
-## Degree Bearing of a Line
-The BearingOfLine function produces a heading in degrees that represents the bearing of a line drawn between two points specified:
-```C#
-// The heading of a line between these two points is 90 degrees
-Coord c1 = Coord.Get(0, 0);
-Coord c2 = Coord.Get(5, 0);
-
-double headingOfLine = Coord.BearingOfLine(c1, c2);
-System.Console.WriteLine(headingOfLine); // Prints 90.0
-```
-
 ## Determining Positions on a Given Line
 GoRogue's Coord.PositionsOnLine function is simply an implementation of Brensham's line-drawing algorithm, and returns all coordinates on a direct line between two points.  This is by far the more common algorithm used when compared to Coord.CardinalPositionsOnLine. Coord.CardinalPositionsOnLine is theoretically similar, however all of the adjacent points
 must lie within one cardinal direction of movement from one another.  The following diagrams outline the difference in results between the two.  Both diagrams highlight the coordinates found by each function on a line between (0, 0) and (3, 5): (To Be Continued!)
