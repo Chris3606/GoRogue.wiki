@@ -1,6 +1,20 @@
 # Overview
 The Coord class, along with [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction), provides a convenient system for dealing with grid positions.
 
+## Table of Contents
+- [Overview](#overview)
+- [Code Examples](#code-examples)
+- [Creating a Coord](#creating-a-coord)
+    - [Why the Get Function?](#why-the-get-function)
+- [Operations on Coords](#operations-on-coords)
+- [Hashing Support](#hashing-support)
+- [Translating Coords to 1D-Array Indices](#translating-coords-to-1d-array-indices)
+- [Utility](#utility)
+    - [Calculating Midpoint](#calculating-midpoint)
+    - [Comparing Euclidean Distances Quickly](#comparing-euclidean-distances-quickly)
+    - [Determining Positions on a Given Line](#determining-positions-on-a-given-line)
+
+
 # Code Examples
 Code examples in this section show only code in the Main function.  The code provided assumes that the following "using" statements are at the top of the code file:
 
@@ -28,7 +42,7 @@ c1 = c1.Translate(1, 2);
 System.Console.WriteLine(c1); // Prints (3, 7)
 ```
 
-## Why the Get function?
+## Why the Get Function?
 Why force the use of read-only coordinates and a Get function, compared to a constructor?  Simply put, because in garbage-collected languages such as C#, memory allocation is expensive.  In an algorithm where Coords are instantiated often, this can produce substantially slower code just because of memory allocations.  While making Coord a C# struct would solve this problem, structs are non-nullable (value-types) and thus can produce odd interactions that can complicate code.
 
 Instead, to solve the problem of expensive memory allocations, the Coord class has a pre-allocated pool of Coord instances representing each position from (-3, -3) to (255, 255) (coordinates most commonly used in 2D games).  If the coordinate requested is within this range, the Get function returns the pre-allocated instance (avoiding memory allocation).  Otherwise, it returns a new instance.  Thus, retrieving Coords in the specified range is much faster than it could otherwise be.
