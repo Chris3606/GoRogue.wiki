@@ -1,8 +1,7 @@
-# Overview
 The Coord class, along with [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction), provides a convenient system for dealing with grid positions.
 
 ## Table of Contents
-- [Overview](#overview)
+- [Coord](#coord)
 - [Code Examples](#code-examples)
 - [Creating a Coord](#creating-a-coord)
     - [Why the Get Function?](#why-the-get-function)
