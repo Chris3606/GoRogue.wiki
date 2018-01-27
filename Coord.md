@@ -10,7 +10,6 @@ The Coord class, along with [Direction](https://github.com/Chris3606/GoRogue/wik
 - [Utility](#utility)
     - [Calculating Midpoint](#calculating-midpoint)
     - [Comparing Euclidean Distances Quickly](#comparing-euclidean-distances-quickly)
-    - [Determining Positions on a Given Line](#determining-positions-on-a-given-line)
 
 
 # Code Examples
