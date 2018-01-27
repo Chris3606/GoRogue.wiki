@@ -196,8 +196,3 @@ bool distMagGreater = euclideanDistMag2 > euclideanDistMag1;
 System.Console.WriteLine("Dist c2 > Dist c1: " + distGreater);
 System.Console.WriteLine("Dist Mag c2 > Dist Mag c1: " + distMagGreater);
 ```
-
-## Determining Positions on a Given Line
-GoRogue's Coord.PositionsOnLine function is simply an implementation of Brensham's line-drawing algorithm, and returns all coordinates on a direct line between two points.
-
-Coord.CardinalPositionsOnLine is theoretically similar, however all of the adjacent points must lie within one cardinal direction of movement from one another.  It is advised not to use Coord.CardinalPositionsOnLine currently, as there is a much better way to accomplish what it does, and enhanced line-drawing functionality is on the horizon.
