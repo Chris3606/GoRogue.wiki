@@ -40,7 +40,7 @@ System.Console.WriteLine(c1); // Prints (3, 7)
 ```
 
 ## Why the Get Function?
-Why force the use of read-only coordinates and a Get function, compared to a constructor?  Simply put, because in garbage-collected languages such as C#, memory allocation is expensive.  In an algorithm where Coords are instantiated often, this can produce substantially slower code just because of memory allocations.  While making Coord a C# struct would solve this problem, structs are non-nullable (value-types) and thus can produce odd interactions that can complicate code.
+Why force the use of read-only coordinates and a Get function, compared to a constructor?  Simply put, because in garbage-collected languages such as C#, memory allocation is expensive.  In an algorithm where Coords are instantiated often, this can produce substantially slower code just due to allocation/deallocation overhead.  While making Coord a C# struct would solve this problem, structs are non-nullable (value-types) and thus can produce odd interactions that can complicate code.
 
 Instead, to solve the problem of expensive memory allocations, the Coord class has a pre-allocated pool of Coord instances representing each position from (-3, -3) to (255, 255) (coordinates most commonly used in 2D games).  If the coordinate requested is within this range, the Get function returns the pre-allocated instance (avoiding memory allocation).  Otherwise, it returns a new instance.  Thus, retrieving Coords in the specified range is much faster than it could otherwise be.
 
@@ -54,7 +54,7 @@ Coord c1 = Coord.Get(2, 5);
 Coord c2 = Coord.Get(4, 1);
 
 System.Console.WriteLine(c1 + c2); // Prints (6, 6)
-System.Console.WriteLine(c2 - c1); // Prints (2, 4)
+System.Console.WriteLine(c2 - c1); // Prints (2, -4)
 ```
 
 Or, Coords can have constants added to/subtracted from them:
