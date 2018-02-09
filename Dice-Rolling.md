@@ -24,16 +24,17 @@ IRandom customRNG = new DotNetRandom();
 // Rolls 2d6 and adds 3 to the sum of the result.  We also specify a custom RNG to use
 // for rolling:
 int result3 = Dice.Roll("2d6+3", customRNG);
-System.Console.WriteLine("Rolling 2d6x3 with custom RNG: " + result3);
+System.Console.WriteLine("Rolling 2d6+3 with custom RNG: " + result3);
 
-// We can also do multiplication and division in the expression
+// We can also do multiplication and (SOON) division in the expression
 
-// Rolls 2d6, multiplies the sum by 3, adds 2, and returns the result
-int result4 = Dice.Roll("2d6x3+2");
-System.Console.WriteLine("Rolling 2d6x3+2: " + result4);
-// Rolls 2d6, divides the sum by 3, subtracts 2, and returns the result 
-int result5 = Dice.Roll("2d6/3-2");
-System.Console.WriteLine("Rolling 2d6/3-2: " + result5);
+// Rolls 2d6, adds 2, multiplies that result by 3, and returns the result
+int result4 = Dice.Roll("(2d6+2)*3");
+System.Console.WriteLine("Rolling (2d6+2)*3: " + result4);
+// Rolls 2d6,subtracts 2, divides that result by 3, and returns the result
+// This division operation is not currently supported -- see issue #9
+// int result5 = Dice.Roll("(2d6-2)/3");
+System.Console.WriteLine("Rolling (2d6-2)/3: " + result5);
 
 // GoRogue also supports "keep" expressions
 
