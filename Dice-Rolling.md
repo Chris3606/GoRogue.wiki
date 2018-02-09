@@ -17,13 +17,17 @@ int result = Dice.Roll("1d6");
 // Also rolls 1 6-sided die; we can omit the number of dice to roll if it should be 1.
 int result2 = Dice.Roll("d6");
 
-IRandom customRNG = new DotNetRandom(); // Custom RNG; see Random Number Generation docs for usage details
+// Custom RNG; see Random Number Generation docs for usage details
+IRandom customRNG = new DotNetRandom(); 
 // Rolls 2d6 and adds 3 to the sum of the result.  We also specify a custom RNG to use for rolling:
 int result3 = Dice.Roll("2d6+3", customRNG);
 
 // We can also do multiplication and division in the expression
-int result4 = Dice.Roll("2d6x3+2); // Rolls 2d6, multiplies the sum by 3, adds 2, and returns the result
-int result5 = Dice.Roll("2d6/3-2); // Rolls 2d6, divides the sum by 3, subtracts 2, and returns the result
+
+// Rolls 2d6, multiplies the sum by 3, adds 2, and returns the result
+int result4 = Dice.Roll("2d6x3+2);
+// Rolls 2d6, divides the sum by 3, subtracts 2, and returns the result 
+int result5 = Dice.Roll("2d6/3-2);
 
 // GoRogue also supports "keep" expressions
 int result5 = Dice.Roll("3d6k2"); // Rolls 3 d6, adds only the highest 2 together, and returns the result
