@@ -58,7 +58,7 @@ System.Console.WriteLine("result1 result: " + result1.Value);
 System.Console.WriteLine("result2 result: " + result2.Value);
 ```
 
-Note that the return type of the Roll function is a DiceResult instance, rather than an int.  The DiceResult's Value property can be used to access the result of the roll, as demonstrated above.  This type is discussed in more detail [below](#diceresult).
+Note that the return type of the Roll function is a DiceResult instance, rather than an int.  The DiceResult's Value property can be used to access the result of the roll, as demonstrated above.  This type is discussed in more detail [below](#diceresult-term-results).
 
 For convenience, DiceExpression also provides MaxRoll and MinRoll functions that allow retrieval of the maximum possible and minimum possible values that could be rolled, respectively:
 
