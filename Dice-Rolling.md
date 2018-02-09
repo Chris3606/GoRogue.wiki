@@ -29,10 +29,10 @@ System.Console.WriteLine("Rolling 2d6x3 with custom RNG: " + result3);
 // We can also do multiplication and division in the expression
 
 // Rolls 2d6, multiplies the sum by 3, adds 2, and returns the result
-int result4 = Dice.Roll("2d6x3+2);
+int result4 = Dice.Roll("2d6x3+2");
 System.Console.WriteLine("Rolling 2d6x3+2: " + result4);
 // Rolls 2d6, divides the sum by 3, subtracts 2, and returns the result 
-int result5 = Dice.Roll("2d6/3-2);
+int result5 = Dice.Roll("2d6/3-2");
 System.Console.WriteLine("Rolling 2d6/3-2: " + result5);
 
 // GoRogue also supports "keep" expressions
