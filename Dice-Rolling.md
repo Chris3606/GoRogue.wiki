@@ -19,7 +19,8 @@ int result2 = Dice.Roll("d6");
 
 // Custom RNG; see Random Number Generation docs for usage details
 IRandom customRNG = new DotNetRandom(); 
-// Rolls 2d6 and adds 3 to the sum of the result.  We also specify a custom RNG to use for rolling:
+// Rolls 2d6 and adds 3 to the sum of the result.  We also specify a custom RNG to use
+// for rolling:
 int result3 = Dice.Roll("2d6+3", customRNG);
 
 // We can also do multiplication and division in the expression
@@ -30,7 +31,9 @@ int result4 = Dice.Roll("2d6x3+2);
 int result5 = Dice.Roll("2d6/3-2);
 
 // GoRogue also supports "keep" expressions
-int result5 = Dice.Roll("3d6k2"); // Rolls 3 d6, adds only the highest 2 together, and returns the result
+
+// Rolls 3 d6, adds only the highest 2 together, and returns the result
+int result5 = Dice.Roll("3d6k2"); 
 ```
 
 See general information on [Dice Notation syntax](https://en.wikipedia.org/wiki/Dice_notation) for details.
@@ -41,7 +44,8 @@ In the case where a single or similar dice expressions are used multiple times, 
 ```C#
 DiceExpression expr = Dice.Parse("2d6+2");
 
-// Note the return type of the Roll function is not int, but DiceResult.  This type is discussed below.
+// Note the return type of the Roll function is not int, but DiceResult.  This type
+// is discussed below.
 DiceResult result1 = Dice.Roll(); // Rolls 2d6+2 with the default RNG
 IRandom rng = new DotNetRandom();
 DiceResult result2 = Dice.Roll(rng); // Rolls 2d6+2, using the RNG specified.
@@ -74,7 +78,8 @@ DiceExpression expr1 = Dice.Parse("2d6+2");
 DiceExpression expr2 = expr1.Dice(2, 4);
 // Adds 3*2d4 to the original expression; expr2 now rolls (2d6+2)+(3*2d4)
 expr2 = expr1.Dice(2, 4, 3);
-// Adds 1*4d4k3, eg. simply 4d4k3, to the original expression; expr2 now rolls (2d6+2)+(4d4k3)
+// Adds 1*4d4k3, eg. simply 4d4k3, to the original expression; expr2 now
+// rolls (2d6+2)+(4d4k3)
 expr2 = expr1.Dice(2, 4, 1, 3) 
 ```
 
