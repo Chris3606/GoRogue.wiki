@@ -34,7 +34,7 @@ System.Console.WriteLine("Rolling (2d6+2)*3: " + result4);
 // Rolls 2d6,subtracts 2, divides that result by 3, and returns the result
 // This division operation is not currently supported -- see issue #9
 // int result5 = Dice.Roll("(2d6-2)/3");
-System.Console.WriteLine("Rolling (2d6-2)/3: " + result5);
+// System.Console.WriteLine("Rolling (2d6-2)/3: " + result5);
 
 // GoRogue also supports "keep" expressions
 
