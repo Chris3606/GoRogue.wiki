@@ -41,7 +41,8 @@ int result5 = Dice.Roll("(2d6-2)/3");
 int result6 = Dice.Roll("3d6k2");
 System.Console.WriteLine("Rolling 3d6k2: " + result6);
 
-// This version of dice notation also supports parenthesized dice expressions, allowing for very complex dice expressions
+// This version of dice notation also supports parenthesized dice expressions, allowing
+// for very complex dice expressions
 
 // Rolls 1d12, adds 4.  Then, rolls a dice whose number of sides is equal
 // to the result of the first roll, and adds 3, and returns the result.
