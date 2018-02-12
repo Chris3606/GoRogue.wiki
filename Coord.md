@@ -7,6 +7,10 @@ The Coord class, along with [Direction](https://github.com/Chris3606/GoRogue/wik
 - [Operations on Coords](#operations-on-coords)
 - [Hashing Support](#hashing-support)
 - [Getting Neighboring Locations](#getting-neighboring-locations)
+    - [Order of Returned Values](#order-of-returned-values)
+    - [Neighbors Functions](#neighbors-functions)
+    - [AllNeighbors Functions](#allneighbors-functions)
+    - [CardinalNeighbors Functions](#cardinalneighbors-functions)
 - [Translating Coords to 1D-Array Indices](#translating-coords-to-1d-array-indices)
 - [Utility](#utility)
     - [Calculating Midpoint](#calculating-midpoint)
@@ -118,7 +122,8 @@ The Coord class offers numerous functions to get the neighboring locations (adja
 The order in which the functions return values are defined in terms of Directions.  For example, if a function is specified as returning neighbors in order UP, DOWN, LEFT, RIGHT, this indicates that the first Coord returned is the location for the neighbor in the Direction.UP direction, the second is the location for the neighbor in the Direction.DOWN direction, and so forth.  Thus, note that the exact order of returned coordinates of a given location is dependant upon the setting of the Direction.YIncreasesUpwards flag (since it changes whether Direction.UP and Direction.DOWN have a positive or negative y-component).  See [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction) documentation for details on the Direction.YIncreasesUpwards flag and its effects.
 
 ## Neighbors Functions
-The Neighbors function returns all neighboring locations:
+The Neighbors function returns all neighboring locations.  They are effectively a combination of the [AllNeighbors Functions](#allneighbors-functions) and [CardinalNeighbors Functions](#cardinalneighbors-functions) discussed below, where the Distance or Radius instance passed in acts as a selector to determine which function is used:
+
 ```C#
 Coord start = Coord.Get(5, 10);
 
@@ -179,7 +184,7 @@ foreach (Coord neighbor in Coord.NeighborsCounterClockwise(start, Distance.MANHA
     System.Console.Write(neighbor + ",");
 ```
 
-## The AllNeighbors Functions
+## AllNeighbors Functions
 The AllNeighbors, AllNeighborsClockwise, and AllNeighborsCounterClockwise functions are the same as the Neighbors, NeighborsClockwise, and NeighborsCounterClockwise functions, except that they do not take a distance calculation to determine adjacency.  Instead, they simply return all 8 neighbors:
 
 ```C#
@@ -204,7 +209,7 @@ foreach (Coord neighbor in Coord.AllNeighborsCounterClockwise(start, LEFT))
 System.Console.WriteLine();
 ```
 
-## The CardinalNeighbors Functions
+## CardinalNeighbors Functions
 TODO: document these functions
 
 # Translating Coords to 1D-Array Indices
