@@ -80,9 +80,6 @@ System.Console.WriteLine("Max for 2d6+2: " + maxResult);
 # Advanced Usage
 The GoRogue.DiceNotation namespace also provides a number of interfaces and functions to enable more advanced or custom functionality with respect to dice and dice expressions.
 
-# Advanced Usage
-In the case that parsing of extended or custom dice syntax is desired, many of the components of the existing dice parser implement and work with interfaces, so that extension is fairly simple.
-
 ## IDiceExpression and Custom Expressions
 GoRogue's default implementation of IDiceExpression works by holding the final term in an expression (the root of that expression's expression tree).  Each time the expression is rolled, the root term is evaluated, which then in turn evaluates all the other terms in the correct order.
 
