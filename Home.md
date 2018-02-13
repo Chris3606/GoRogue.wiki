@@ -2,11 +2,11 @@ Welcome to the GoRogue wiki!  The wiki provides [getting started](https://github
 
 # Wiki Table of Contents
 - [Home](#home)
-- [Getting Started](#getting-started)
-- [Coordinate/Grid System](#coordinategrid-system) (coming soon)
-    - [Coord](#coord)
-    - [Direction](#direction) (coming soon)
-    - [AdjacencyRule](#adjacencyrule) (coming soon)
-- [Dice Rolling](#dice-rolling)
-- [Random Number Generation](#random-number-generation) (coming soon)
-- More docs to come soon!
+- [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/)
+- [Coordinate/Grid System](https://github.com/Chris3606/GoRogue/wiki/CoordinateGrid-System/) (coming soon)
+    - [Coord](https://github.com/Chris3606/GoRogue/wiki/Coord/)
+    - [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction/) (coming soon)
+    - [AdjacencyRule](https://github.com/Chris3606/GoRogue/wiki/Adjacency-Rule/) (coming soon)
+- [Dice Rolling](https://github.com/Chris3606/GoRogue/wiki/Dice-Rolling/)
+- [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation/) (coming soon)
+- More docs coming soon!
