@@ -10,7 +10,7 @@ The following is an outline of the help topics available on this Wiki.
     - [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction/) (docs coming soon)
     - [Distance](https://github.com/Chris3606/GoRogue/wiki/Distance) (docs coming soon)
     - [Line Creation](https://github.com/Chris3606/GoRogue/wiki/Line-Creation/) (docs coming soon)
-    - [Rectangle](https://github.com/Chris3606/GoRogue/wiki/Rectangle/) (docs coming soon)
+    - [Rectangle](https://github.com/Chris3606/GoRogue/wiki/Rectangle/)
 - [Dice Rolling](https://github.com/Chris3606/GoRogue/wiki/Dice-Rolling/)
 - [Effects System](https://github.com/Chris3606/GoRogue/wiki/Effects-System/) (docs coming soon)
 - [Field of View](https://github.com/Chris3606/GoRogue/wiki/Field-Of-View/) (docs coming soon)
