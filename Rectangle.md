@@ -159,4 +159,13 @@ System.Console.WriteLine("Intersection of myRect and myRect2 is " + intersect);
 ```
 
 ## Union
-(To be continued)
+Finally, Rectangle provides GetUnion, which gets the smallest possible rectangle that encompasses two given rectangles:
+```C#
+Rectangle myRect = new Rectangle(1, 1, 49, 49);
+Rectangle myRect2 = new Rectangle(0, 0, 5, 5);
+
+// Smallest rectangle that contains both these rectangles is one with
+// MinX/MinY of (0, 0), width and height of 50.
+Rectangle union = Rectangle.GetUnion(myRect, myRect2);
+System.Console.WriteLine("Bounding box of myRect and myRect2 is " + union);
+```
