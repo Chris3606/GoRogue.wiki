@@ -130,8 +130,8 @@ Rectangle myRect2 = new Rectangle(10, 10, 5, 5); // Entirely contained within my
 System.Console.WriteLine("myRect contains myRect2: " + myRect.Contains(myRect2));
 System.Console.WriteLine("myRect2 does NOT contain myRect: " + myRect2.Contains(myRect));
 
-// Although myRect3 largely overlaps with myRect, myRect does NOT completely contain myRect3,
-// nor does myRect3 completely contain myRect.
+// Although myRect3 largely overlaps with myRect, myRect does NOT
+// completely contain myRect3, nor does myRect3 completely contain myRect.
 Rectangle myRect3 = new Rectangle(-5, -5, 50, 50);
 System.Console.WriteLine("myRect does NOT myRect3: " + myRect.Contains(myRect3));
 System.Console.WriteLine("myRect3 does NOT contain myRect: " + myRect3.Contains(myRect));
