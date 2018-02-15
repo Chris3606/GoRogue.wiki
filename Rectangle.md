@@ -2,6 +2,22 @@ The Rectangle class provides a convenient way to represent a bounded rectangular
 
 It is a value type, so creation is quick and efficient.
 
+## Table of Contents
+- [Code Examples](#code-examples)
+- [Creating a Rectangle](#creating-a-rectangle)
+- [The Empty Rectangle](#the-empty-rectangle)
+- [Data About Rectangles](#data-about-rectangles)
+    - [IsEmpty](#isempty)
+    - [Center Point](#center-point)
+    - [Minimum Corner](#minimum-corner)
+    - [Maximum Corner](#maximum-corner)
+    - [Width and Height](#width-and-height)
+- [Operations on Rectangles](#operations-on-rectangles)
+    - [Rectangle Equality](#rectangle-equality)
+    - [Contains](#contains)
+    - [Intersection](#intersection)
+    - [Union](#union)
+
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 
@@ -45,7 +61,7 @@ System.Console.WriteLine(Rectangle.EMPTY);
 
 Although this static field is provided for convenience and efficiency when an empty rectangle is desired, the [IsEmpty](#isempty) field will return true for _any_ rectangle with a width and height of 0, regardless of its MinCorner value, or whether or not it is the Rectangle.EMPTY instance.
 
-# Data about Rectangles
+# Data About Rectangles
 Once we have created a Rectangle instance, it exposes a number of useful properties containing various pieces of information.
 
 ## IsEmpty
