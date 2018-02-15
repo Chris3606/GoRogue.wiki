@@ -1,7 +1,7 @@
 Welcome to the GoRogue wiki!  The wiki provides [getting started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/) instructions, as well as overviews and demos of the various features of GoRogue.
 
 # Wiki Table of Contents
-The following is an outline of the help topics available on this Wiki.
+The following is an outline of the feature overviews/demos available on this Wiki.
 - [Home](#home)
 - [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/)
 - [Coordinate/Grid System](https://github.com/Chris3606/GoRogue/wiki/CoordinateGrid-System/) (docs coming soon)
