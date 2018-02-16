@@ -1,10 +1,10 @@
-The Effects system exists to provide a class structure suitable for representing any "effect" in-game.  These could include dealing damage, healing a target, area-based effects, or even permanent modifiers.  The system provides the capability for effects to have duration in arbitrary units, from instantaneous (immediate), to infinite (activates whenever a certain event happens, forever).
+The Effects system exists to provide a class structure suitable for representing any "effect" in-game.  These could include dealing damage, healing a target, area-based effects, over-time effects, or even permanent modifiers.  The system provides the capability for effects to have duration in arbitrary units, from instantaneous (immediate), to infinite (activates whenever a certain event happens, forever).
 
 # Effects
-At its core, the Effect class is an abstract class that should be subclassed in order to define what a given effect does.  It defines an abstract onTrigger method that, when called, should take all actions for a particular effect.  The (non abstract) public Trigger function should be called to trigger the effect, as it calls the onTrigger function, as well as manages various internal components of the Effect.
+At its core, the Effect class is an abstract class that should be subclassed in order to define what a given effect does.  It defines an abstract onTrigger method that, when called, should take all actions for a particular effect.  The (non abstract) public Trigger function should be called to trigger the effect, as it calls the onTrigger function, as well as decrements the remaining duration on an effect (if it is not instantaneous or infinite).
 
 ## Parameters of Effects
-Different effects may need vastly different types and numbers of parameters passed to the trigger function in order to work properly.  For this reason, Effect is a template class.  The template parameter represents the type of the (single) argument that will be passed to the Trigger function.  In order to enable some advanced functionality with [EffectTriggers](#effecttrigger-and-duration-effects), all template types for Effect must inherit from the class EffectArgs.  Taking this template parameter makes it possible to pass multiple parameters to the Trigger function -- simply create a class/struct that wraps all the values you need to pass into one class, and use that as the template parameter when subclassing.  This will be demonstrated in a later code example.
+Different effects may need vastly different types and numbers of parameters passed to the trigger function in order to work properly.  For this reason, Effect is a template class.  The template parameter represents the type of the (single) argument that will be passed to the Trigger function.  In order to enable some advanced functionality with [EffectTriggers](#effecttrigger-and-effects-with-duration), all template types for Effect must inherit from the class EffectArgs.  Taking this template parameter makes it possible to pass multiple parameters to the Trigger function -- simply create a class/struct that wraps all the values you need to pass into one class, and use that as the template parameter when subclassing.  This will be demonstrated in a later code example.
 
 ## Constructing Effects
 Each effect takes a string parameter representing its name (for display purposes), and an integer variable representing its duration.  Duration (including infinite and instant duration effects), are covered in more depth [TODO: BELOW].
@@ -70,14 +70,24 @@ class Program
         Monster myMonster = new Monster(10);
         // Effect that triggers instantaneously -- details later
         Damage myDamage = new Damage(Damage.INSTANT);
-        myDamage.Trigger(new DamageArgs(myMonster, 2));
+        // Instant effect, so it happens whenever we call Trigger
+        myDamage.Trigger(new DamageArgs(myMonster, 2)); 
 
         System.Console.WriteLine("myMonster took damage, how has " + myMonster.HP + " HP.");
     }
 }
 ```
 
-# EffectTrigger and Duration Effects
-The code example above may appear to be excessively large for such a simple task.  The advantage of using effects lies in their interaction with EffectTrigger.  EffectTrigger is effectively a highly augmented list of Effect instances that all take the same parameter to their Trigger function.  
+# EffectTrigger and Effects with Duration
+The code example above may appear to be excessively large for such a simple task.  The advantage of using effects lies in their interaction with EffectTrigger. The Effect duration functionality is designed explicitly to be used with EffectTriggers. EffectTrigger is, in essence, a highly augmented list of Effect instances that all take the same parameter to their Trigger function.  It has a method that calls the Trigger functions of all Effects in its list, then removes any effect from the list whose durations have reached 0.  It also allows any effect in the list to "cancel" the trigger, preventing the Trigger functions in subsequent effects from being called.  In this way, EffectTrigger provides a convenient way to manage duration-based effects.
 
-(To be Continued)
+## Creating an EffectTrigger
+When we create an EffectTrigger, as a template parameter we must specify a template parameter.  This is the same template parameter that we specified when dealing with effects -- it is the type of the argument passed to the Trigger function of Effects it holds, and must subclass EffectArgs.  Only Effects taking this specified type to their Trigger function may be added to that EffectTrigger.  For example, if I have an instance of type EffectTrigger<DamageArgs>, only Effect<DamageArgs> instances may be added to it -- eg. only Effect instances that take an argument of type DamageArgs to their Trigger function. 
+
+## Adding Effects
+Effects can be added to an EffectTrigger by calling the Add function, and passing the effect to add.  Such an effect will automatically have its trigger method called next time the effect trigger's [TriggerEffects](#triggering-added-effects) function is called.  If an effect with duration 0 (instant or expired duration) is added, an exception is thrown.
+
+## Triggering Added Effects
+Once effects have been added, all the effects may be triggered with a single call to the TriggerEffects function.  When this function is called, all effects that have been added to the EffectTrigger have their Trigger function called.  If any of the effects set the CancelTrigger field of their argument to true, the trigger is "cancelled", and no subsequent effects will have their Trigger function called.
+
+(TO BE CONTINUED)
