@@ -1,0 +1,1 @@
+TODO: Discuss AdjacencyRule
