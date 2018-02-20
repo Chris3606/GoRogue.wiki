@@ -17,6 +17,7 @@ It is a value type, so creation is quick and efficient.
     - [Contains](#contains)
     - [Intersection](#intersection)
     - [Union](#union)
+    - [Exact Union](#exact-union)
 
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
@@ -175,7 +176,7 @@ System.Console.WriteLine("Intersection of myRect and myRect2 is " + intersect);
 ```
 
 ## Union
-Finally, Rectangle provides GetUnion, which gets the smallest possible rectangle that encompasses two given rectangles:
+Rectangle also provides GetUnion, which gets the smallest possible rectangle that encompasses two given rectangles:
 ```C#
 Rectangle myRect = new Rectangle(1, 1, 49, 49);
 Rectangle myRect2 = new Rectangle(0, 0, 5, 5);
@@ -184,4 +185,15 @@ Rectangle myRect2 = new Rectangle(0, 0, 5, 5);
 // MinX/MinY of (0, 0), width and height of 50.
 Rectangle union = Rectangle.GetUnion(myRect, myRect2);
 System.Console.WriteLine("Bounding box of myRect and myRect2 is " + union);
+```
+
+## Exact Union
+Finally, Rectangle provides GetExactUnion.  This function is similar to GetUnion, but instead of returning the smallest possible Rectangle that encompasses the given Rectangles, it returns a MapArea that contains _exactly_ those positions in one or both of the Rectangles given.  This represents the _exact shape_ of the union, rather than the "bounding box":
+
+```C#
+Rectangle myRect = new Rectangle(0, 0, 2, 3);
+Rectangle myRect2 = new Rectangle(0, 0, 5, 2);
+
+MapArea union = Rectangle.GetExactUnion(myRect, myRect2);
+System.Console.WriteLine(union);
 ```
