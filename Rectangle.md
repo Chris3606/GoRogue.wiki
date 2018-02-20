@@ -71,7 +71,7 @@ The IsEmpty property retrieves whether or not the rectangle is empty -- eg. whet
 System.Console.WriteLine("EMPTY is empty: " + Rectangle.EMPTY.IsEmpty); // Clearly empty
 
 // Although the empty rectangle is (obviously) empty, so is any rectangle that has
-// a width and height of 0 (NOTE: This is bugged right now, see issue #14)
+// a width and height of 0
 Rectangle myRect = new Rectangle(100, 50, 0, 0);
 System.Console.WriteLine("Another empty rectangle IsEmpty: " + myRect.IsEmpty);
 ```
