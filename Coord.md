@@ -167,6 +167,10 @@ System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(start, end
 // time 45 degrees
 Direction.YIncreasesUpwards = true;
 System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(start, end));
+
+// We can also specify the starting and ending points of the line using x and y values,
+// rather than Coords (coming soon to 1.3, won't compile for now)
+// System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(0, 0, 1, 1));
 ```
 
 ## Calculating Midpoint
