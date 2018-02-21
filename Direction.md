@@ -53,8 +53,27 @@ System.Console.WriteLine($"DeltaX and DeltaY for UP: ({Direction.UP.DeltaX}, {Di
 System.Console.WriteLine($"DeltaX and DeltaY for DOWN: ({Direction.DOWN.DeltaX}, {Direction.DOWN.DeltaY})");
 ``` 
 
-The setting of the YIncreaseUpwards flag also affects the output of any function that bases its output on Directions (for example, Coord.BearingOfLine or Direction.GetDirection).
+The setting of the YIncreasesUpwards flag also affects the output of any function that bases its output on Directions (for example, Coord.BearingOfLine or Direction.GetDirection).
 
-The intent is that most games would only use one type of coordinate plane -- thus, this variable would be set once when the program is created.  One must use caution if the flag is changed mid-program -- this is viable, however any direction indices that are stored in variables will NOT be updated.  For this reason, GoRogue avoids doing so internally.
+The intent is that most games would only use one type of coordinate plane -- thus, this variable would be set once when the program is created.  One must use caution if the flag is changed mid-program -- this is viable, however any direction indices that are stored in long-term variables will NOT be updated.  For this reason, GoRogue avoids doing so internally.
 
-(To Be Continued)
+# Operations on Directions
+Direction provides numerous operators to assist with common functions.
+
+## Turning With Directions
+Given a direction, we can "turn right", eg. get the next clockwise direction, or "turn left", eg. get the next counter-clockwise direction, by using the addition/subtraction operators of Direction:
+
+```C#
+Direction d = Direction.UP;
+d++; // d is now the next clockwise direction, eg. Direction.UP_RIGHT
+d--; // d is now the next counter-clockwise direction, eg. Direction.UP
+
+// d is now 2 directions clockwise, aka the next cardinal direction,
+// since d was cardinal.  d will be Direction.RIGHT
+d += 2;
+// d is now 2 directions counter-clockwise, aka the next cardinal direction,
+// since d was cardinal.  d will be Direction.UP
+d -= 2;
+```
+
+(To be Continued)
