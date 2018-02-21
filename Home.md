@@ -10,6 +10,7 @@ The following is an outline of the feature overviews/demos available on this Wik
     - [Distance](https://github.com/Chris3606/GoRogue/wiki/Distance) (docs coming soon)
     - [Getting Neighbors](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors/)
     - [Line Creation](https://github.com/Chris3606/GoRogue/wiki/Line-Creation/) (docs coming soon)
+    - [Radius](https://github.com/Chris3606/GoRogue/wiki/Radius/) (docs coming soon)
     - [Rectangle](https://github.com/Chris3606/GoRogue/wiki/Rectangle/)
 - [Dice Rolling](https://github.com/Chris3606/GoRogue/wiki/Dice-Rolling/)
 - [Effects System](https://github.com/Chris3606/GoRogue/wiki/Effects-System/) (docs coming soon)
