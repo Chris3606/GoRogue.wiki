@@ -1,25 +1,79 @@
 The AdjacencyRule class provides a convenient method of getting neighboring directions and/or neighboring locations of a specific coordinate, given a rule for determining what is considered adjacent.
 
+# Table of Contents
+- [Code Examples](#code-examples)
+- [Methods of Determining Adjacency](#methods-of-determining-adjacency)
+    - [AdjacencyRule.CARDINALS](#adjacencyrulecardinals)
+    - [AdjacencyRule.DIAGONALS](#adjacencyrulediagonals)
+    - [AdjacencyRule.EIGHT_WAY](#adjacencyruleeightway)
+- [Implicit Conversions](#implicit-conversions)
+- [Getting Directions of Neighbors](#getting-directions-of-neighbors)
+    - [DirectionsOfNeighbors](#directionsofneighbors)
+    - [DirectionsOfNeighborsClockwise](#directionsofneighborsclockwise)
+    - [DirectionsOfNeighborsCounterClockwise](#directionsofneighborscounterclockwise)
+- [Getting Locations of Neighbors](#getting-locations-of-neighbors)
+    - [Neighbors](#neighbors)
+    - [NeighborsClockwise](#neighborsclockwise)
+    - [NeighborsCounterClockwise](#neighborscounterclockwise)
+    - [Order of Returned Coordinates](#order-of-returned-cooredinates)
+
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 
 ```C#
 using GoRogue;
+using GoRogue.MapGeneration.Generators;
 ```
 
 # Methods of Determining Adjacency
-The AdjacencyRule class cannot be instantiated -- instead, it provides existing static instances for the possible methods of determining adjacency.  There are 3 such instances provided:
-1. AdjacencyRule.CARDINALS - This rule is effectively standard 4-way connectivity -- a location is "adjacent" to another if it is within 1 cardinal step away.  In the below image, the red grid location is the starting cell, and the blue grid locations are those that are considered adjacent by this rule:
+The AdjacencyRule class cannot be instantiated -- instead, it provides existing static instances for the possible methods of determining adjacency.  There are 3 such instances provided.
+
+## AdjacencyRule.CARDINALS
+This rule is effectively standard 4-way connectivity -- a location is "adjacent" to another if it is within 1 cardinal step away.  In the below image, the red grid location is the starting cell, and the blue grid locations are those that are considered adjacent by this rule:
 
 [[images/getting_neighbors/Cardinals.PNG]]
 
-2. AdjacencyRule.DIAGONALS - This rule considers a location "adjacent" to another if it is within one _diagonal_ step away:
+## AdjacencyRule.DIAGONALS
+This rule considers a location "adjacent" to another if it is within one _diagonal_ step away:
 
 [[images/getting_neighbors/Diagonals.PNG]]
 
-3. AdjacencyRule.EIGHT_WAY - This rule is effectively standard 8-way connectivity -- a location is "adjacent" to another if it is within 1 step in any direction:
+## AdjacencyRule.EIGHT_WAY
+This rule is effectively standard 8-way connectivity -- a location is "adjacent" to another if it is within 1 step in any direction:
 
 [[images/getting_neighbors/Eight_Way.PNG]]
+
+# Implicit Conversions
+Because a method of determining adjacency is implied by specifying either a [Distance](https://github.com/Chris3606/GoRogue/wiki/Distance) or a [Radius](https://github.com/Chris3606/GoRogue/wiki/Radius) class instance, both Distance and Radius are implicitly converted to AdjacencyRule.  Thus, any function accepting an AdjacencyRule parameter can also be passed a Distance or Radius instance, and that instance will be converted to the proper AdjacencyRule.  Distance instances convert as follows:
+
+- Distance.MANHATTAN -> AdjacencyRule.CARDINALS
+- Distance.CHEBYSHEV -> AdjacencyRule.EIGHT_WAY
+
+Radius instances convert as follows:
+- Radius.CIRCLE or Radius.SPHERE      -> AdjacencyRule.EIGHT_WAY
+- Radius.SQUARE or Radius.CUBE        -> AdjacencyRule.EIGHT_WAY
+- Radius.DIAMOND or Radius.OCTAHEDRON -> AdjacencyRule.CARDINALS
+
+The following code example demonstrates that Distance and Radius are implicitly converted to AdjacencyRule instances:
+
+```C#
+// Create a map that consists of one single rectangle -- see
+// Map Generation documentation for details.
+ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+RectangleMapGenerator.Generate(testMap);
+
+// Finds all distinct (un-connected) areas of a map.
+// See Map Generation documentation for details, however in short
+// as its second parameter, this function takes an AdjacencyRule
+// that specifies which locations are considered adjacent.
+// Note that in this case a Radius instance is passed, but no error
+// occurs -- the conversion is done automatically.
+List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Radius.CIRCLE);
+
+// Similarly, we may also pass it a Distance instance, and again the
+// conversion is done automatically.
+List<MapAreas> areas2 = MapAreaFinder.MapAreasFor(restMap, Distance.MANHATTAN);
+```
 
 # Getting Directions of Neighbors
 AdjacencyRule instances provide a few different functions to retrieve the Directions that yield neighbors for a given location.
@@ -183,3 +237,6 @@ foreach(Direction d in AdjacencyRule.DIAGONALS.NeighborsClockwise(start))
 foreach(Direction d in AdjacencyRule.DIAGONALS.NeighborsClockwise(start, Direction.LEFT))
     System.Console.WriteLine(d);
 ```
+
+## Order of Returned Coordinates
+As stated above, the order of the returned locations is based upon Directions -- each neighbors function returns Coords in an order based upon their direction from the center point.  Because the DeltaX/DeltaY values of any direction with a vertical component can change based upon the setting of the Direction.YIncreasesUpward flag, the exact order of the Coords returned will change based upon this flag before -- if a function returns the neighbor in the UP direction first, it always returns the neighbor in the UP direction, whether the UP direction has a positive or negative DeltaY value.  See [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction) documentation for details on the Direction.YIncreasesUpwards flag and its effects.
