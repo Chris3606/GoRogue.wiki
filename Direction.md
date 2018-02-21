@@ -138,7 +138,7 @@ switch(dir.Type)
 }
 ```
 
-## Converting from Direction.Types to Direction Instances
+## Converting from Primitive Types to Direction Instances
 While relatively rare, it is sometimes useful to take a Direction.Types value and retrieve the corresponding Direction instance.  This is possible via the Direction.ToDirection function:
 
 ```C#
