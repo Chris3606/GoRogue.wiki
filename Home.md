@@ -5,7 +5,7 @@ The following is an outline of the feature overviews/demos available on this Wik
 - [Home](#home)
 - [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/)
 - [Coordinate/Grid System](https://github.com/Chris3606/GoRogue/wiki/CoordinateGrid-System/) (docs coming soon)
-    - [Coord](https://github.com/Chris3606/GoRogue/wiki/Coord/) (WARNING: Currently undergoing refactor)
+    - [Coord](https://github.com/Chris3606/GoRogue/wiki/Coord/)
     - [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction/) (docs coming soon)
     - [Distance](https://github.com/Chris3606/GoRogue/wiki/Distance) (docs coming soon)
     - [Getting Neighbors](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors/)
