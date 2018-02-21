@@ -150,7 +150,7 @@ System.Console.WriteLine(yValue); // Prints 2
 ```
 
 # Utility
-The Coord also offers a number of utility functions to assist with common distance-related functions.
+The Coord also offers a number of utility functions to assist with common point-related functions.
 
 ## Calculating Midpoint
 The Midpoint function implements the midpoint calculation, rounding the x and y values of the resulting point to the nearest integer:
