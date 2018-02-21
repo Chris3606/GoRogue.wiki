@@ -5,7 +5,7 @@ The AdjacencyRule class provides a convenient method of getting neighboring dire
 - [Methods of Determining Adjacency](#methods-of-determining-adjacency)
     - [AdjacencyRule.CARDINALS](#adjacencyrulecardinals)
     - [AdjacencyRule.DIAGONALS](#adjacencyrulediagonals)
-    - [AdjacencyRule.EIGHT_WAY](#adjacencyruleeight-way)
+    - [AdjacencyRule.EIGHT_WAY](#adjacencyruleeight_way)
 - [Implicit Conversions](#implicit-conversions)
 - [Getting Directions of Neighbors](#getting-directions-of-neighbors)
     - [DirectionsOfNeighbors](#directionsofneighbors)
