@@ -76,4 +76,40 @@ d += 2;
 d -= 2;
 ```
 
-(To be Continued)
+Adding or subtracting any amount from Direction.NONE yields Direction.NONE:
+```C#
+System.Console.WriteLine("Direction.NONE + 100 is " + (Direction.NONE + 100));
+System.Console.WriteLine("Direction.NONE - 27 is " + (Direction.NONE - 27));
+```
+
+The addition and subtraction operators wrap around appropriately, so we may add/subtract arbitrary numbers:
+
+```C#
+Direction d = Direction.UP;
+
+// Adding 8 wraps around to exactly where we started. Thus, adding 10
+// yields a direction 2 clockwise of the starting direction.  Thus
+// d becomes Direction.RIGHT.
+d += 10;
+// Similarly, subtracting 8 yields the starting direction. so subtracting
+// 9 gets a direction one counter-clockwise from the start.  Thus,
+// d becomes Direction.UP_RIGHT.
+d -= 9;
+```
+
+## Interacting with Coords
+There are also addition operators provided that can interact with Coords.  We can "move" a Coord in a specific Direction using the addition operator:
+
+```C#
+Coord start = Coord.Get(1, 3);
+// By default, UP has a negative DeltaY value -- thus this yields the Coord (1, 2)
+System.Console.WriteLine($"Directly UP from {start}, we have {start + Direction.UP}");
+
+// Changing the YIncreasesUpwards flag results in Direction.UP having a
+// positive DeltaY, so the Coord we get back reflects this change.
+Direction.YIncreaseUpwards = true;
+// Yields the Coord (1, 4).
+System.Console.WriteLine($"After changing YIncreasesUpwards, directly UP from {start}, we have {start + Direction.UP}");
+```
+
+(To Be Continued)
