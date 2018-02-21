@@ -147,3 +147,8 @@ System.Console.WriteLine("The value of dir is " + dir);
 ```
 
 # Utility
+Direction also provides a number of useful functions pertaining to Directions.
+
+## GetDirection
+
+## GetCardinalDirection
