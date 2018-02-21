@@ -9,12 +9,17 @@ using GoRogue;
 
 # Methods of Determining Adjacency
 The AdjacencyRule class cannot be instantiated -- instead, it provides existing static instances for the possible methods of determining adjacency.  There are 3 such instances provided:
-1. AdjacencyRule.CARDINALS - This rule is effectively standard 4-way connectivity -- a location is "adjacent" to another if it is within 1 cardinal step away:
-TODO: Diagram
+1. AdjacencyRule.CARDINALS - This rule is effectively standard 4-way connectivity -- a location is "adjacent" to another if it is within 1 cardinal step away.  In the below image, the red grid location is the starting cell, and the blue grid locations are those that are considered adjacent by this rule:
+
+[[images/getting_neighbors/Cardinals.PNG]]
+
 2. AdjacencyRule.DIAGONALS - This rule considers a location "adjacent" to another if it is within one _diagonal_ step away:
-TODO: Diagram
+
+[[images/getting_neighbors/Diagonals.PNG]]
+
 3. AdjacencyRule.EIGHT_WAY - This rule is effectively standard 8-way connectivity -- a location is "adjacent" to another if it is within 1 step in any direction:
-TODO: Diagram
+
+[[images/getting_neighbors/Eight_Way.PNG]]
 
 # Getting Directions of Neighbors
 AdjacencyRule instances provide a few different functions to retrieve the Directions that yield neighbors for a given location.
