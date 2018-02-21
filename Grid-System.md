@@ -8,7 +8,7 @@ The [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction) class provi
 # Distance
 The [Distance](https://github.com/Chris3606/GoRogue/wiki/Distance) class provides a way to represent various possible methods of calculating distance.  It provides instances for manhattan, chebyshev, and euclidian distance.  Each instance has functions that allow using the represented distance calculation to calculate the distance between two points.
 
-# Getting Neighbors
+# [Getting Neighbors](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors)
 GoRogue provides convenient methods to get the neighboring grid locations of a given location, via the AdjacencyRule class.  This class also provides methods to get the Direction instances that lead to neighbors.
 
 # Line Creation
