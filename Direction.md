@@ -112,4 +112,38 @@ Direction.YIncreaseUpwards = true;
 System.Console.WriteLine($"After changing YIncreasesUpwards, directly UP from {start}, we have {start + Direction.UP}");
 ```
 
-(To Be Continued)
+# Directions as Primitive Types
+Because Direction is not an enum or primitive type, it would normally be impossible (prior to C# 7), for example, to use a Direction in a switch statement.  However, because the Direction cannot be instantiated, and all needed Directions are instantiated internally within GoRogue code (thus the number of Direction instances is constant), GoRogue provides the Direction.Types enum, which contains 1 value for each Direction instance.  Direction instances have a Type property that contains the corresponding Direction.Types enum value.  Thus, Directions can be used in a switch by switching on the Type property:
+
+```C#
+Direction dir = Direction.RIGHT;
+
+switch(dir.Type)
+{
+    case Direction.Types.UP:
+        System.Console.WriteLine("The direction is UP.");
+        break;
+    case Direction.Types.DOWN:
+        System.Console.WriteLine("The direction is DOWN.");
+        break;
+    case Direction.Types.LEFT:
+        System.Console.WriteLine("The direction is LEFT.");
+        break;
+    case Direction.Types.RIGHT:
+        System.Console.WriteLine("The direction is RIGHT.");
+        break;
+    default:
+        System.Console.WriteLine("The direction is not a cardinal.");
+        break;
+}
+```
+
+## Converting from Direction.Types to Direction Instances
+While relatively rare, it is sometimes useful to take a Direction.Types value and retrieve the corresponding Direction instance.  This is possible via the Direction.ToDirection function:
+
+```C#
+Direction dir = Direction.ToDirection(Direction.Types.UP);
+System.Console.WriteLine("The value of dir is " + dir);
+```
+
+# Utility
