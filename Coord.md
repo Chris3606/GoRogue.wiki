@@ -8,6 +8,7 @@ The Coord class provides a convenient system for storing and dealing with grid p
 - [Hashing Support](#hashing-support)
 - [Translating Coords to 1D-Array Indices](#translating-coords-to-1d-array-indices)
 - [Utility](#utility)
+    - [Bearing of a Line](#bearing-of-a-line)
     - [Calculating Midpoint](#calculating-midpoint)
     - [Comparing Euclidean Distances Quickly](#comparing-euclidean-distances-quickly)
 
@@ -151,6 +152,22 @@ System.Console.WriteLine(yValue); // Prints 2
 
 # Utility
 The Coord also offers a number of utility functions to assist with common point-related functions.
+
+## Bearing of a Line
+The BearingOfLine function can retrieve the heading in degrees of a straight line drawn between the two points specified.  0 degrees is considered to be a line consistent with Direction.UP -- as such, the exact output of this function is dependent on the setting of the Direction.YIncreasesUpwards flag.  See [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction) documentation for details.
+
+```C#
+Coord start = Coord.Get(0, 0);
+Coord end = Coord.Get(1, 1);
+
+// Bearing is 135 degrees
+System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(start, end));
+
+// We switch UP to having a positive DeltaY value.  Thus, the bearing is this
+// time 45 degrees
+Direction.YIncreasesUpwards = true;
+System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(start, end));
+```
 
 ## Calculating Midpoint
 The Midpoint function implements the midpoint calculation, rounding the x and y values of the resulting point to the nearest integer:
