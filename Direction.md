@@ -20,12 +20,16 @@ Each direction as a DeltaX and DeltaY property, which defines the change in x an
 
 ## Standard Screen Coordinates
 In standard computer graphics applications, including many roguelike/ascii display libraries, y-values increase as we proceed _downward_ from the origin.  This implies that the DOWN direction (or any direction with a downward component) has a _positive_ DeltaY value, while the UP direction (or any direction with an upward component) has a _negative_ DeltaY value:
+
 [[images/direction/screen_graphics.PNG]]
+
 The red square represents an arbitrary starting location.  Notice that the blue squares, representing locations adjacent in the directions UP_LEFT, UP, and UP_RIGHT, have a smaller y-value than the starting location, whereas the grey squares, representing locations adjacent in the DOWN_LEFT, DOWN, and DOWN_RIGHT directions, have  larger y-value than the starting point.
 
 ## Standard Mathematical Coordinates
 In a more standard mathematical coordinate plane, y-values increase as we progress upward from the origin.  This implies that directions with a upward component have a _positive_ DeltaY value, while directions with a downward component have a _negative_ DeltaY value:
+
 [[images/direction/math_graphics.PNG]]
+
 Again, the red location represents an arbitrary starting location.  The blue squares, depicting adjacent squares in the UP_LEFT, UP, and UP_RIGHT directions, have a _larger_ y-value than the starting location this time, while the grey squares, depicting those adjacent in the DOWN_LEFT, DOWN, and DOWN_RIGHT directions, have a _smaller_ y-value than the starting location.
 
 This coordinate plane is used as the basis for "scene coordinates" in many visual game libraries such as Unity.  
