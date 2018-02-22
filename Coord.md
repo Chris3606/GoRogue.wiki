@@ -163,14 +163,21 @@ Coord end = Coord.Get(1, 1);
 // Bearing is 135 degrees
 System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(start, end));
 
-// We switch UP to having a positive DeltaY value.  Thus, the bearing is this
-// time 45 degrees
+// We can also specify the points using integer x and y values, rather than 
+// Coords.  This is another way to specify the same line as above.
+System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(0, 0, 1, 1));
+
+// In addition , we can specify a delta-x and delta-y value across the line, rather
+// than the points defining the line themselves.  We can do this using either a single
+// Coord (a vector containing the x and y values), or a separate dx and dy value.
+System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(end - start));
+// Specifies a dx of 1 and a dy of 1
+System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(1, 1));
+
+// We switch UP to having a positive DeltaY value.  Thus, the bearing of the same
+// line this time 45 degrees
 Direction.YIncreasesUpwards = true;
 System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(start, end));
-
-// We can also specify the starting and ending points of the line using x and y values,
-// rather than Coords (coming soon to 1.3, won't compile for now)
-// System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(0, 0, 1, 1));
 ```
 
 ## Calculating Midpoint
@@ -181,6 +188,10 @@ Coord c1 = Coord.Get(1, 2);
 Coord c2 = Coord.Get(4, 5);
 
 Coord midpoint = Coord.Midpoint(c1, c2);
+System.Console.WriteLine(midpoint); // Prints (3, 4)
+
+// We may also specify the points using integer values, rather than Coords
+midpoint = Coord.Midpoint(1, 2, 4, 5); 
 System.Console.WriteLine(midpoint); // Prints (3, 4)
 ```
 
@@ -216,3 +227,5 @@ bool distMagGreater = euclideanDistMag2 > euclideanDistMag1;
 System.Console.WriteLine("Dist c2 > Dist c1: " + distGreater);
 System.Console.WriteLine("Dist Mag c2 > Dist Mag c1: " + distMagGreater);
 ```
+
+We can also pass the points as (to be continued)
