@@ -1,5 +1,4 @@
-Table of Contents
-The following is an outline of the feature overviews/demos available on this Wiki.
+# Table of Contents
 - [Home](#home)
 - [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/)
 - [Grid System](https://github.com/Chris3606/GoRogue/wiki/Grid-System/)
