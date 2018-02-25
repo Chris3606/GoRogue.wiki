@@ -150,5 +150,53 @@ System.Console.WriteLine("The value of dir is " + dir);
 Direction also provides a number of useful functions pertaining to Directions.
 
 ## GetDirection
+The GetDirection function returns the direction most closely matching the given line.  If the line's bearing is precisely in between two directions, the closest clockwise direction is returned.
+
+We can specify the line with either delta-x and delta-y values, or by two points:
+```C#
+Coord start = Coord.Get(0, 0);
+Coord end = Coord.Get(1, 1);
+
+// Result is DOWN_RIGHT
+Console.WriteLine(Direction.GetDirection(start, end));
+// Flipping to mathematical coordinates gets us a result
+// of UP_RIGHT
+Direction.YIncreasesUpwards = true;
+Console.WriteLine(Direction.GetDirection(start, end));
+
+Direction.YIncreasesUpwards = false;
+
+// We can also specify the line with 4 integers
+Console.WriteLine(Direction.GetDirection(0, 0, 1, 1));
+
+// Or by using a delta-x and delta-y value, either in a single
+// vector representing x and y change, or as separate integer values.
+Console.WriteLine(Direction.GetDirection(end - start));
+Console.WriteLine(Direction.GetDirection(1, 1));
+```
 
 ## GetCardinalDirection
+The GetCardinalDirection function is exactly like GetDirection, but returns the closest _cardinal_ direction. If the bearing of the line given is exactly on a diagonal, the closest clockwise cardinal is used.
+
+We can specify the line with either delta-x and delta-y values, or by two points:
+```C#
+Coord start = Coord.Get(0, 0);
+Coord end = Coord.Get(1, 1);
+
+// Result is DOWN (closest cardinal direction
+Console.WriteLine(Direction.GetCardinalDirection(start, end));
+// Flipping to mathematical coordinates gets us a result
+// of RIGHT
+Direction.YIncreasesUpwards = true;
+Console.WriteLine(Direction.GetCardinalDirection(start, end));
+
+Direction.YIncreasesUpwards = false;
+
+// We can also specify the line with 4 integers
+Console.WriteLine(Direction.GetCardinalDirection(0, 0, 1, 1));
+
+// Or by using a delta-x and delta-y value, either in a single
+// vector representing x and y change, or as separate integer values.
+Console.WriteLine(Direction.GetCardinalDirection(end - start));
+Console.WriteLine(Direction.GetCardinalDirection(1, 1));
+```
