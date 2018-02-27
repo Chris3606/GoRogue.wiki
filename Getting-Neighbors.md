@@ -44,7 +44,7 @@ This rule is effectively standard 8-way connectivity -- a location is "adjacent"
 [[images/getting_neighbors/Eight_Way.PNG]]
 
 # Implicit Conversions
-Because a method of determining adjacency is implied by specifying either a [Distance](https://github.com/Chris3606/GoRogue/wiki/Distance) or a [Radius](https://github.com/Chris3606/GoRogue/wiki/Radius) class instance, both Distance and Radius are implicitly converted to AdjacencyRule.  Thus, any function accepting an AdjacencyRule parameter can also be passed a Distance or Radius instance, and that instance will be converted to the proper AdjacencyRule.  Distance instances convert as follows:
+Because a method of determining adjacency is implied by specifying either a [Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring_Distance) or a [Radius](https://github.com/Chris3606/GoRogue/wiki/Radius_Shapes) class instance, both Distance and Radius are implicitly converted to AdjacencyRule.  Thus, any function accepting an AdjacencyRule parameter can also be passed a Distance or Radius instance, and that instance will be converted to the proper AdjacencyRule.  Distance instances convert as follows:
 
 - Distance.MANHATTAN -> AdjacencyRule.CARDINALS
 - Distance.CHEBYSHEV -> AdjacencyRule.EIGHT_WAY
