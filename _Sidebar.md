@@ -3,7 +3,7 @@
 - [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/)
 - [Grid System](https://github.com/Chris3606/GoRogue/wiki/Grid-System/)
     - [Grid Positions](https://github.com/Chris3606/GoRogue/wiki/Grid-Positions/)
-    - [Dealing with Directions (TBW)](https://github.com/Chris3606/GoRogue/wiki/Dealing-with-Directions/)
+    - [Dealing with Directions](https://github.com/Chris3606/GoRogue/wiki/Dealing-with-Directions/)
     - [Getting Neighbors](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors/)
     - [Line Creation](https://github.com/Chris3606/GoRogue/wiki/Line-Creation/) (docs coming soon)
     - [Measuring Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance) (docs coming soon)
