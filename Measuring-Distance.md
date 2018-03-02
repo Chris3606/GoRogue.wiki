@@ -1,0 +1,1 @@
+Like many grid-related classes, the Distance class cannot be instantiated, but instead provides static instances that represent the three possible methods of calculating distance -- Manhattan, Chebyshev, and Euclidean. (TBC)
