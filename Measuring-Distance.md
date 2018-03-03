@@ -1,6 +1,6 @@
 Like many grid-related classes, the Distance class cannot be instantiated, but instead provides pre-existing static class instances that represent the three possible methods of calculating distance -- Manhattan, Chebyshev, and Euclidean.
 
-# Distance Caclculations
+# Distance Calculations
 There are generally 3 ways we can measure the distance between two points.  Each method defines space in a different way, affecting not only the distance between two specific points, but also in general the shape of a "radius" around any given point -- eg. which tiles are within _x_ units of a given position.
 
 ## Manhattan Distance
@@ -32,5 +32,29 @@ In the image below, the red square represents an arbitrary starting location.  T
 
 Note that the diagonal neighbors of the starting location are considered to be approximately 1.42 units away from the starting location, while cardinal neighbors are 1 unit away.  Thus, the radius shape formed by Euclidean distance is a circle (or in the case of a integer-grid, a close approximation).  While Euclidean distance does not generally match a particular movement scheme on an integer-grid, it can be useful in any case where straight-line distance is desired.
 
-# GoRogue Representions
-To Be Continued
+## GoRogue Representations
+GoRogue representations of these distance calculation methods are straightforward.  The Distance.MANHATTAN instance represents the [Manhattan distance](#manhattan-distance) calculation, Distance.CHEBYSHEV represents the [Chebyshev distance](#chebyshev-distance) calculation, and Distance.EUCLIDEAN represents the [Euclidean distance](#euclidean-distance) calculation.
+
+# Calculating Distance
+Using the existing Distance instances, one can calculate the distance between two points given either 2D or 2D points, or the change in x, and y (and z in 3D) values between two points:
+
+```C#
+Coord start = Coord.Get(0, 0);
+Coord end = Coord.Get(2, 3);
+
+// We get the distance by using 2 Coords, and 4 integer values (x1, y1, x2, y2)
+double dist = Distance.MANHATTAN.DistanceBetween(start, end);
+double dist2 = Distance.MANHATTAN.DistanceBetween(0, 0, 2, 3);
+
+// We can also use 3d points (x1, y1, z1, x2, y2, z2)
+double dist3 = Distance.CHEBYSHEV.DistanceBetween(0, 0, 0, 2, 3, 0);
+
+// We can also calculate distance using delta-x and delta y values
+double dist4 = Distance.EUCLIDEAN.DistanceBetween(2, 3);
+// Or delta-x, delta-y, and delta-z values in 3D
+double dist5 = Distance.EUCLIDEAN.DistanceBetween(2, 3, 0);
+```
+
+# Implicit Conversion to AdjacencyRule
+
+# Explicit Conversion to Radius
