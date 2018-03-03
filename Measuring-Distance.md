@@ -63,16 +63,14 @@ double dist5 = Distance.EUCLIDEAN.DistanceBetween(2, 3, 0);
 ```
 
 # Implicit Conversions
+Because of the relationship between the Distance, [Radius](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes), and [AdjacencyRule](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors) classes, a number of implicit conversions involving the Distance class are defined
+
+## Distance to AdjacencyRule
 Because specifying a Distance calculation method clearly implies a single associated AdjacencyRule, an implicit conversion exists from Distance to AdjacencyRule instances.  Distance instances convert as follows:
+
 - Distance.MANHATTAN -> AdjacencyRule.CARDINALS
 - Distance.CHEBYSHEV -> AdjacencyRule.EIGHT_WAY
 - Distance.EUCLIDEAN -> AdjacencyRule.EIGHT_WAY
-
-Furthermore, because specifying a radius shape, by definition, implies the distance calculation that creates that shape, an implicit conversion exists from Radius to Distance.  Radius instances convert as follows:
-
-- Radius.CIRCLE or Radius.SPHERE      -> Distance.EUCLIDEAN
-- Radius.SQUARE or Radius.CUBE        -> Distance.CHEBYSHEV
-- Radius.DIAMOND or Radius.OCTAHEDRON -> Distance.MANHATTAN
 
 The following code example demonstrates that Distance instances are implicitly converted to AdjacencyRule instances:
 
@@ -90,6 +88,12 @@ RectangleMapGenerator.Generate(testMap);
 // occurs -- the conversion is done automatically.
 List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Distance.EUCLIDEAN);
 ```
+## Radius to Distance
+Furthermore, because specifying a radius shape, by definition, implies the distance calculation that creates that shape, an implicit conversion exists from Radius to Distance.  Radius instances convert as follows:
+
+- Radius.CIRCLE or Radius.SPHERE      -> Distance.EUCLIDEAN
+- Radius.SQUARE or Radius.CUBE        -> Distance.CHEBYSHEV
+- Radius.DIAMOND or Radius.OCTAHEDRON -> Distance.MANHATTAN
 
 The following code example demonstrates that Radius instances are implicitly converted to Distance instances:
 
@@ -100,9 +104,27 @@ ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
 RectangleMapGenerator.Generate(testMap);
 
 // Create an AStar-based pathfinder -- see Pathfinding documentation for details,
-// however in short as the second parameter to its constructor, it takes a Distance
+// however in short, as the second parameter to its constructor it takes a Distance
 // instance specifying how to measure distance. Note that in this case a Radius instance
 // is passed, but no error occurs -- the conversion is done automatically.
+AStar pather = new AStar(testMap, Radius.SQUARE);
+var path = pather.ShortestPath(0, 0, 1, 2);
 ```
 
 # Explicit Conversions
+As made evident by the implicit [Radius to Distance](#radius-to-distance) conversion in the Implicit Conversions section, specifying a radius shape implicitly specifies the distance calculation that creates that shape.  Because GoRogue Radius instances exist for both 2D and 3D shapes, specifying a Distance instance does _not_ directly imply a radius shape, as there is no way to determine whether the 2D or equivalent 3D shape should be returned.  However, since most commonly the 2D shape is desired, an explicit conversion that defaults to the 2D shape does exist.  The conversion values are exactly like ones for Radius to Distance implicit conversion.  Distance instances convert as follows:
+
+- Distance.EUCLIDEAN -> Radius.CIRCLE
+- Distance.CHEBYSHEV -> Radius.SQUARE
+- Distance.MANHATTAN -> Radius.DIAMOND
+
+The following code example demonstrates that Distance instances are explicitly (but not implicitly) convertible to Radius instances:
+
+```C#
+// We manually cast, and retrieve Radius.DIAMOND
+Radius r = (Radius)Distance.MANHATTAN;
+
+// Distance instances are NOT implicitly convertible -- this line of code,
+// if uncommented, will generate an error:
+// Radius r = Distance.MANHATTAN;
+```
