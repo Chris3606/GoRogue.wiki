@@ -48,6 +48,7 @@ Because a method of determining adjacency is implied by specifying either a [Dis
 
 - Distance.MANHATTAN -> AdjacencyRule.CARDINALS
 - Distance.CHEBYSHEV -> AdjacencyRule.EIGHT_WAY
+- Distance.EUCLIDEAN -> AdjacencyRule.EIGHT_WAY
 
 Radius instances convert as follows:
 - Radius.CIRCLE or Radius.SPHERE      -> AdjacencyRule.EIGHT_WAY
