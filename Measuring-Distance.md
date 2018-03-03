@@ -62,6 +62,6 @@ double dist4 = Distance.EUCLIDEAN.DistanceBetween(2, 3);
 double dist5 = Distance.EUCLIDEAN.DistanceBetween(2, 3, 0);
 ```
 
-# Implicit Conversion to AdjacencyRule
+# Implicit Conversions
 
-# Explicit Conversion to Radius
+# Explicit Conversions
