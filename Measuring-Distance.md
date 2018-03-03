@@ -63,5 +63,46 @@ double dist5 = Distance.EUCLIDEAN.DistanceBetween(2, 3, 0);
 ```
 
 # Implicit Conversions
+Because specifying a Distance calculation method clearly implies a single associated AdjacencyRule, an implicit conversion exists from Distance to AdjacencyRule instances.  Distance instances convert as follows:
+- Distance.MANHATTAN -> AdjacencyRule.CARDINALS
+- Distance.CHEBYSHEV -> AdjacencyRule.EIGHT_WAY
+- Distance.EUCLIDEAN -> AdjacencyRule.EIGHT_WAY
+
+Furthermore, because specifying a radius shape, by definition, implies the distance calculation that creates that shape, an implicit conversion exists from Radius to Distance.  Radius instances convert as follows:
+
+- Radius.CIRCLE or Radius.SPHERE      -> Distance.EUCLIDEAN
+- Radius.SQUARE or Radius.CUBE        -> Distance.CHEBYSHEV
+- Radius.DIAMOND or Radius.OCTAHEDRON -> Distance.MANHATTAN
+
+The following code example demonstrates that Distance instances are implicitly converted to AdjacencyRule instances:
+
+```C#
+// Create a map that consists of one single rectangle -- see
+// Map Generation documentation for details.
+ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+RectangleMapGenerator.Generate(testMap);
+
+// Finds all distinct (un-connected) areas of a map.
+// See Map Generation documentation for details, however in short
+// as its second parameter, this function takes an AdjacencyRule
+// that specifies which locations are considered adjacent.
+// Note that in this case a Distance instance is passed, but no error
+// occurs -- the conversion is done automatically.
+List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Distance.EUCLIDEAN);
+```
+
+The following code example demonstrates that Radius instances are implicitly converted to Distance instances:
+
+```C#
+// Create a map that consists of one single rectangle -- see
+// Map Generation documentation for details.
+ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+RectangleMapGenerator.Generate(testMap);
+
+// Create an AStar-based pathfinder -- see Pathfinding documentation for details,
+// however in short as the second parameter to its constructor, it takes a Distance
+// instance specifying how to measure distance. Note that in this case a Radius instance
+// is passed, but no error occurs -- the conversion is done automatically.
+```
 
 # Explicit Conversions
