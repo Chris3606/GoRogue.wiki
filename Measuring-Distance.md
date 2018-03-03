@@ -1,5 +1,13 @@
 Like many grid-related classes, the Distance class cannot be instantiated, but instead provides pre-existing static class instances that represent the three possible methods of calculating distance -- Manhattan, Chebyshev, and Euclidean.
 
+# Code Examples
+Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
+
+```C#
+using GoRogue;
+using System.Collections.Generic;
+```
+
 # Distance Calculations
 There are generally 3 ways we can measure the distance between two points.  Each method defines space in a different way, affecting not only the distance between two specific points, but also in general the shape of a "radius" around any given point -- eg. which tiles are within _x_ units of a given position.
 
