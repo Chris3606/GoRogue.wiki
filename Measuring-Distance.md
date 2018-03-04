@@ -37,6 +37,8 @@ The Euclidean distance measurement is the most common definition of distance acc
 
 In the image below, the red square represents an arbitrary starting location.  The blue squares indicate locations within 1 distance unit of the starting location, according to Euclidean distance.  Similarly, the grey squares indicate those locations within 2 units, and the black squares represent those within 3:
 
+[[images/measuring_distance/euclidean_distance.PNG]]
+
 Note that the diagonal neighbors of the starting location are considered to be approximately 1.42 units away from the starting location, while cardinal neighbors are 1 unit away.  Thus, the radius shape formed by Euclidean distance is a circle (or in the case of a integer-grid, a close approximation).  While Euclidean distance does not generally match a particular movement scheme on an integer-grid, it can be useful in any case where straight-line distance is desired.
 
 ## GoRogue Representations
