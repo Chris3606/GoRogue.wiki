@@ -33,7 +33,7 @@ Practically, on a grid, Chebyshev distance represents distance measured as if th
 The resulting shape of the radius formed is a square.  Thus, by definition, Chebyshev distance is generally a useful distance measurement in games that allow unrestricted 8-way movement, where moving diagonally costs no more than moving in a cardinal direction.
 
 ## Euclidean Distance
-The Euclidean distance measurement is the most common definition of distance according a mathematical (Euclidean) coordinate plane.  Distance between two points is defined as the length of a line segment connecting them.  In 2D, given 2 points (x1, y1) and (x2, y2), Euclidean distance is _sqrt((x2-x1)^2 + (y2-y1)^2))_.
+The Euclidean distance measurement is the most common definition of distance according a mathematical (Euclidean) coordinate plane.  Distance between two points is defined as the length of a line segment connecting them.  In 2D, given 2 points (x1, y1) and (x2, y2), Euclidean distance is _sqrt((x2-x1)^2 + (y2-y1)^2)_.
 
 In the image below, the red square represents an arbitrary starting location.  The blue squares indicate locations within 1 distance unit of the starting location, according to Euclidean distance.  Similarly, the grey squares indicate those locations within 2 units, and the black squares represent those within 3:
 
