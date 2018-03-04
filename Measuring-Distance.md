@@ -24,7 +24,7 @@ The Chebyshev distance calculation, commonly known as the "maximum metric" in ma
 
 [[images/measuring_distance/chebyshev_distance_def.PNG]]
 
-On the above grid, the difference in the x-value of the two red points is (TO FILL), and the difference in the y-values is (TO FILL).  The maximum of (TO FILL) and (TO FILL) is (TO FILL), and thus the Chebyshev distance is (TO FILL).
+On the above grid, the difference in the x-value of the two red points is _2-0=**2**_, and the difference in the y-values is _3-0=**3**_.  The maximum of 2 and 3 is 3, and thus the Chebyshev distance between the two points is 3 units.
 
 Practically, on a grid, Chebyshev distance represents distance measured as if the shortest path between two points can take steps in any of the 8 directions at equal cost.  In the image below, the red square represents an arbitrary starting location.  The blue squares indicate locations within 1 distance unit of the starting location, according to Chebyshev distance.  Similarly, the grey squares indicate those locations within 2 units, and the black squares represent those within 3:
 

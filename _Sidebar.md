@@ -1,6 +1,7 @@
 # Table of Contents
 - [Home](#home)
 - [Getting Started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/)
+    - [RLNET Project Setup](https://github.com/Chris3606/GoRogue/wiki/RLNET-Project-Setup/)
 - [Grid System](https://github.com/Chris3606/GoRogue/wiki/Grid-System/)
     - [Grid Positions](https://github.com/Chris3606/GoRogue/wiki/Grid-Positions/)
     - [Dealing with Directions](https://github.com/Chris3606/GoRogue/wiki/Dealing-with-Directions/)
