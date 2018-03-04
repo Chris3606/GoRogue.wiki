@@ -8,7 +8,7 @@
     - [Getting Neighbors](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors/)
     - [Line Creation](https://github.com/Chris3606/GoRogue/wiki/Line-Creation/) (docs coming soon)
     - [Measuring Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance)
-    - [Radius Shapes](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes/) (docs coming soon)
+    - [Radius Shapes](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes/)
     - [Representing Rectangles](https://github.com/Chris3606/GoRogue/wiki/Representing-Rectangles/)
 - [Dice Rolling](https://github.com/Chris3606/GoRogue/wiki/Dice-Rolling/)
 - [Effects System](https://github.com/Chris3606/GoRogue/wiki/Effects-System/) (docs coming soon)
