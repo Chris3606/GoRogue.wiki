@@ -10,7 +10,7 @@
     - [Measuring Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance)
     - [Radius Shapes](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes/)
     - [Representing Rectangles](https://github.com/Chris3606/GoRogue/wiki/Representing-Rectangles/)
-    - [Retrieving Locations in a Radius](https://github.com/Chris3606/GoRogue/wiki/Retrieving-Locations-in-a-Radius/) (DCS)
+    - [Retrieving Locations in a Radius](https://github.com/Chris3606/GoRogue/wiki/Retrieving-Locations-in-a-Radius/)
 - [Dice Rolling](https://github.com/Chris3606/GoRogue/wiki/Dice-Rolling/)
 - [Effects System](https://github.com/Chris3606/GoRogue/wiki/Effects-System/) (docs coming soon)
 - [Field of View](https://github.com/Chris3606/GoRogue/wiki/Field-Of-View/) (docs coming soon)
