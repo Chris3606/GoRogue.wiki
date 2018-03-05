@@ -1,5 +1,12 @@
 The RadiusAreaProvider class provides a convenient way to iterate through all locations within a radius, given a distace calculation or radius shape, and radius length.
 
+# Code Examples
+Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
+
+```C#
+using GoRogue;
+```
+
 # Creating a RadiusAreaProvider
 The constructor of RadiusAreaProvider takes the center point of the radius, length of the radius, [Distance calculation](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance)/[Radius shape](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes), and optionally a rectangle with which to bound returned values:
 
