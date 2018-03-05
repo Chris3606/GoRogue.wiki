@@ -5,6 +5,9 @@ Code examples in this section show only code in the Main function. The code prov
 
 ```C#
 using GoRogue;
+using GoRogue.MapGeneration;
+using GoRogue.MapGeneration.Generators;
+using GoRogue.Pathing;
 ```
 
 # Distance Calculations
