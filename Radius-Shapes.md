@@ -1,5 +1,15 @@
 Like many grid-related classes, the Radius class cannot be instantiated, but instead provides pre-existing static class instances that represent the possible shapes of a radius resulting from the various methods of calculating [distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance).  While radius in itself currently provides no unique functions, it is implicitly convertible to both the [Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance) and [AdjacencyRule](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors) classes, and as such Radius can be provided as a parameter wherever Distance or AdjacencyRule instances are specified.
 
+# Code Examples
+Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
+
+```C#
+using GoRogue;
+using GoRogue.MapGeneration;
+using GoRogue.MapGeneration.Generators;
+using GoRogue.Pathing;
+```
+
 # Radius Shapes
 There are 6 shapes GoRogue provides instances for -- three 2D shapes, and three corresponding 3D shapes.  2D shapes include Radius.CIRCLE, Radius.DIAMOND, and Radius.SQUARE. The corresponding 3D shapes are Radius.SPHERE (corresponding to Radius.CIRCLE), Radius.OCTAHEDRON (corresponding to Radius.DIAMOND), and Radius.CUBE (corresponding to Radius.SQUARE).
 
