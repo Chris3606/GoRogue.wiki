@@ -1,4 +1,4 @@
-The RadiusAreaProvider class provides a convenient way to iterate through all locations within a radius, given a distace calculation or radius shape, and radius length.
+The RadiusAreaProvider class provides a convenient way to iterate through all locations within a radius, given a distance calculation or radius shape, and radius length.
 
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
@@ -55,3 +55,6 @@ RadiusAreaProvider prov = new RadiusAreaProvider(5, 6, 3, Radius.CIRCLE);
 foreach (Coord pos in prov.Positions())
     Console.Write(pos + ", ");
 ```
+
+## Order of Returned Coordinates
+In the case that MANHATTAN or CHEBYSHEV distance is used, it is guaranteed that locations are returned in order of distance away from the start.  Since the class does _not_ use a priority queue, this is not guaranteed if EUCLIDEAN distance is used.
