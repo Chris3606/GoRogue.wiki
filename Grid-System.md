@@ -19,3 +19,5 @@ The Radius class allows defining a "shape" that constitutes a radius (circle, sq
 
 # [Representing Rectangles](https://github.com/Chris3606/GoRogue/wiki/Representing-Rectangles)
 The Rectangle class provides an efficient way to represent a rectangular portion of a grid.  It provides many different ways to create such a rectangle, as well as helpful operations that can prove useful in bounds checking and even map generation.
+# [Retrieving Locations in a Radius](https://github.com/Chris3606/GoRogue/wiki/Retrieving-Locations-in-a-Radius)
+The RadiusAreaProvider class provides a convenient way to all retrieve locations inside a radius of a given size and shape.
