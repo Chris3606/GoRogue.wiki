@@ -25,7 +25,7 @@ class Monster
         set
         {
             _hp = value;
-            System.Console.WriteLine("Monster took damage, how has " + _hp + " HP.");
+            System.Console.WriteLine("Monster took damage, now has " + _hp + " HP.");
         }
     }
 
@@ -115,7 +115,7 @@ class Monster
         set
         {
             _hp = value;
-            System.Console.WriteLine("Monster took damage, how has " + _hp + " HP.");
+            System.Console.WriteLine("An effect triggered; monster now has " + _hp + " HP.");
         }
     }
 
@@ -170,14 +170,21 @@ class Program
         // Effect that triggers instantaneously, so it happens only when we call Trigger
         // and cannot be added to any EffectTrigger
         Damage myDamage = new Damage(Damage.INSTANT);
+        Console.WriteLine("Triggering instantaneous effect...");
         myDamage.Trigger(new DamageArgs(myMonster, 2));
 
         EffectTrigger<DamageArgs> trigger = new EffectTrigger<DamageArgs>();
+        // We add one 3-round damage over time effect, one infinite damage effect.
+        trigger.Add(new Damage(3));
+        trigger.Add(new Damage(Damage.INFINITE));
 
-        // TODO: Hold up via input until we want to begin rounds, to allow for reading of instant
-        // damage results
-        for (int rounds = 1; rounds <= 4; rounds++)
+        // TODO: Print effects, or potentially demo cancellation
+        System.Console.WriteLine("Enter a character to advance to the first turn: ");
+        System.Console.Read();
+        for (int round = 1; round <= 4; round++)
         {
+            System.Console.WriteLine("Triggering round " + round + "....");
+            
             // TODO: To be continued; print effects, wait for input on turn,
             // and call trigger.
         }
