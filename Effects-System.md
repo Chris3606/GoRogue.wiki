@@ -178,15 +178,16 @@ class Program
         trigger.Add(new Damage(3));
         trigger.Add(new Damage(Damage.INFINITE));
 
-        // TODO: Print effects, or potentially demo cancellation
+        System.Console.WriteLine("Current Effects: " + trigger);
         System.Console.WriteLine("Enter a character to advance to the first turn: ");
         System.Console.Read();
         for (int round = 1; round <= 4; round++)
         {
             System.Console.WriteLine("Triggering round " + round + "....");
-            
-            // TODO: To be continued; print effects, wait for input on turn,
-            // and call trigger.
+            trigger.TriggerEffects(new DamageArgs(2));
+            System.Console.WriteLine("Current Effects: " + trigger);
+            System.Console.WriteLine("Enter a character to trigger round " + round);
+            System.Console.Read();
         }
     }
 }
