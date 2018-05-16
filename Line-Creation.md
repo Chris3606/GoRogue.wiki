@@ -14,7 +14,10 @@ using System.Linq;
 ```
 
 # Bresenham's Line Algorithm
-This algorithm is by many accounts the most popular in roguelike development.  It produces accurate lines quickly in most circumstances.  We can simply call the aforementioned `Get` function, specifying `Lines.Algorithm.BRESENHAM` as the algorithm, to retrieve a line as determined by this algorithm:
+This algorithm is by many accounts the most popular in roguelike development.  It produces accurate lines quickly in most circumstances.  We can simply call the aforementioned `Get` function, specifying `Lines.Algorithm.BRESENHAM` as the algorithm, to retrieve a line as determined by this algorithm.
+
+# Digital Differential Analyzer (DDA)
+This algorithm is very similar to Bresenham's line algorithm in the result it yields
 
 ```C#
         // Initialize "root console" -- the main window of the game.
@@ -55,9 +58,8 @@ This algorithm is by many accounts the most popular in roguelike development.  I
                     RootConsole.Print(x, y, ".", RLColor.White);
 
             foreach (var point in line)
-                RootConsole.Print(point.X, point.Y, "x", RLNET.Yellow);
+                RootConsole.Print(point.X, point.Y, "x", RLColor.Yellow);
 
             RootConsole.Draw();
         }
-
 ```
