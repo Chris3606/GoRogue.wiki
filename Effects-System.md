@@ -46,7 +46,7 @@ class DamageArgs : EffectArgs
     public DamageArgs(Monster target, int damageBonus)
     {
         Target = target;
-        DamageBonus = damageBonus
+        DamageBonus = damageBonus;
     }
 }
 
@@ -63,7 +63,7 @@ class Damage : Effect<DamageArgs>
     { }
 
     // Our damage is 1d6, plus the damage bonus.
-    protected override void onTrigger(DamageArgs args)
+    protected override void OnTrigger(DamageArgs args)
     {
         // Rolls 1d6 -- see Dice Rolling documentation for details
         int damageRoll = Dice.Roll("1d6");
@@ -136,7 +136,7 @@ class DamageArgs : EffectArgs
     public DamageArgs(Monster target, int damageBonus)
     {
         Target = target;
-        DamageBonus = damageBonus
+        DamageBonus = damageBonus;
     }
 }
 
@@ -153,7 +153,7 @@ class Damage : Effect<DamageArgs>
     { }
 
     // Our damage is 1d6, plus the damage bonus.
-    protected override void onTrigger(DamageArgs args)
+    protected override void OnTrigger(DamageArgs args)
     {
         // Rolls 1d6 -- see Dice Rolling documentation for details
         int damageRoll = Dice.Roll("1d6");
