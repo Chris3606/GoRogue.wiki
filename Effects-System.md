@@ -170,7 +170,7 @@ class Program
         // Effect that triggers instantaneously, so it happens only when we call Trigger
         // and cannot be added to any EffectTrigger
         Damage myDamage = new Damage(Damage.INSTANT);
-        Console.WriteLine("Triggering instantaneous effect...");
+        System.Console.WriteLine("Triggering instantaneous effect...");
         myDamage.Trigger(new DamageArgs(myMonster, 2));
 
         EffectTrigger<DamageArgs> trigger = new EffectTrigger<DamageArgs>();
@@ -184,7 +184,7 @@ class Program
         for (int round = 1; round <= 4; round++)
         {
             System.Console.WriteLine("Triggering round " + round + "....");
-            trigger.TriggerEffects(new DamageArgs(2));
+            trigger.TriggerEffects(new DamageArgs(myMonster, 2));
             System.Console.WriteLine("Current Effects: " + trigger);
             System.Console.WriteLine("Enter a character to trigger round " + round);
             System.Console.Read();
