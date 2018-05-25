@@ -180,14 +180,14 @@ class Program
 
         System.Console.WriteLine("Current Effects: " + trigger);
         System.Console.WriteLine("Enter a character to advance to the first turn: ");
-        System.Console.Read();
+        System.Console.ReadLine();
         for (int round = 1; round <= 4; round++)
         {
             System.Console.WriteLine("Triggering round " + round + "....");
             trigger.TriggerEffects(new DamageArgs(myMonster, 2));
             System.Console.WriteLine("Current Effects: " + trigger);
-            System.Console.WriteLine("Enter a character to trigger round " + round);
-            System.Console.Read();
+            System.Console.WriteLine("Enter a character to trigger round " + (round + 1));
+            System.Console.ReadLine();
         }
     }
 }
