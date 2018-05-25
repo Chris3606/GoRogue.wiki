@@ -25,7 +25,7 @@ class Monster
         set
         {
             _hp = value;
-            System.Console.WriteLine("Monster took damage, now has " + _hp + " HP.");
+            System.Console.WriteLine("Monster HP changed, now has " + _hp + " HP.");
         }
     }
 
@@ -121,7 +121,7 @@ class Monster
 
     public Monster(int startingHP)
     {
-        HP = startingHP;
+        _hp = startingHP;
     }
 }
 
