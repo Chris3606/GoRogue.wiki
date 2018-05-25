@@ -31,7 +31,7 @@ class Monster
 
     public Monster(int startingHP)
     {
-        HP = startingHP;
+        _hp = startingHP;
     }
 }
 
