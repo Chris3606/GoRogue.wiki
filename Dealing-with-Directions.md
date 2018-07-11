@@ -35,18 +35,18 @@ Again, the red location represents an arbitrary starting location.  The blue squ
 This coordinate plane is used as the basis for "scene coordinates" in many visual game libraries such as Unity.  
 
 ## Defining the Coordinate Plane
-Because both of these coordinate planes are so common, GoRogue provides the functionality to "modify" the DeltaX and DeltaY properties of its Direction instances.  This is accomplished using the Direction.YIncreaseUpwards boolean property.  It defaults to false.  When set to false, the coordinate plane is set to define the [Standard Screen Coordinates](#standard-screen-coordinates) coordinate plane, where y-values decrease upwards, and increase downwards.  When set to true, the coordinate plane defines the [Standard Mathematical Coordinates](#standard-mathematical-coordinates) coordinate plane, where y-values decrease _downwards_ and increase _upwards_:
+Because both of these coordinate planes are so common, GoRogue provides the functionality to "modify" the DeltaX and DeltaY properties of its Direction instances.  This is accomplished using the Direction.YIncreaseUpward boolean property.  It defaults to false.  When set to false, the coordinate plane is set to define the [Standard Screen Coordinates](#standard-screen-coordinates) coordinate plane, where y-values decrease upwards, and increase downwards.  When set to true, the coordinate plane defines the [Standard Mathematical Coordinates](#standard-mathematical-coordinates) coordinate plane, where y-values decrease _downwards_ and increase _upwards_:
 
 ```C#
-Direction.YIncreasesUpwards = false; // This is the default if the value is never set
+Direction.YIncreasesUpward = false; // This is the default if the value is never set
 
 // Standard Screen Coordinates
 System.Console.WriteLine($"DeltaX and DeltaY for UP: ({Direction.UP.DeltaX}, {Direction.UP.DeltaY})");
 System.Console.WriteLine($"DeltaX and DeltaY for DOWN: ({Direction.DOWN.DeltaX}, {Direction.DOWN.DeltaY})");
 
 
-System.Console.WriteLine("\nFlipping YIncreasesUpwards to true...");
-Direction.YIncreasesUpwards = true;
+System.Console.WriteLine("\nFlipping YIncreasesUpward to true...");
+Direction.YIncreasesUpward = true;
 
 // Standard Mathematical Coordinates
 System.Console.WriteLine($"DeltaX and DeltaY for UP: ({Direction.UP.DeltaX}, {Direction.UP.DeltaY})");
