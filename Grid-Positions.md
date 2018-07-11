@@ -196,7 +196,7 @@ System.Console.WriteLine(midpoint); // Prints (3, 4)
 ```
 
 ## Comparing Euclidean Distances Quickly
-The EuclideanDistanceMagnitude function is useful when comparing Euclidean distances.  Given two positions, instead of producing standard Euclidean distance, i.e. `sqrt((x2 - x1)^2 + (y2 - y1)^2)`, it instead produces simply `(x2 - x1)^2 + (y2 - y1)^2`.  This is exactly the Euclidean distance formula, but without the square root.  The square root is relatively time-expensive to compute, and does not change magnitude differential.  Thus, when one is simply comparing two distances (i.e. is the distance between points P1 and P2 greater than the distance between P3 and P4?), the square root is unnecessary, and as such using this function will produce the same result but in less time:
+The `EuclideanDistanceMagnitude` function is useful when comparing Euclidean distances.  Given two positions, instead of producing standard Euclidean distance, i.e. `sqrt((x2 - x1)^2 + (y2 - y1)^2)`, it instead produces simply `(x2 - x1)^2 + (y2 - y1)^2`.  This is exactly the Euclidean distance formula, but without the square root.  The square root is relatively time-expensive to compute, and does not change magnitude differential.  Thus, when one is simply comparing two distances (i.e. is the distance between points P1 and P2 greater than the distance between P3 and P4?), the square root is unnecessary, and as such using this function will produce the same result but in less time:
 
 ```C#
 Coord c1 = Coord.Get(1, 2);
@@ -228,4 +228,4 @@ System.Console.WriteLine("Dist c2 > Dist c1: " + distGreater);
 System.Console.WriteLine("Dist Mag c2 > Dist Mag c1: " + distMagGreater);
 ```
 
-We can also pass the points as (to be continued)
+As before with the `BearingOfLine` function, we can also pass the points as a pair of ints dx and dy, which specify the distance between the two points, a Coord that specifies the same, or four integers representing the x and y values of each point.
