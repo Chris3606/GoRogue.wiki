@@ -133,8 +133,8 @@ System.Console.WriteLine(myArray[indexForCoord]); // Prints true
 Various functions are also provided to extract the Coord, or x and y values individually, from an index:
 
 ```C#
-readonly int WIDTH = 5;
-readonly int HEIGHT = 4;
+int WIDTH = 5;
+int HEIGHT = 4;
 
 // Get 1D index for (1, 2), assuming 2D width of WIDTH
 int indexForPosition = Coord.ToIndex(1, 2, WIDTH);
