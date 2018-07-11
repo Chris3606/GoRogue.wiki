@@ -26,7 +26,7 @@ Coord instances cannot be created using a constructor and instances cannot be mo
 
 ```C#
 // Gets coord representing position with x-value 2, and y-value 5
-Coord c1 = Coord.Get(2, 5)
+Coord c1 = Coord.Get(2, 5);
 // They also provide overloaded ToString operators - prints (2, 5)
 System.Console.WriteLine(c1);
 ```
