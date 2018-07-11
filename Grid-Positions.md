@@ -204,16 +204,16 @@ Coord c2 = Coord.Get(6, 2);
 
 // Distance between c3 and c4 is greater than the distance between c1 and c2
 Coord c3 = Coord.Get(5, 7);
-Coord c4 = Coord.Get(15, 7)
+Coord c4 = Coord.Get(15, 7);
 
 // See Distance documentation for details on usage -- simply produces the actual
 // Euclidean distance between the specified points
-int euclideanDist1 = Distance.Euclidean.DistanceBetween(c1, c2);
-int euclideanDist2 = Distance.Euclidean.DistanceBetween(c3, c4);
+double euclideanDist1 = Distance.EUCLIDEAN.Calculate(c1, c2);
+double euclideanDist2 = Distance.EUCLIDEAN.Calculate(c3, c4);
 
 // Calculate result from EuclideanDistanceMagnitude
-int euclideanDistMag1 = Coord.EuclideanDistanceMagnitude(c1, c2);
-int euclideanDistMag2 = Coord.EuclideanDistanceMagnitude(c3, c4);
+double euclideanDistMag1 = Coord.EuclideanDistanceMagnitude(c1, c2);
+double euclideanDistMag2 = Coord.EuclideanDistanceMagnitude(c3, c4);
 
 // The values calculated are different...
 System.Console.WriteLine("Distance: " + euclideanDist1 + ", " + euclideanDist2);
