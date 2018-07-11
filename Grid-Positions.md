@@ -176,7 +176,7 @@ System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(1, 1));
 
 // We switch UP to having a positive DeltaY value.  Thus, the bearing of the same
 // line this time 45 degrees
-Direction.YIncreasesUpwards = true;
+Direction.YIncreasesUpward = true;
 System.Console.WriteLine("Bearing of line is: " + Coord.BearingOfLine(start, end));
 ```
 
