@@ -31,7 +31,7 @@ The following code example demonstrates that Radius instances are implicitly con
 ```C#
 // Create a map that consists of one single rectangle -- see
 // Map Generation documentation for details.
-ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+ArrayMap<bool> testMap = new ArrayMap<bool>(10, 10);
 RectangleMapGenerator.Generate(testMap);
 
 // Create an AStar-based pathfinder -- see Pathfinding documentation for details,
@@ -54,7 +54,7 @@ The following code example demonstrates that Radius is implicitly convertable to
 ```C#
 // Create a map that consists of one single rectangle -- see
 // Map Generation documentation for details.
-ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+ArrayMap<bool> testMap = new ArrayMap<bool>(10, 10);
 RectangleMapGenerator.Generate(testMap);
 
 // Finds all distinct (un-connected) areas of a map.
