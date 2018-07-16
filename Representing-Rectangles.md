@@ -69,6 +69,13 @@ Although this static field is provided for convenience and efficiency when an em
 # Data About Rectangles
 Once we have created a Rectangle instance, it exposes a number of useful properties containing various pieces of information.
 
+## Center Point
+We can easily retrieve the center point of the rectangle, rounded down to the nearest integer value in the case that the center point is between two grid locations:
+
+```C#
+Rectangle myRect = new Rectangle(0, 0, 50, 25);
+System.Console.WriteLine(myRect.Center);
+```
 ## IsEmpty
 The IsEmpty property retrieves whether or not the rectangle is empty -- eg. whether or not it has an width and height of 0:
 
@@ -81,35 +88,14 @@ Rectangle myRect = new Rectangle(100, 50, 0, 0);
 System.Console.WriteLine("Another empty rectangle IsEmpty: " + myRect.IsEmpty);
 ```
 
-## Center Point
-We can easily retrieve the center point of the rectangle, rounded down to the nearest integer value in the case that the center point is between two grid locations:
+## Position and Extents
+We can also easily access a rectangle's position, and its extent.  Its minimum extent is the lowest x and y values that are encompassed by the rectangle, and its maximum extent is the highest x and y values that are included in the Rectangle.  As stated previously, a Rectangle's position is defined as its minimum x and y values, so its position is always equal to its minimum extent. These properties are accessible as `Rectangle.MinExtent`, `Rectangle.MaxExtent`, and `Rectangle.Position`.  The individual x and y values for these are also accessible via `Rectangle.MinExtentX`/`Rectangle.MinExtentY`, `Rectangle.MaxExtentX`/`Rectangle.MaxExtentY`, and `Rectangle.X`/`Rectangle.Y`:
 
 ```C#
 Rectangle myRect = new Rectangle(0, 0, 50, 25);
-System.Console.WriteLine(myRect.Center);
-```
-
-## Minimum Corner
-We can also retrieve the "minimum corner", eg the lowest x and lowest y value that are included in the rectangle's bounds:
-```C#
-Rectangle myRect = new Rectangle(0, 0, 50, 25);
-System.Console.WriteLine(myRect.MinCorner);
-
-// We can also retrieve the X- and Y- values separately
-System.Console.WriteLine("Minimum X-Value: " + myRect.X);
-System.Console.WriteLine("Minimum Y-Value: " + myRect.Y);
-```
-
-## Maximum Corner
-Similarly, we can retrieve the "maximum corner", eg the highest x and highest y value that are included in the rectangle's bounds:
-
-```C#
-Rectangle myRect = new Rectangle(0, 0, 50, 25);
-System.Console.WriteLine(myRect.MaxCorner);
-
-// We can also retrieve the X- and Y- values separately
-System.Console.WriteLine("Maximum X-Value: " + myRect.MaxX);
-System.Console.WriteLine("Maximum Y-Value: " + myRect.MaxY);
+System.Console.WriteLine(myRect.MinExtent);
+System.Console.WriteLine(myRect.Position); // Equal to MinExtent
+System.Console.WriteLine(myRect.MaxExtent);
 ```
 
 ## Width and Height
@@ -118,6 +104,46 @@ The width and height of the rectangle are also available as properties:
 Rectangle myRect = new Rectangle(0, 0, 50, 25);
 System.Console.WriteLine("Width: " + myRect.Width + ", Height: " + myRect.Height);
 ```
+# Pseudo-Modification of Rectangles
+Although the Rectangle class is immutable (none of its properties can be changed), it is a value type and as such may be re-allocated frequently without significant performance concern, and it provides a number of functions that return new Rectangles, that are modified in certain ways.
+
+## Modifying Position
+We can modify position by specifying a new position, or only a new x/new y value.  We may also specify a delta-change, instead of an absolute value.  In addition, we can specify a direction to move a new Rectangle in.  Finally, we may specify a new center point:
+
+```C#
+Rectangle myRect = new Rectangle(0, 0, 10, 10);
+
+// Specify the position as either a Coord or x and y values; these
+// moves are equivalent
+myRect = myRect.Move(Coord.Get(1, 1));
+// myRect = myRect.Move(1, 1);
+System.Console.WriteLine(myRect); // Moved to (1, 1) -> (10, 10)
+
+// You can also specify only a new x value, or only a new y-value.
+myRect = myRect.MoveX(2);
+myRect = myRect.MoveY(3);
+System.Console.WriteLine(myRect); // Moved to (2, 3) -> (11, 12)
+
+// In addition, we can specify delta-change values using Translate.  Again,
+// the following 2 statements are equivalent
+myRect = myRect.Translate(-1, -2); // Subtracts 1 from the x-value, and subtracts 2 from the y-value
+// myRect = myRect.Translate(Coord.Get(-1, -2));
+System.Console.WriteLine(myRect); // Moved back to (1, 1) -> (10, 10)
+
+// Similarly, we can specify only delta-x values, or only delta-y values.
+myRect = myRect.TranslateX(1);
+myRect = myRect.TranslateX(2);
+System.Console.WriteLine(myRect); // Moved back to (2, 3) -> (11, 12)
+
+// Here we move the Rectangle in the specified direction
+myRect = myRect.MoveIn(Direction.UP);
+System.Console.WriteLine(myRect); // Moved to (2, 2) -> (11, 11)
+
+// We can also specify a center point
+myRect = myRect.CenterOn(5, 5);
+System.Console.WriteLine(myRect);
+```
+
 # Operations on Rectangles
 Numerous functions are provided to allow operations on rectangles.
 
