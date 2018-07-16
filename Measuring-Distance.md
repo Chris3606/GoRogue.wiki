@@ -44,7 +44,7 @@ In the image below, the red square represents an arbitrary starting location.  T
 
 [[images/measuring_distance/euclidean_distance.PNG]]
 
-Note that the diagonal neighbors of the starting location are considered to be approximately 1.42 units away from the starting location, while cardinal neighbors are 1 unit away.  Thus, the radius shape formed by Euclidean distance is a circle (or in the case of a integer-grid, a close approximation).  While Euclidean distance does not generally match a particular movement scheme on an integer-grid, it can be useful in any case where straight-line distance is desired.
+Note that the diagonal neighbors of the starting location are considered to be approximately 1.41 units away from the starting location, while cardinal neighbors are 1 unit away.  Thus, the radius shape formed by Euclidean distance is a circle (or in the case of a integer-grid, a close approximation).  While Euclidean distance does not generally match a particular movement scheme on an integer-grid, it can be useful in any case where straight-line distance is desired.
 
 ## GoRogue Representations
 GoRogue representations of these distance calculation methods are straightforward.  The Distance.MANHATTAN instance represents the [Manhattan distance](#manhattan-distance) calculation, Distance.CHEBYSHEV represents the [Chebyshev distance](#chebyshev-distance) calculation, and Distance.EUCLIDEAN represents the [Euclidean distance](#euclidean-distance) calculation.
