@@ -203,27 +203,27 @@ Coord start = Coord.Get(5, 6);
 // Gets All 8 neighbors, returning ones in cardinal directions first, then
 // ones in diagonal directions -- in order UP, DOWN, LEFT, RIGHT, UP_LEFT,
 // UP_RIGHT, DOWN_LEFT, DOWN_RIGHT
-foreach (Direction d in AdjacencyRule.EIGHT_WAY.Neighbors(start))
-    System.Console.WriteLine(d);
+foreach (Coord c in AdjacencyRule.EIGHT_WAY.Neighbors(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // The neighbors function also provides an overload that works
 // by taking an x and y-value, rather than a coord
-foreach (Direction d in AdjacencyRule.EIGHT_WAY.Neighbors(5, 6))
-    System.Console.WriteLine(d);
+foreach (Coord c in AdjacencyRule.EIGHT_WAY.Neighbors(5, 6))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Gets 4 neighbors in cardinal directions, in order UP, DOWN, LEFT, RIGHT
-foreach (Direction d in AdjacencyRule.CARDINALS.Neighbors(start))
-    System.Console.WriteLine(d);
+foreach (Coord c in AdjacencyRule.CARDINALS.Neighbors(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Gets 4 neighbors in diagonal directions, in order UP_LEFT, UP_RIGHT, DOWN_LEFT, DOWN_RIGHT
-foreach (Direction d in AdjacencyRule.DIAGONALS.Neighbors(start))
-    System.Console.WriteLine(d);
+foreach (Coord c in AdjacencyRule.DIAGONALS.Neighbors(start))
+    System.Console.WriteLine(c);
 ```
 
 ## NeighborsClockwise
@@ -234,28 +234,28 @@ Coord start = Coord.Get(5, 6);
 
 // Yields all 8 neighbors, in clockwise order, starting with the neighbor in
 // the UP direction, since no direction was specified
-foreach(Direction d in AdjacencyRule.EIGHT_WAY.NeighborsClockwise(start))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.EIGHT_WAY.NeighborsClockwise(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Yields all 8 neighbors, in clockwise order, starting with the neighbor in
 // the LEFT direction.
-foreach(Direction d in AdjacencyRule.EIGHT_WAY.NeighborsClockwise(start, Direction.LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.EIGHT_WAY.NeighborsClockwise(start, Direction.LEFT))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // The location in either case can also be specified using an x and y value
-foreach(Direction d in AdjacencyRule.EIGHT_WAY.NeighborsClockwise(5, 6, Direction.LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.EIGHT_WAY.NeighborsClockwise(5, 6, Direction.LEFT))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Yields the 4 neighbors in cardinal directions, in clockwise order, starting
 // with the neighbor in the UP direction, since no direction was specified
-foreach(Direction d in AdjacencyRule.CARDINALS.NeighborsClockwise(start))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.CARDINALS.NeighborsClockwise(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
@@ -264,16 +264,16 @@ System.Console.WriteLine();
 // cardinal direction -- thus the first clockwise direction will be
 // used as the starting point.  Thus, the neighbors are returned starting
 // with the one in the LEFT direction.
-foreach(Direction d in AdjacencyRule.CARDINALS.NeighborsClockwise(start, Direction.DOWN_LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.CARDINALS.NeighborsClockwise(start, Direction.DOWN_LEFT))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Yields the 4 neighbors in diagonal directions, in clockwise order,
 // starting with the neighbor in the UP_RIGHT direction, since no direction
 // was specified.
-foreach(Direction d in AdjacencyRule.DIAGONALS.NeighborsClockwise(start))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.DIAGONALS.NeighborsClockwise(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
@@ -281,8 +281,8 @@ System.Console.WriteLine();
 // starting direction specified is LEFT, but, that is not a diagonal direction --
 // thus the first clockwise direction will be used as the starting point.  Thus,
 // the neighbors are returned starting with the one in the UP_LEFT direction.
-foreach(Direction d in AdjacencyRule.DIAGONALS.NeighborsClockwise(start, Direction.LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.DIAGONALS.NeighborsClockwise(start, Direction.LEFT))
+    System.Console.WriteLine(c);
 ```
 
 ## NeighborsCounterClockwise
@@ -293,28 +293,28 @@ Coord start = Coord.Get(5, 6);
 
 // Yields all 8 neighbors, in counter-clockwise order, starting with the neighbor in
 // the UP direction, since no direction was specified
-foreach(Direction d in AdjacencyRule.EIGHT_WAY.NeighborsCounterClockwise(start))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.EIGHT_WAY.NeighborsCounterClockwise(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Yields all 8 neighbors, in counter-clockwise order, starting with the neighbor in
 // the LEFT direction.
-foreach(Direction d in AdjacencyRule.EIGHT_WAY.NeighborsCounterClockwise(start, Direction.LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.EIGHT_WAY.NeighborsCounterClockwise(start, Direction.LEFT))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // The location in either case can also be specified using an x and y value
-foreach(Direction d in AdjacencyRule.EIGHT_WAY.NeighborsCounterClockwise(5, 6, Direction.LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.EIGHT_WAY.NeighborsCounterClockwise(5, 6, Direction.LEFT))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Yields the 4 neighbors in cardinal directions, in counter-clockwise order, starting
 // with the neighbor in the UP direction, since no direction was specified
-foreach(Direction d in AdjacencyRule.CARDINALS.NeighborsCounterClockwise(start))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.CARDINALS.NeighborsCounterClockwise(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
@@ -323,16 +323,16 @@ System.Console.WriteLine();
 // cardinal direction -- thus the first counter-clockwise direction will be
 // used as the starting point.  Thus, the neighbors are returned starting
 // with the one in the DOWN direction.
-foreach(Direction d in AdjacencyRule.CARDINALS.NeighborsCounterClockwise(start, Direction.DOWN_LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.CARDINALS.NeighborsCounterClockwise(start, Direction.DOWN_LEFT))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
 // Yields the 4 neighbors in diagonal directions, in counter-clockwise order,
 // starting with the neighbor in the UP_LEFT direction, since no direction
 // was specified.
-foreach(Direction d in AdjacencyRule.DIAGONALS.NeighborsCounterClockwise(start))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.DIAGONALS.NeighborsCounterClockwise(start))
+    System.Console.WriteLine(c);
 
 System.Console.WriteLine();
 
@@ -340,8 +340,8 @@ System.Console.WriteLine();
 // starting direction specified is LEFT, but, that is not a diagonal direction --
 // thus the first counter-clockwise direction will be used as the starting point.  Thus,
 // the neighbors are returned starting with the one in the DOWN_LEFT direction.
-foreach(Direction d in AdjacencyRule.DIAGONALS.NeighborsCounterClockwise(start, Direction.LEFT))
-    System.Console.WriteLine(d);
+foreach(Coord c in AdjacencyRule.DIAGONALS.NeighborsCounterClockwise(start, Direction.LEFT))
+    System.Console.WriteLine(c);
 ```
 
 ## Order of Returned Coordinates
