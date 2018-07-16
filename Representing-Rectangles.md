@@ -40,14 +40,14 @@ Rectangle myRect = new Rectangle(0, 0, 50, 25);
 System.Console.WriteLine(myRect);
 ```
 
-We can also create a rectangle using 2 Coords - in this case, the first is the corner with the minimum x and y values, and the second is interpreted as the opposing corner (the one with the maximum x and y values).  The below rectangle is identical to the one above, but we create it by specifying the "minimum" and "maximum" corners, or more formally minimum and maximum extents ((0, 0) and (49, 24)):
+We can also create a rectangle using 2 Coords - in this case, the first is the corner with the minimum x and y values, and the second is interpreted as the opposing corner (the one with the maximum x and y values).  The below rectangle is identical to the one above, but we create it by specifying the "minimum" and "maximum" corners, more formally called the minimum and maximum extents:
 ```C#
 Rectangle myRect2 = new Rectangle(Coord.Get(0, 0), Coord.Get(49, 24))
 System.Console.WriteLine(myRect2);
 ```
 
 Finally, we can create a rectangle by defining a Coord and two ints -- in this case, the Coord is the center point,
-and the two integers are the horizontal and vertical radius -- that is, the number of tiles away from the center to include in the rectangle, in the horizontal and vertical directions.  The below rectangle is centered on (10, 5), and has a horizontal "radius" of 10, and vertical "radius" of 5.  This rectangle encompasses everything from (0, 0) to (20, 10):
+and the two integers are the horizontal and vertical radius -- that is, the number of units away from the center to include in the rectangle, in the horizontal and vertical directions.  The below rectangle is centered on (10, 5), and has a horizontal "radius" of 10, and vertical "radius" of 5.  This rectangle encompasses everything from (0, 0) to (20, 10):
 ```C#
 Rectangle myRect3 = new Rectangle(Coord.Get(10, 5), 10, 5);
 System.Console.WriteLine(myRect3);
