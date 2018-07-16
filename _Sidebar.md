@@ -6,7 +6,7 @@
     - [Grid Positions](https://github.com/Chris3606/GoRogue/wiki/Grid-Positions/)
     - [Dealing with Directions](https://github.com/Chris3606/GoRogue/wiki/Dealing-with-Directions/)
     - [Getting Neighbors](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors/)
-    - [Line Creation](https://github.com/Chris3606/GoRogue/wiki/Line-Creation/) (docs coming soon)
+    - [Line Creation](https://github.com/Chris3606/GoRogue/wiki/Line-Creation/)
     - [Measuring Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance)
     - [Radius Shapes](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes/)
     - [Representing Rectangles](https://github.com/Chris3606/GoRogue/wiki/Representing-Rectangles/)
