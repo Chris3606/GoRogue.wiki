@@ -113,9 +113,9 @@ System.Console.WriteLine($"Directly UP from {start}, we have {start + Direction.
 
 // Changing the YIncreasesUpwards flag results in Direction.UP having a
 // positive DeltaY, so the Coord we get back reflects this change.
-Direction.YIncreaseUpwards = true;
+Direction.YIncreaseUpward = true;
 // Yields the Coord (1, 4).
-System.Console.WriteLine($"After changing YIncreasesUpwards, directly UP from {start}, we have {start + Direction.UP}");
+System.Console.WriteLine($"After changing YIncreasesUpward, directly UP from {start}, we have {start + Direction.UP}");
 ```
 
 # Directions as Primitive Types
@@ -167,10 +167,10 @@ Coord end = Coord.Get(1, 1);
 Console.WriteLine(Direction.GetDirection(start, end));
 // Flipping to mathematical coordinates gets us a result
 // of UP_RIGHT
-Direction.YIncreasesUpwards = true;
+Direction.YIncreasesUpward = true;
 Console.WriteLine(Direction.GetDirection(start, end));
 
-Direction.YIncreasesUpwards = false;
+Direction.YIncreasesUpward = false;
 
 // We can also specify the line with 4 integers
 Console.WriteLine(Direction.GetDirection(0, 0, 1, 1));
@@ -193,10 +193,10 @@ Coord end = Coord.Get(1, 1);
 Console.WriteLine(Direction.GetCardinalDirection(start, end));
 // Flipping to mathematical coordinates gets us a result
 // of RIGHT
-Direction.YIncreasesUpwards = true;
+Direction.YIncreasesUpward = true;
 Console.WriteLine(Direction.GetCardinalDirection(start, end));
 
-Direction.YIncreasesUpwards = false;
+Direction.YIncreasesUpward = false;
 
 // We can also specify the line with 4 integers
 Console.WriteLine(Direction.GetCardinalDirection(0, 0, 1, 1));
