@@ -4,6 +4,7 @@ Although Rectangle instances are immutable (as is generally recommended for valu
 
 ## Table of Contents
 - [Code Examples](#code-examples)
+- [Position of a Rectangle](#position-of-a-rectangle)
 - [Creating a Rectangle](#creating-a-rectangle)
 - [The Empty Rectangle](#the-empty-rectangle)
 - [Data About Rectangles](#data-about-rectangles)
