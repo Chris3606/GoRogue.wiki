@@ -98,11 +98,12 @@ System.Console.WriteLine(myRect.Position); // Equal to MinExtent
 System.Console.WriteLine(myRect.MaxExtent);
 ```
 
-## Width and Height
-The width and height of the rectangle are also available as properties:
+## Size
+The width and height of the rectangle are also available as properties, as well as a Coord size whose X-value is the Width and Y-value is the height:
 ```C#
 Rectangle myRect = new Rectangle(0, 0, 50, 25);
 System.Console.WriteLine("Width: " + myRect.Width + ", Height: " + myRect.Height);
+System.Console.WriteLine("Size: " + myRect.Size);
 ```
 # Pseudo-Modification of Rectangles
 Although the Rectangle class is immutable (none of its properties can be changed), it is a value type and as such may be re-allocated frequently without significant performance concern, and it provides a number of functions that return new Rectangles, that are modified in certain ways.
@@ -141,7 +142,31 @@ System.Console.WriteLine(myRect); // Moved to (2, 2) -> (11, 11)
 
 // We can also specify a center point
 myRect = myRect.CenterOn(5, 5);
+// myRect = myRect.CenterOn(Coord.Get(5, 5));
 System.Console.WriteLine(myRect);
+```
+
+## Resizing
+We can also resize the a Rectangle by specifying a width/height/size value, a new minimum/maximum extent, or new x/y values only for each extent:
+```C#
+Rectangle myRect = new Rectangle(0, 0, 10, 10);
+
+// Set rectangle to width and height of 9
+myRect = myRect.SetSize(9, 9);
+// myRect = myRect.SetSize(Coord.Get(9, 9);
+System.Console.WriteLine(myRect); // Changed to (0, 0) -> (8, 8)
+
+// We can also specify width/height by themselves
+myRect = myRect.SetWidth(10);
+myRect = myRect.SetHeight(10);
+System.Console.WriteLine(myRect); // Changed back to (0, 0) -> (9, 9)
+
+// In addition, we can specify delta-change values for width, height, or both at once
+myRect = myRect.ChangeSize(-1, -1);
+// myRect = myRect.ChangeSize(Coord.Get(-1, -1));
+System.Console.WriteLine(myRect); // Back to (0, 0) -> (8, 8)
+
+/* TO BE CONTINUED; width/height solo delta and extent functions */
 ```
 
 # Operations on Rectangles
