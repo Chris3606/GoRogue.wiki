@@ -23,6 +23,9 @@ Code examples in this section show only code in the Main function. The code prov
 ```C#
 using GoRogue;
 using GoRogue.MapGeneration.Generators;
+using GoRogue.MapGeneration;
+using GoRogue.MapViews;
+using System.Collections.Generic;
 ```
 
 # Methods of Determining Adjacency
