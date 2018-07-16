@@ -26,6 +26,9 @@ Code examples in this section show only code in the Main function. The code prov
 using GoRogue;
 ```
 
+# Position of a Rectangle
+It is worthy of note that internally, a rectangle is defined as an x-value and y-value (which together constitute the Rectangle's position), a width, and a height.  As such, the position is defined as the corner with the minimum x and y values.
+
 # Creating a Rectangle
 There are numerous constructors provided to create a rectangle that define them in different ways.
 
