@@ -111,9 +111,9 @@ Coord start = Coord.Get(1, 3);
 // By default, UP has a negative DeltaY value -- thus this yields the Coord (1, 2)
 System.Console.WriteLine($"Directly UP from {start}, we have {start + Direction.UP}");
 
-// Changing the YIncreasesUpwards flag results in Direction.UP having a
+// Changing the YIncreasesUpward flag results in Direction.UP having a
 // positive DeltaY, so the Coord we get back reflects this change.
-Direction.YIncreaseUpward = true;
+Direction.YIncreasesUpward = true;
 // Yields the Coord (1, 4).
 System.Console.WriteLine($"After changing YIncreasesUpward, directly UP from {start}, we have {start + Direction.UP}");
 ```
