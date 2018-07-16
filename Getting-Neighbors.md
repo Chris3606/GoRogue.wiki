@@ -25,6 +25,7 @@ using GoRogue;
 using GoRogue.MapGeneration.Generators;
 using GoRogue.MapGeneration;
 using GoRogue.MapViews;
+using System.Linq;
 using System.Collections.Generic;
 ```
 
@@ -72,11 +73,11 @@ RectangleMapGenerator.Generate(testMap);
 // that specifies which locations are considered adjacent.
 // Note that in this case a Radius instance is passed, but no error
 // occurs -- the conversion is done automatically.
-List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Radius.CIRCLE);
+List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Radius.CIRCLE).ToList();
 
 // Similarly, we may also pass it a Distance instance, and again the
 // conversion is done automatically.
-List<MapArea> areas2 = MapAreaFinder.MapAreasFor(restMap, Distance.MANHATTAN);
+List<MapArea> areas2 = MapAreaFinder.MapAreasFor(testMap, Distance.MANHATTAN).ToList();
 ```
 
 # Getting Directions of Neighbors
