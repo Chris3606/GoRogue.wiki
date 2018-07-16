@@ -57,16 +57,16 @@ Coord start = Coord.Get(0, 0);
 Coord end = Coord.Get(2, 3);
 
 // We get the distance by using 2 Coords, and 4 integer values (x1, y1, x2, y2)
-double dist = Distance.MANHATTAN.DistanceBetween(start, end);
-double dist2 = Distance.MANHATTAN.DistanceBetween(0, 0, 2, 3);
+double dist = Distance.MANHATTAN.Calculate(start, end);
+double dist2 = Distance.MANHATTAN.Calculate(0, 0, 2, 3);
 
 // We can also use 3d points (x1, y1, z1, x2, y2, z2)
-double dist3 = Distance.CHEBYSHEV.DistanceBetween(0, 0, 0, 2, 3, 0);
+double dist3 = Distance.CHEBYSHEV.Calculate(0, 0, 0, 2, 3, 0);
 
 // We can also calculate distance using delta-x and delta y values
-double dist4 = Distance.EUCLIDEAN.DistanceBetween(2, 3);
+double dist4 = Distance.EUCLIDEAN.Calculate(2, 3);
 // Or delta-x, delta-y, and delta-z values in 3D
-double dist5 = Distance.EUCLIDEAN.DistanceBetween(2, 3, 0);
+double dist5 = Distance.EUCLIDEAN.Calculate(2, 3, 0);
 ```
 
 # Implicit Conversions
@@ -84,7 +84,7 @@ The following code example demonstrates that Distance instances are implicitly c
 ```C#
 // Create a map that consists of one single rectangle -- see
 // Map Generation documentation for details.
-ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+ArrayMap<bool> testMap = new ArrayMap<bool>(10, 10);
 RectangleMapGenerator.Generate(testMap);
 
 // Finds all distinct (un-connected) areas of a map.
@@ -93,7 +93,7 @@ RectangleMapGenerator.Generate(testMap);
 // that specifies which locations are considered adjacent.
 // Note that in this case a Distance instance is passed, but no error
 // occurs -- the conversion is done automatically.
-List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Distance.EUCLIDEAN);
+List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Distance.EUCLIDEAN).ToList();
 ```
 ## Radius to Distance
 Furthermore, because specifying a radius shape, by definition, implies the distance calculation that creates that shape, an implicit conversion exists from Radius to Distance.  Radius instances convert as follows:
@@ -107,7 +107,7 @@ The following code example demonstrates that Radius instances are implicitly con
 ```C#
 // Create a map that consists of one single rectangle -- see
 // Map Generation documentation for details.
-ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+ArrayMap<bool> testMap = new ArrayMap<bool>(10, 10);
 RectangleMapGenerator.Generate(testMap);
 
 // Create an AStar-based pathfinder -- see Pathfinding documentation for details,
