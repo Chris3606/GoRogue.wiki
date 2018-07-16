@@ -166,7 +166,10 @@ myRect = myRect.ChangeSize(-1, -1);
 // myRect = myRect.ChangeSize(Coord.Get(-1, -1));
 System.Console.WriteLine(myRect); // Back to (0, 0) -> (8, 8)
 
-/* TO BE CONTINUED; width/height solo delta and extent functions */
+// We can also specify a delta-value for width/height separately
+myRect = myRect.ChangeWidth(1)
+myRect = myRect.ChangeHeight(1);
+System.Console.WriteLine(myRect); // Back to (0, 0) -> (9, 9)
 ```
 
 # Operations on Rectangles
