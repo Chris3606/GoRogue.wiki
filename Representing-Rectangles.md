@@ -147,7 +147,7 @@ System.Console.WriteLine(myRect);
 ```
 
 ## Resizing
-We can also resize the a Rectangle by specifying a width/height/size value, a new minimum/maximum extent, or new x/y values only for each extent:
+We can also resize the a Rectangle by specifying a width/height/size value, or delta change values for width, height or size:
 ```C#
 Rectangle myRect = new Rectangle(0, 0, 10, 10);
 
@@ -172,11 +172,38 @@ myRect = myRect.ChangeHeight(1);
 System.Console.WriteLine(myRect); // Back to (0, 0) -> (9, 9)
 ```
 
+In addition, we can also resize a rectangle by specifying a new minimum/maximum extent.  This moves the appropriate corner to the specified extent, without moving the other corner; effectively resizing the rectangle:
+
+```C#
+Rectangle myRect = new Rectangle(0, 0, 10, 10);
+
+// Here we resize by moving the max-extent to be a new point -- the position does not change, but the width
+// and height do
+myRect = myRect.SetMaxExtent(10, 10);
+// myRect = myRect.SetMaxExtent(Coord.Get(10, 10));
+System.Console.WriteLine(myRect); // Resized to (0, 0) -> (10, 10)
+
+// We can also specify x and y values separately
+myRect = myRect.SetMaxExtentX(9);
+myRect = myRect.SetMaxExtentY(9);
+System.Console.WriteLine(myRect); // Resized to (0, 0) -> (9, 9)
+
+// Similarly, we can resize the rectangle by specifying the minimum extent
+myRect = myRect.SetMinExtent(1, 1);
+// myRect = myRect.SetMinExtent(Coord.Get(1, 1));
+System.Console.WriteLine(myRect); // Resized to (1, 1) -> (9, 9)
+
+// We can also specify x and y values separately
+myRect = myRect.SetMinExtentX(0);
+myRect = myRect.SetMinExtentY(0);
+System.Console.WriteLine(myRect); // Resized to (0, 0) -> (9, 9)
+```
+
 # Operations on Rectangles
 Numerous functions are provided to allow operations on rectangles.
 
 ## Rectangle Equality
-Rectangles implement IEquatable<Rectangle>, and can be compared for equality.  Two rectangles are equal if and only if their minimum x-value, minimum y-value, width, and height are all equivalent.
+Rectangles implement IEquatable<Rectangle>, and can be compared for equality.  Two rectangles are equal if and only if their X value, Y value, Width, and Height are all equivalent.
 
 ```C#
 Rectangle rect1 = new Rectangle(0, 0, 50, 25);
@@ -197,7 +224,8 @@ Functions are also provided to determine whether or not a point is contained wit
 
 ```C#
 Rectangle myRect = new Rectangle(0, 0, 50, 25);
-System.Console.WriteLine("(10, 15) is in myRect: " + myRect.Contains(Coord.Get(10, 15)));
+// We can specify a point to check as a Coord, or two integers.
+System.Console.WriteLine("(10, 15) is in myRect: " + myRect.Contains(10, 15));
 System.Console.WriteLine("(100, 150) is NOT in myRect: " + myRect.Contains(Coord.Get(100, 150)));
 
 Rectangle myRect2 = new Rectangle(10, 10, 5, 5); // Entirely contained within myRect
@@ -246,7 +274,7 @@ System.Console.WriteLine("Bounding box of myRect and myRect2 is " + union);
 ```
 
 ## Exact Union
-Finally, Rectangle provides GetExactUnion.  This function is similar to GetUnion, but instead of returning the smallest possible Rectangle that encompasses the given Rectangles, it returns a MapArea that contains _exactly_ those positions in one or both of the Rectangles given.  This represents the _exact shape_ of the union, rather than the "bounding box":
+Rectangle also provides GetExactUnion.  This function is similar to GetUnion, but instead of returning the smallest possible Rectangle that encompasses the given Rectangles, it returns a MapArea that contains _exactly_ those positions in one or both of the Rectangles given.  This represents the _exact shape_ of the union, rather than the "bounding box":
 
 ```C#
 Rectangle myRect = new Rectangle(0, 0, 2, 3);
@@ -254,4 +282,15 @@ Rectangle myRect2 = new Rectangle(0, 0, 5, 2);
 
 MapArea union = Rectangle.GetExactUnion(myRect, myRect2);
 System.Console.WriteLine(union);
+```
+
+## Difference
+Finally, Rectangle provides Difference.  This function returns a MapArea containing exactly those positions in the first rectangle, minus any positions in the second rectangle:
+
+```C#
+Rectangle myRect = new Rectangle(0, 0, 2, 3);
+Rectangle myRect2 = new Rectangle(0, 0, 2, 2);
+
+MapArea difference = Rectangle.Difference(myRect, myRect2);
+System.Console.WriteLine(difference);
 ```
