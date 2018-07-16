@@ -11,6 +11,8 @@ using GoRogue.MapGeneration;
 using GoRogue.MapGeneration.Generators;
 using GoRogue.MapViews;
 using GoRogue.Pathing;
+using System.Collections.Generic;
+using System.Linq;
 ```
 
 # Radius Shapes
@@ -63,5 +65,5 @@ RectangleMapGenerator.Generate(testMap);
 // that specifies which locations are considered adjacent.
 // Note that in this case a Radius instance is passed, but no error
 // occurs -- the conversion is done automatically.
-List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Radius.CIRCLE);
+List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Radius.CIRCLE).ToList();
 ```
