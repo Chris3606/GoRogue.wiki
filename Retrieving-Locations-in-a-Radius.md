@@ -47,13 +47,13 @@ prov.Bounds = Rectangle.EMPTY; // We can also remove all bounds by setting the b
 ```
 
 # Retrieving Coordinates Within Radius
-Given a RadiusAreaProvider, retrieving the list of positions inside the radius (and any bounding rectangle specified) is as simple as a call to the Positions() function.  This function retrieves an IEnumerable of all the positions:
+Given a RadiusAreaProvider, retrieving the list of positions inside the radius (and any bounding rectangle specified) is as simple as a call to the CalculatePositions() function.  This function retrieves an IEnumerable of all the positions:
 
 ```C#
 RadiusAreaProvider prov = new RadiusAreaProvider(5, 6, 3, Radius.CIRCLE);
 
-foreach (Coord pos in prov.Positions())
-    Console.Write(pos + ", ");
+foreach (Coord pos in prov.CalculatePositions())
+    System.Console.Write(pos + ", ");
 ```
 
 ## Order of Returned Coordinates
