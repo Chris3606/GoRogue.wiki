@@ -64,7 +64,7 @@ For cases when the empty rectangle (a rectangle containing no space) is desired,
 System.Console.WriteLine(Rectangle.EMPTY);
 ```
 
-Although this static field is provided for convenience and efficiency when an empty rectangle is desired, the [IsEmpty](#isempty) field will return true for _any_ rectangle with a width and height of 0, regardless of its MinCorner value, or whether or not it is the Rectangle.EMPTY instance.
+Although this static field is provided for convenience and efficiency when an empty rectangle is desired, the [IsEmpty](#isempty) field will return true for _any_ rectangle with a width and height of 0, regardless of its Position value, or whether or not it is the Rectangle.EMPTY instance.
 
 # Data About Rectangles
 Once we have created a Rectangle instance, it exposes a number of useful properties containing various pieces of information.
