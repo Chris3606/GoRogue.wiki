@@ -1,6 +1,6 @@
 The Rectangle class provides a convenient way to represent a bounded rectangular section of a grid (for example, the bounds of a map), as well as perform operations on those areas.
 
-It is a value type, so creation is quick and efficient.
+Although Rectangle instances are immutable (as is generally recommended for value-types), since Rectangle is a value-type, creation is quick and efficient.
 
 ## Table of Contents
 - [Code Examples](#code-examples)
