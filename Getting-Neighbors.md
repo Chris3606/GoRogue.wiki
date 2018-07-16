@@ -60,7 +60,7 @@ The following code example demonstrates that Distance and Radius are implicitly 
 ```C#
 // Create a map that consists of one single rectangle -- see
 // Map Generation documentation for details.
-ArrayMapOf<bool> testMap = new ArrayMapOf<bool>(10, 10);
+ArrayMap<bool> testMap = new ArrayMap<bool>(10, 10);
 RectangleMapGenerator.Generate(testMap);
 
 // Finds all distinct (un-connected) areas of a map.
@@ -73,7 +73,7 @@ List<MapArea> areas = MapAreaFinder.MapAreasFor(testMap, Radius.CIRCLE);
 
 // Similarly, we may also pass it a Distance instance, and again the
 // conversion is done automatically.
-List<MapAreas> areas2 = MapAreaFinder.MapAreasFor(restMap, Distance.MANHATTAN);
+List<MapArea> areas2 = MapAreaFinder.MapAreasFor(restMap, Distance.MANHATTAN);
 ```
 
 # Getting Directions of Neighbors
