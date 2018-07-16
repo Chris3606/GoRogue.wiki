@@ -89,10 +89,12 @@ Direction d = Direction.UP;
 // yields a direction 2 clockwise of the starting direction.  Thus
 // d becomes Direction.RIGHT.
 d += 10;
+System.Console.WriteLine(d);
 // Similarly, subtracting 8 yields the starting direction. so subtracting
 // 9 gets a direction one counter-clockwise from the start.  Thus,
 // d becomes Direction.UP_RIGHT.
 d -= 9;
+System.Console.WriteLine(d);
 ```
 
 Adding or subtracting any amount from Direction.NONE yields Direction.NONE:
