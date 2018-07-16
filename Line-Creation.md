@@ -42,7 +42,7 @@ The following code produces and displays lines between two points, as generated 
         static void Main(string[] args)
         {
             line = Lines.Get(start, end, Lines.Algorithm.BRESENHAM).ToList();
-            // lines = Lines.Get(start, end, Lines.Algorithm.BRESENHAM_ORDERED).ToList();
+            // line = Lines.Get(start, end, Lines.Algorithm.BRESENHAM_ORDERED).ToList();
             // line = Lines.Get(start, end, Lines.Algorithm.DDA).ToList();
             // line = Lines.Get(start, end, Lines.Algorithm.ORTHO).ToList();
 
