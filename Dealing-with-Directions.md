@@ -66,14 +66,18 @@ Given a direction, we can "turn right", eg. get the next clockwise direction, or
 ```C#
 Direction d = Direction.UP;
 d++; // d is now the next clockwise direction, eg. Direction.UP_RIGHT
+System.Console.WriteLine(d);
 d--; // d is now the next counter-clockwise direction, eg. Direction.UP
+System.Console.WriteLine(d);
 
 // d is now 2 directions clockwise, aka the next cardinal direction,
 // since d was cardinal.  d will be Direction.RIGHT
 d += 2;
+System.Console.WriteLine(d);
 // d is now 2 directions counter-clockwise, aka the next cardinal direction,
 // since d was cardinal.  d will be Direction.UP
 d -= 2;
+System.Console.WriteLine(d);
 ```
 
 Adding or subtracting any amount from Direction.NONE yields Direction.NONE:
