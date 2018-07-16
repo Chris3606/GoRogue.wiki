@@ -49,7 +49,7 @@ By transitivity, since Radius implies Distance and Distance implies AdjacencyRul
 - Radius.SQUARE or Radius.CUBE -> AdjacencyRule.EIGHT_WAY
 - Radius.DIAMOND or Radius.OCTAHEDRON -> AdjacencyRule.CARDINALS
 
-The following code example demonstrates that Radius is implicitly convertable to AdjacencyRule instances:
+The following code example demonstrates that Radius is implicitly convertible to AdjacencyRule instances:
 
 ```C#
 // Create a map that consists of one single rectangle -- see
