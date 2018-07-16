@@ -10,6 +10,8 @@ using GoRogue;
 using GoRogue.MapGeneration;
 using GoRogue.MapGeneration.Generators;
 using GoRogue.Pathing;
+using System.Collections.Generic;
+using System.Linq;
 ```
 
 # Distance Calculations
