@@ -80,12 +80,6 @@ d -= 2;
 System.Console.WriteLine(d);
 ```
 
-Adding or subtracting any amount from Direction.NONE yields Direction.NONE:
-```C#
-System.Console.WriteLine("Direction.NONE + 100 is " + (Direction.NONE + 100));
-System.Console.WriteLine("Direction.NONE - 27 is " + (Direction.NONE - 27));
-```
-
 The addition and subtraction operators wrap around appropriately, so we may add/subtract arbitrary numbers:
 
 ```C#
@@ -99,6 +93,12 @@ d += 10;
 // 9 gets a direction one counter-clockwise from the start.  Thus,
 // d becomes Direction.UP_RIGHT.
 d -= 9;
+```
+
+Adding or subtracting any amount from Direction.NONE yields Direction.NONE:
+```C#
+System.Console.WriteLine("Direction.NONE + 100 is " + (Direction.NONE + 100));
+System.Console.WriteLine("Direction.NONE - 27 is " + (Direction.NONE - 27));
 ```
 
 ## Interacting with Coords
