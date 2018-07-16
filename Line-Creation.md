@@ -10,13 +10,14 @@ In addition, the code examples on this wiki page assume you have the following "
 ```C#
 using GoRogue;
 using RLNET;
+using System.Collections.Generic;
 using System.Linq;
 ```
 
 # Bresenham's Line Algorithm
 This algorithm is by many accounts the most popular in roguelike development.  It produces accurate lines quickly in most circumstances.  We can simply call the aforementioned `Get` function, specifying `Lines.Algorithm.BRESENHAM` as the algorithm, to retrieve a line as determined by this algorithm.  The line produced by this algorithm will either be in order from starting point to ending point, or in order from ending point to starting point.
 
-# Ordered Bresenham's Line Algorithm
+# Bresenham's Ordered Line Algorithm
 This algorithm is exactly like Bresenham's above, but guarantees that the order of the returned points will be from starting point to ending point, at the cost of potentially being slightly slower.  Similar to Bresenham's above, we may call the `Get` function, specifying `Lines.Algorithm.BRESENHAM_ORDERED` as the algorithm, to retrieve a line as determined by this algorithm.
 
 # Digital Differential Analyzer (DDA)
@@ -40,10 +41,10 @@ The following code produces and displays lines between two points, as generated 
 
         static void Main(string[] args)
         {
-            line = Lines.Get(start, end, Lines.Algorithm.BRESENHAM);
-            // lines = Lines.Get(start, end, Lines.Algorithm.BRESENHAM_ORDERED);
-            // line = Lines.Get(start, end, Lines.Algorithm.DDA);
-            // line = Lines.Get(start, end, Lines.Algorithm.ORTHO);
+            line = Lines.Get(start, end, Lines.Algorithm.BRESENHAM).ToList();
+            // lines = Lines.Get(start, end, Lines.Algorithm.BRESENHAM_ORDERED).ToList();
+            // line = Lines.Get(start, end, Lines.Algorithm.DDA).ToList();
+            // line = Lines.Get(start, end, Lines.Algorithm.ORTHO).ToList();
 
             // The root console's Update event is triggered once per frame,
             // followed by the root console's Render event.  Here, we add the
@@ -82,6 +83,9 @@ The following images show the output of the above code using each of the generat
 
 ### Bresenham's Line Algorithm
 [[images/line_creation/bresenham.PNG]]
+
+### Bresenham's Ordered Line Algorithm
+[[images/line_creation/bresenham_ordered.PNG]]
 
 ### Digital Differential Analyzer (DDA)
 [[images/line_creation/dda.PNG]]
