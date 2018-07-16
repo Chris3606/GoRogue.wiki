@@ -13,7 +13,7 @@ using GoRogue.Pathing;
 ```
 
 # Distance Calculations
-There are generally 3 ways we can measure the distance between two points.  Each method defines space in a different way, affecting not only the distance between two specific points, but also in general the shape of a "radius" around any given point -- eg. which tiles are within _x_ units of a given position.
+There are generally 3 ways we can measure the distance between two points.  Each method defines space in a different way, affecting not only the distance between two specific points, but as a result, the shape of a "radius" around any given point -- eg. which tiles are within _x_ units of a given position.
 
 ## Manhattan Distance
 The Manhattan distance calculation measures grid distance in terms of only horizontal and vertical movement.  The most direct path between two points is the shortest one that moves only in horizontal or vertical steps.
