@@ -2,6 +2,9 @@ The Distance class provides ways to measure the distance between two points, usi
  
 Like many grid-related classes, the Distance class cannot be instantiated, but instead provides pre-existing static class instances that represent the three possible methods of calculating distance -- Manhattan, Chebyshev, and Euclidean.
 
+<!--ts-->
+<!--te-->
+
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 

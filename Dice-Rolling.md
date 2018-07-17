@@ -1,5 +1,8 @@
 The GoRogue.DiceNotation interface provides functions capable of parsing and rolling dice via an extended version of [Dice Notation](https://en.wikipedia.org/wiki/Dice_notation) syntax.
 
+<!--ts-->
+<!--te-->
+
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 

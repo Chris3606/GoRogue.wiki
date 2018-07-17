@@ -2,6 +2,9 @@ The Radius class provides a convenient way to represent possible 2D and 3D shape
 
 Like many grid-related classes, the Radius class cannot be instantiated, but instead provides pre-existing static class instances that represent the possible shapes of a radius resulting from the various methods of calculating [distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance).  While radius in itself currently provides no unique functions, it is implicitly convertible to both the [Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance) and [AdjacencyRule](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors) classes, and as such Radius can be provided as a parameter wherever Distance or AdjacencyRule instances are specified.
 
+<!--ts-->
+<!--te-->
+
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 

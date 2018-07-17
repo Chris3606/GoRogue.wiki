@@ -1,5 +1,8 @@
 GoRogue offers numerous random number generation interfaces, including both wrappers around existing .NET random number generators, and custom distributions.
 
+<!--ts-->
+<!--te-->
+
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 

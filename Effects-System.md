@@ -1,5 +1,8 @@
 The Effects system exists to provide a class structure suitable for representing any "effect" in-game.  These could include dealing damage, healing a target, area-based effects, over-time effects, or even permanent modifiers.  The system provides the capability for effects to have duration in arbitrary units, from instantaneous (immediate), to infinite (activates whenever a certain event happens, forever).
 
+<!--ts-->
+<!--te-->
+
 # Effects
 At its core, the `Effect` class is an abstract class that should be subclassed in order to define what a given effect does.  It defines an abstract `onTrigger` method that, when called, should take all needed actions to cause a particular effect.  The (non abstract) public `Trigger()` function should be called to trigger the effect, as it calls the `onTrigger` function, as well as decrements the remaining duration on an effect (if it is not instantaneous or infinite).
 

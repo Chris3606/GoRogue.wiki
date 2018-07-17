@@ -2,23 +2,8 @@ The Rectangle class provides a convenient way to represent a bounded rectangular
 
 Although Rectangle instances are immutable (as is generally recommended for value-types), since Rectangle is a value-type, creation is quick and efficient.
 
-## Table of Contents
-- [Code Examples](#code-examples)
-- [Position of a Rectangle](#position-of-a-rectangle)
-- [Creating a Rectangle](#creating-a-rectangle)
-- [The Empty Rectangle](#the-empty-rectangle)
-- [Data About Rectangles](#data-about-rectangles)
-    - [IsEmpty](#isempty)
-    - [Center Point](#center-point)
-    - [Minimum Corner](#minimum-corner)
-    - [Maximum Corner](#maximum-corner)
-    - [Width and Height](#width-and-height)
-- [Operations on Rectangles](#operations-on-rectangles)
-    - [Rectangle Equality](#rectangle-equality)
-    - [Contains](#contains)
-    - [Intersection](#intersection)
-    - [Union](#union)
-    - [Exact Union](#exact-union)
+<!--ts-->
+<!--te-->
 
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:

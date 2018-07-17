@@ -1,5 +1,8 @@
 The RadiusAreaProvider class provides a convenient way to iterate through all locations within a radius, given a distance calculation or radius shape, and radius length.
 
+<!--ts-->
+<!--te-->
+
 # Code Examples
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 

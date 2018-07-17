@@ -2,6 +2,9 @@ GoRogue offers a few different line generation algorithms designed to help creat
 
 These algorithms are included in the `Lines` static class.  This static class contains static `Get` functions, which take two points and an enum value denoting which algorithm to use, and produce an ordered `IEnumerable<Coord>` of all points considered on a line between those two points, according to the specified algorithm.
 
+<!--ts-->
+<!--te-->
+
 # Code Examples
 The code examples in this sections use the simple console display library RLNET to help visualize the lines created. The process of creating a project with RLNET installed is fairly straightforward, and is detailed on the [RLNET Project Setup](https://github.com/Chris3606/GoRogue/wiki/RLNET-Project-Setup) page of GoRogue's wiki.
 

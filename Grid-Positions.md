@@ -1,16 +1,7 @@
 The Coord class provides a convenient system for storing and dealing with grid positions.
 
-## Table of Contents
-- [Code Examples](#code-examples)
-- [Creating a Coord](#creating-a-coord)
-    - [Why the Get Function?](#why-the-get-function)
-- [Operations on Coords](#operations-on-coords)
-- [Hashing Support](#hashing-support)
-- [Translating Coords to 1D-Array Indices](#translating-coords-to-1d-array-indices)
-- [Utility](#utility)
-    - [Bearing of a Line](#bearing-of-a-line)
-    - [Calculating Midpoint](#calculating-midpoint)
-    - [Comparing Euclidean Distances Quickly](#comparing-euclidean-distances-quickly)
+<!--ts-->
+<!--te-->
 
 
 # Code Examples
