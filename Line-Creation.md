@@ -4,19 +4,9 @@ These algorithms are included in the `Lines` static class.  This static class co
 
 # Table of Contents
 <!--ts-->
-   * [Code Examples](#code-examples)
-   * [Bresenham's Line Algorithm](#bresenhams-line-algorithm)
-   * [Bresenham's Ordered Line Algorithm](#bresenhams-ordered-line-algorithm)
-   * [Digital Differential Analyzer (DDA)](#digital-differential-analyzer-dda)
-   * [Orthogonal Line Generation Algorithm](#orthogonal-line-generation-algorithm)
-   * [Code Example](#code-example)
-      * [Output](#output)
-         * [Bresenham's Line Algorithm](#bresenhams-line-algorithm-1)
-         * [Bresenham's Ordered Line Algorithm](#bresenhams-ordered-line-algorithm-1)
-         * [Digital Differential Analyzer (DDA)](#digital-differential-analyzer-dda-1)
-         * [Orthogonal Line Generation Algorithm](#orthogonal-line-generation-algorithm-1)
 
-<!-- Added by: chris, at: 2018-07-16T22:48-05:00 -->
+
+<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
 
 <!--te-->
 

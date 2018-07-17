@@ -4,19 +4,9 @@ Like many grid-related classes, the Distance class cannot be instantiated, but i
 
 # Table of Contents
 <!--ts-->
-   * [Code Examples](#code-examples)
-   * [Distance Calculations](#distance-calculations)
-      * [Manhattan Distance](#manhattan-distance)
-      * [Chebyshev Distance](#chebyshev-distance)
-      * [Euclidean Distance](#euclidean-distance)
-      * [GoRogue Representations](#gorogue-representations)
-   * [Calculating Distance](#calculating-distance)
-   * [Implicit Conversions](#implicit-conversions)
-      * [Distance to AdjacencyRule](#distance-to-adjacencyrule)
-      * [Radius to Distance](#radius-to-distance)
-   * [Explicit Conversions](#explicit-conversions)
 
-<!-- Added by: chris, at: 2018-07-16T22:48-05:00 -->
+
+<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
 
 <!--te-->
 

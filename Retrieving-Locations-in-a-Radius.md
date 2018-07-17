@@ -2,14 +2,9 @@ The RadiusAreaProvider class provides a convenient way to iterate through all lo
 
 # Table of Contents
 <!--ts-->
-   * [Code Examples](#code-examples)
-   * [Creating a RadiusAreaProvider](#creating-a-radiusareaprovider)
-      * [Why a Class?](#why-a-class)
-   * [Modifying RadiusAreaProvider Parameters](#modifying-radiusareaprovider-parameters)
-   * [Retrieving Coordinates Within Radius](#retrieving-coordinates-within-radius)
-      * [Order of Returned Coordinates](#order-of-returned-coordinates)
 
-<!-- Added by: chris, at: 2018-07-16T22:48-05:00 -->
+
+<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
 
 <!--te-->
 

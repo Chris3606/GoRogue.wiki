@@ -2,6 +2,7 @@ The Effects system exists to provide a class structure suitable for representing
 
 # Table of Contents
 <!--ts-->
+   * [Table of Contents](#table-of-contents)
    * [Effects](#effects)
       * [Parameters of Effects](#parameters-of-effects)
       * [Constructing Effects](#constructing-effects)
@@ -12,7 +13,7 @@ The Effects system exists to provide a class structure suitable for representing
       * [Triggering Added Effects](#triggering-added-effects)
       * [A Code Example](#a-code-example)
 
-<!-- Added by: chris, at: 2018-07-16T22:47-05:00 -->
+<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
 
 <!--te-->
 

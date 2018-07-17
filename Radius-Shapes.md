@@ -4,13 +4,9 @@ Like many grid-related classes, the Radius class cannot be instantiated, but ins
 
 # Table of Contents
 <!--ts-->
-   * [Code Examples](#code-examples)
-   * [Radius Shapes](#radius-shapes)
-   * [Implicit Conversions](#implicit-conversions)
-      * [Radius to Distance](#radius-to-distance)
-      * [Radius to AdjacencyRule](#radius-to-adjacencyrule)
 
-<!-- Added by: chris, at: 2018-07-16T22:48-05:00 -->
+
+<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
 
 <!--te-->
 

@@ -2,6 +2,7 @@ The AdjacencyRule class provides a convenient method of getting neighboring dire
 
 # Table of Contents
 <!--ts-->
+   * [Table of Contents](#table-of-contents)
    * [Code Examples](#code-examples)
    * [Methods of Determining Adjacency](#methods-of-determining-adjacency)
       * [AdjacencyRule.CARDINALS](#adjacencyrulecardinals)
@@ -18,7 +19,7 @@ The AdjacencyRule class provides a convenient method of getting neighboring dire
       * [NeighborsCounterClockwise](#neighborscounterclockwise)
       * [Order of Returned Coordinates](#order-of-returned-coordinates)
 
-<!-- Added by: chris, at: 2018-07-16T22:47-05:00 -->
+<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
 
 <!--te-->
 

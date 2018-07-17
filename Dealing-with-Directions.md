@@ -2,6 +2,7 @@ The Direction class defines the set of 8 directions (UP, UP_RIGHT, RIGHT, DOWN_R
 
 # Table of Contents
 <!--ts-->
+   * [Table of Contents](#table-of-contents)
    * [Code Examples](#code-examples)
    * [Retrieving a Direction](#retrieving-a-direction)
    * [Coordinate Plane in Terms of Directions](#coordinate-plane-in-terms-of-directions)
@@ -17,7 +18,7 @@ The Direction class defines the set of 8 directions (UP, UP_RIGHT, RIGHT, DOWN_R
       * [GetDirection](#getdirection)
       * [GetCardinalDirection](#getcardinaldirection)
 
-<!-- Added by: chris, at: 2018-07-16T22:47-05:00 -->
+<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
 
 <!--te-->
 
