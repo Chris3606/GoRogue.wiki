@@ -1,6 +1,18 @@
 The Effects system exists to provide a class structure suitable for representing any "effect" in-game.  These could include dealing damage, healing a target, area-based effects, over-time effects, or even permanent modifiers.  The system provides the capability for effects to have duration in arbitrary units, from instantaneous (immediate), to infinite (activates whenever a certain event happens, forever).
 
 <!--ts-->
+   * [Effects](#effects)
+      * [Parameters of Effects](#parameters-of-effects)
+      * [Constructing Effects](#constructing-effects)
+      * [Creating a Subclass](#creating-a-subclass)
+   * [Duration of Effects and EffectTrigger](#duration-of-effects-and-effecttrigger)
+      * [Creating an EffectTrigger](#creating-an-effecttrigger)
+      * [Adding Effects](#adding-effects)
+      * [Triggering Added Effects](#triggering-added-effects)
+      * [A Code Example](#a-code-example)
+
+<!-- Added by: chris, at: 2018-07-16T22:47-05:00 -->
+
 <!--te-->
 
 # Effects

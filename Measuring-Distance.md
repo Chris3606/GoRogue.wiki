@@ -3,6 +3,20 @@ The Distance class provides ways to measure the distance between two points, usi
 Like many grid-related classes, the Distance class cannot be instantiated, but instead provides pre-existing static class instances that represent the three possible methods of calculating distance -- Manhattan, Chebyshev, and Euclidean.
 
 <!--ts-->
+   * [Code Examples](#code-examples)
+   * [Distance Calculations](#distance-calculations)
+      * [Manhattan Distance](#manhattan-distance)
+      * [Chebyshev Distance](#chebyshev-distance)
+      * [Euclidean Distance](#euclidean-distance)
+      * [GoRogue Representations](#gorogue-representations)
+   * [Calculating Distance](#calculating-distance)
+   * [Implicit Conversions](#implicit-conversions)
+      * [Distance to AdjacencyRule](#distance-to-adjacencyrule)
+      * [Radius to Distance](#radius-to-distance)
+   * [Explicit Conversions](#explicit-conversions)
+
+<!-- Added by: chris, at: 2018-07-16T22:48-05:00 -->
+
 <!--te-->
 
 # Code Examples

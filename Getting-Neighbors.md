@@ -1,6 +1,24 @@
 The AdjacencyRule class provides a convenient method of getting neighboring directions and/or neighboring locations of a specific coordinate, given a rule for determining what is considered adjacent.
 
 <!--ts-->
+   * [Code Examples](#code-examples)
+   * [Methods of Determining Adjacency](#methods-of-determining-adjacency)
+      * [AdjacencyRule.CARDINALS](#adjacencyrulecardinals)
+      * [AdjacencyRule.DIAGONALS](#adjacencyrulediagonals)
+      * [AdjacencyRule.EIGHT_WAY](#adjacencyruleeight_way)
+   * [Implicit Conversions](#implicit-conversions)
+   * [Getting Directions of Neighbors](#getting-directions-of-neighbors)
+      * [DirectionsOfNeighbors](#directionsofneighbors)
+      * [DirectionsOfNeighborsClockwise](#directionsofneighborsclockwise)
+      * [DirectionsOfNeighborsCounterClockwise](#directionsofneighborscounterclockwise)
+   * [Getting Locations of Neighbors](#getting-locations-of-neighbors)
+      * [Neighbors](#neighbors)
+      * [NeighborsClockwise](#neighborsclockwise)
+      * [NeighborsCounterClockwise](#neighborscounterclockwise)
+      * [Order of Returned Coordinates](#order-of-returned-coordinates)
+
+<!-- Added by: chris, at: 2018-07-16T22:47-05:00 -->
+
 <!--te-->
 
 # Code Examples

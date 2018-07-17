@@ -1,6 +1,23 @@
 The Direction class defines the set of 8 directions (UP, UP_RIGHT, RIGHT, DOWN_RIGHT, DOWN, DOWN_LEFT, LEFT, and UP_LEFT, as well as a 9th direction NONE) and defines what their delta-x and delta-y values are.  This defines the "coordinate plane" that is being used to represent the grid.  It also provides various utility functions related to directions/grid operations.
 
 <!--ts-->
+   * [Code Examples](#code-examples)
+   * [Retrieving a Direction](#retrieving-a-direction)
+   * [Coordinate Plane in Terms of Directions](#coordinate-plane-in-terms-of-directions)
+      * [Standard Screen Coordinates](#standard-screen-coordinates)
+      * [Standard Mathematical Coordinates](#standard-mathematical-coordinates)
+      * [Defining the Coordinate Plane](#defining-the-coordinate-plane)
+   * [Operations on Directions](#operations-on-directions)
+      * [Turning With Directions](#turning-with-directions)
+      * [Interacting with Coords](#interacting-with-coords)
+   * [Directions as Primitive Types](#directions-as-primitive-types)
+      * [Converting from Primitive Types to Direction Instances](#converting-from-primitive-types-to-direction-instances)
+   * [Utility](#utility)
+      * [GetDirection](#getdirection)
+      * [GetCardinalDirection](#getcardinaldirection)
+
+<!-- Added by: chris, at: 2018-07-16T22:47-05:00 -->
+
 <!--te-->
 
 # Code Examples

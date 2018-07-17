@@ -1,6 +1,16 @@
 The GoRogue.DiceNotation interface provides functions capable of parsing and rolling dice via an extended version of [Dice Notation](https://en.wikipedia.org/wiki/Dice_notation) syntax.
 
 <!--ts-->
+   * [Code Examples](#code-examples)
+   * [Basic Dice Rolling](#basic-dice-rolling)
+   * [IDiceExpression](#idiceexpression)
+   * [Advanced Usage](#advanced-usage)
+      * [IDiceExpression and Custom Expressions](#idiceexpression-and-custom-expressions)
+      * [ITerm and Custom Terms](#iterm-and-custom-terms)
+      * [IParser and Custom Parsers](#iparser-and-custom-parsers)
+
+<!-- Added by: chris, at: 2018-07-16T22:47-05:00 -->
+
 <!--te-->
 
 # Code Examples
