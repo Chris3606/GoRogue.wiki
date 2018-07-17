@@ -2,19 +2,16 @@ The Effects system exists to provide a class structure suitable for representing
 
 # Table of Contents
 <!--ts-->
-   * [Table of Contents](#table-of-contents)
-   * [Effects](#effects)
-      * [Parameters of Effects](#parameters-of-effects)
-      * [Constructing Effects](#constructing-effects)
-      * [Creating a Subclass](#creating-a-subclass)
-   * [Duration of Effects and EffectTrigger](#duration-of-effects-and-effecttrigger)
-      * [Creating an EffectTrigger](#creating-an-effecttrigger)
-      * [Adding Effects](#adding-effects)
-      * [Triggering Added Effects](#triggering-added-effects)
-      * [A Code Example](#a-code-example)
-
-<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
-
+* [Table of Contents](#table-of-contents)
+* [Effects](#effects)
+    * [Parameters of Effects](#parameters-of-effects)
+    * [Constructing Effects](#constructing-effects)
+    * [Creating a Subclass](#creating-a-subclass)
+* [Duration of Effects and EffectTrigger](#duration-of-effects-and-effecttrigger)
+    * [Creating an EffectTrigger](#creating-an-effecttrigger)
+    * [Adding Effects](#adding-effects)
+    * [Triggering Added Effects](#triggering-added-effects)
+    * [A Code Example](#a-code-example)
 <!--te-->
 
 # Effects

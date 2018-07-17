@@ -2,25 +2,22 @@ The AdjacencyRule class provides a convenient method of getting neighboring dire
 
 # Table of Contents
 <!--ts-->
-   * [Table of Contents](#table-of-contents)
-   * [Code Examples](#code-examples)
-   * [Methods of Determining Adjacency](#methods-of-determining-adjacency)
-      * [AdjacencyRule.CARDINALS](#adjacencyrulecardinals)
-      * [AdjacencyRule.DIAGONALS](#adjacencyrulediagonals)
-      * [AdjacencyRule.EIGHT_WAY](#adjacencyruleeight_way)
-   * [Implicit Conversions](#implicit-conversions)
-   * [Getting Directions of Neighbors](#getting-directions-of-neighbors)
-      * [DirectionsOfNeighbors](#directionsofneighbors)
-      * [DirectionsOfNeighborsClockwise](#directionsofneighborsclockwise)
-      * [DirectionsOfNeighborsCounterClockwise](#directionsofneighborscounterclockwise)
-   * [Getting Locations of Neighbors](#getting-locations-of-neighbors)
-      * [Neighbors](#neighbors)
-      * [NeighborsClockwise](#neighborsclockwise)
-      * [NeighborsCounterClockwise](#neighborscounterclockwise)
-      * [Order of Returned Coordinates](#order-of-returned-coordinates)
-
-<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
-
+* [Table of Contents](#table-of-contents)
+* [Code Examples](#code-examples)
+* [Methods of Determining Adjacency](#methods-of-determining-adjacency)
+    * [AdjacencyRule.CARDINALS](#adjacencyrule-cardinals)
+    * [AdjacencyRule.DIAGONALS](#adjacencyrule-diagonals)
+    * [AdjacencyRule.EIGHT_WAY](#adjacencyrule-eight-way)
+* [Implicit Conversions](#implicit-conversions)
+* [Getting Directions of Neighbors](#getting-directions-of-neighbors)
+    * [DirectionsOfNeighbors](#directionsofneighbors)
+    * [DirectionsOfNeighborsClockwise](#directionsofneighborsclockwise)
+    * [DirectionsOfNeighborsCounterClockwise](#directionsofneighborscounterclockwise)
+* [Getting Locations of Neighbors](#getting-locations-of-neighbors)
+    * [Neighbors](#neighbors)
+    * [NeighborsClockwise](#neighborsclockwise)
+    * [NeighborsCounterClockwise](#neighborscounterclockwise)
+    * [Order of Returned Coordinates](#order-of-returned-coordinates)
 <!--te-->
 
 # Code Examples

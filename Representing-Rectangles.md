@@ -4,10 +4,26 @@ Although Rectangle instances are immutable (as is generally recommended for valu
 
 # Table of Contents
 <!--ts-->
-
-
-<!-- Added by: chris, at: 2018-07-16T22:55-05:00 -->
-
+* [Table of Contents](#table-of-contents)
+* [Code Examples](#code-examples)
+* [Position of a Rectangle](#position-of-a-rectangle)
+* [Creating a Rectangle](#creating-a-rectangle)
+* [The Empty Rectangle](#the-empty-rectangle)
+* [Data About Rectangles](#data-about-rectangles)
+    * [Center Point](#center-point)
+    * [IsEmpty](#isempty)
+    * [Position and Extents](#position-and-extents)
+    * [Size](#size)
+* [Pseudo-Modification of Rectangles](#pseudo-modification-of-rectangles)
+    * [Modifying Position](#modifying-position)
+    * [Resizing](#resizing)
+* [Operations on Rectangles](#operations-on-rectangles)
+    * [Rectangle Equality](#rectangle-equality)
+    * [Contains](#contains)
+    * [Intersection](#intersection)
+    * [Union](#union)
+    * [Exact Union](#exact-union)
+    * [Difference](#difference)
 <!--te-->
 
 # Code Examples
