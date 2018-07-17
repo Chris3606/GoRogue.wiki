@@ -1,5 +1,6 @@
 The Coord class provides a convenient system for storing and dealing with grid positions.
 
+# Table of Contents
 <!--ts-->
    * [Code Examples](#code-examples)
    * [Creating a Coord](#creating-a-coord)

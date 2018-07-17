@@ -2,6 +2,7 @@ GoRogue offers a few different line generation algorithms designed to help creat
 
 These algorithms are included in the `Lines` static class.  This static class contains static `Get` functions, which take two points and an enum value denoting which algorithm to use, and produce an ordered `IEnumerable<Coord>` of all points considered on a line between those two points, according to the specified algorithm.
 
+# Table of Contents
 <!--ts-->
    * [Code Examples](#code-examples)
    * [Bresenham's Line Algorithm](#bresenhams-line-algorithm)

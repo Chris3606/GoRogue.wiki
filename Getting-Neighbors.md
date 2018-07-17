@@ -1,5 +1,6 @@
 The AdjacencyRule class provides a convenient method of getting neighboring directions and/or neighboring locations of a specific coordinate, given a rule for determining what is considered adjacent.
 
+# Table of Contents
 <!--ts-->
    * [Code Examples](#code-examples)
    * [Methods of Determining Adjacency](#methods-of-determining-adjacency)

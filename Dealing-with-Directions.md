@@ -1,5 +1,6 @@
 The Direction class defines the set of 8 directions (UP, UP_RIGHT, RIGHT, DOWN_RIGHT, DOWN, DOWN_LEFT, LEFT, and UP_LEFT, as well as a 9th direction NONE) and defines what their delta-x and delta-y values are.  This defines the "coordinate plane" that is being used to represent the grid.  It also provides various utility functions related to directions/grid operations.
 
+# Table of Contents
 <!--ts-->
    * [Code Examples](#code-examples)
    * [Retrieving a Direction](#retrieving-a-direction)

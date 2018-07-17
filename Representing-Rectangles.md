@@ -2,6 +2,7 @@ The Rectangle class provides a convenient way to represent a bounded rectangular
 
 Although Rectangle instances are immutable (as is generally recommended for value-types), since Rectangle is a value-type, creation is quick and efficient.
 
+# Table of Contents
 <!--ts-->
    * [Code Examples](#code-examples)
    * [Position of a Rectangle](#position-of-a-rectangle)
