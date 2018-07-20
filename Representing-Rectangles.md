@@ -263,7 +263,7 @@ System.Console.WriteLine("MyRect3 intersects MyRect: " + myRect3.Intersects(myRe
 
 // Gets the exact area representing the intersection of the two rectangles
 // (a rectangle containing only those positions contained within both rectangles)
-Rectangle intersect = myRect.GetIntersection(myRect, myRect2);
+Rectangle intersect = Rectangle.GetIntersection(myRect, myRect2);
 System.Console.WriteLine("Intersection of myRect and myRect2 is " + intersect);
 ```
 
