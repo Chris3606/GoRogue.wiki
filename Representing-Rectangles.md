@@ -298,6 +298,6 @@ Finally, Rectangle provides Difference.  This function returns a MapArea contain
 Rectangle myRect = new Rectangle(0, 0, 2, 3);
 Rectangle myRect2 = new Rectangle(0, 0, 2, 2);
 
-MapArea difference = Rectangle.Difference(myRect, myRect2);
+MapArea difference = Rectangle.GetDifference(myRect, myRect2);
 System.Console.WriteLine(difference);
 ```
