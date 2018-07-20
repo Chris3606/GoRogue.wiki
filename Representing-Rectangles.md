@@ -173,7 +173,7 @@ myRect = myRect.ChangeSize(-1, -1);
 System.Console.WriteLine(myRect); // Back to (0, 0) -> (8, 8)
 
 // We can also specify a delta-value for width/height separately
-myRect = myRect.ChangeWidth(1)
+myRect = myRect.ChangeWidth(1);
 myRect = myRect.ChangeHeight(1);
 System.Console.WriteLine(myRect); // Back to (0, 0) -> (9, 9)
 ```
