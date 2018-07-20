@@ -139,7 +139,7 @@ System.Console.WriteLine(myRect); // Moved back to (1, 1) -> (10, 10)
 
 // Similarly, we can specify only delta-x values, or only delta-y values.
 myRect = myRect.TranslateX(1);
-myRect = myRect.TranslateX(2);
+myRect = myRect.TranslateY(2);
 System.Console.WriteLine(myRect); // Moved back to (2, 3) -> (11, 12)
 
 // Here we move the Rectangle in the specified direction
