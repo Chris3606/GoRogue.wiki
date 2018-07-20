@@ -49,7 +49,7 @@ System.Console.WriteLine(myRect);
 
 We can also create a rectangle using 2 Coords - in this case, the first is the corner with the minimum x and y values, and the second is interpreted as the opposing corner (the one with the maximum x and y values).  The below rectangle is identical to the one above, but we create it by specifying the "minimum" and "maximum" corners, more formally called the minimum and maximum extents:
 ```C#
-Rectangle myRect2 = new Rectangle(Coord.Get(0, 0), Coord.Get(49, 24))
+Rectangle myRect2 = new Rectangle(Coord.Get(0, 0), Coord.Get(49, 24));
 System.Console.WriteLine(myRect2);
 ```
 
