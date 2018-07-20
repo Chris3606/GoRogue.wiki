@@ -215,14 +215,14 @@ Rectangles implement IEquatable<Rectangle>, and can be compared for equality.  T
 Rectangle rect1 = new Rectangle(0, 0, 50, 25);
 Rectangle rect2 = new Rectangle(0, 0, 50, 25);
 
-System.Console.WriteLine("Equal Rectangles: " + rect1 == rect2);
+System.Console.WriteLine("Equal Rectangles: " + (rect1 == rect2));
 System.Console.WriteLine("Can also use Equals function: " + rect1.Equals(rect2));
 
 // This rectangle is defined in a different way but is the same rectangle --
 // has a starting corner of (0, 0), width of 50, height of 25.  Thus
 // it is still considered equal to the other two.
 Rectangle rect3 = new Rectangle(Coord.Get(0, 0), Coord.Get(49, 24));
-System.Console.WriteLine("Rect 3 still equal: " + rect3 == rect1);
+System.Console.WriteLine("Rect 3 still equal: " + (rect3 == rect1));
 ```
 
 ## Contains
