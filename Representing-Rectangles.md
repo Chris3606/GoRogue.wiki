@@ -14,7 +14,7 @@ Although Rectangle instances are immutable (as is generally recommended for valu
     * [IsEmpty](#isempty)
     * [Position and Extents](#position-and-extents)
     * [Size](#size)
-* [Pseudo-Modification of Rectangles](#pseudomodification-of-rectangles)
+* [Pseudo-Modification of Rectangles](#pseudo-modification-of-rectangles)
     * [Modifying Position](#modifying-position)
     * [Resizing](#resizing)
 * [Operations on Rectangles](#operations-on-rectangles)

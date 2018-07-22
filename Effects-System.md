@@ -12,6 +12,7 @@ The Effects system exists to provide a class structure suitable for representing
     * [Adding Effects](#adding-effects)
     * [Triggering Added Effects](#triggering-added-effects)
     * [A Code Example](#a-code-example)
+* [Conditional-Duration Effects](#conditional-duration-effects)
 <!--te-->
 
 # Effects

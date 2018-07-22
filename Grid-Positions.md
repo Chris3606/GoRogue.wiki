@@ -8,7 +8,7 @@ The Coord class provides a convenient system for storing and dealing with grid p
     * [Why the Get Function?](#why-the-get-function)
 * [Operations on Coords](#operations-on-coords)
 * [Hashing Support](#hashing-support)
-* [Translating Coords to 1D-Array Indices](#translating-coords-to-1darray-indices)
+* [Translating Coords to 1D-Array Indices](#translating-coords-to-1d-array-indices)
 * [Utility](#utility)
     * [Bearing of a Line](#bearing-of-a-line)
     * [Calculating Midpoint](#calculating-midpoint)
