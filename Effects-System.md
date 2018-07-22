@@ -1,4 +1,4 @@
-The Effects system exists to provide a class structure suitable for representing any "effect" in-game.  These could include dealing damage, healing a target, area-based effects, over-time effects, or even permanent modifiers.  The system provides the capability for effects to have duration in arbitrary units, from instantaneous (immediate), to infinite (activates whenever a certain event happens, forever).
+The Effects system exists to provide a class structure suitable for representing any "effect" in-game.  These could include dealing damage, healing a target, area-based effects, over-time effects, or even permanent/conditional modifiers.  The system provides the capability for effects to have duration in arbitrary units, from instantaneous (immediate), to infinite (activates whenever a certain event happens, forever).
 
 # Table of Contents
 <!--ts-->
@@ -199,8 +199,11 @@ class Program
             System.Console.WriteLine("Triggering round " + round + "....");
             trigger.TriggerEffects(new DamageArgs(myMonster, 2));
             System.Console.WriteLine("Current Effects: " + trigger);
-            System.Console.WriteLine("Enter a character to trigger round " + (round + 1));
-            System.Console.ReadLine();
+            if (round < 4) // There is a next round
+            {
+                System.Console.WriteLine("Enter a character to trigger round " + (round + 1));
+                System.Console.ReadLine();
+            }
         }
     }
 }
