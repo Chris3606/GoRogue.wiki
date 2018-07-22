@@ -78,7 +78,7 @@ System.Console.WriteLine("result2 result: " + result2);
 For convenience, IDiceExpression instances also provide MaxRoll and MinRoll functions that allow retrieval of the maximum possible and minimum possible values that could be rolled, respectively:
 
 ```C#
-DiceExpression expr = Dice.Parse("2d6+2");
+IDiceExpression expr = Dice.Parse("2d6+2");
 
 int minResult = expr.MinRoll(); // Gets the minimum possible result (3)
 int maxResult = expr.MaxRoll(); // Gets the maximum possible result (8)
