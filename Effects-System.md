@@ -208,3 +208,6 @@ class Program
     }
 }
 ```
+
+# Conditional-Duration Effects
+We can also represent effects that have arbitrary, or conditional durations, via the infinite-duration capability.  Consider an effe (TBC)
