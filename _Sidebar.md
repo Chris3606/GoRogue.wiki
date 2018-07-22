@@ -12,7 +12,7 @@
     - [Representing Rectangles](https://github.com/Chris3606/GoRogue/wiki/Representing-Rectangles/)
     - [Retrieving Locations in a Radius](https://github.com/Chris3606/GoRogue/wiki/Retrieving-Locations-in-a-Radius/)
 - [Dice Rolling](https://github.com/Chris3606/GoRogue/wiki/Dice-Rolling/)
-- [Effects System](https://github.com/Chris3606/GoRogue/wiki/Effects-System/) (docs coming soon)
+- [Effects System](https://github.com/Chris3606/GoRogue/wiki/Effects-System/)
 - [Field of View](https://github.com/Chris3606/GoRogue/wiki/Field-Of-View/) (docs coming soon)
 - [Map Generation](https://github.com/Chris3606/GoRogue/wiki/Map-Generation) (docs coming soon)
 - [Map View System](https://github.com/Chris3606/GoRogue/wiki/Map-View-System) (docs coming soon)
