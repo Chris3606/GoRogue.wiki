@@ -159,9 +159,8 @@ class DamageArgs : EffectArgs
 class Damage : Effect<DamageArgs>
 {
     // Since our damage effect can be instantaneous or 
-    // span a duration (details on durations later),
-    // we take a duration and pass it along to the base
-    // class constructor.
+    // span a duration, we take a duration and pass it
+    // along to the base class constructor.
     public Damage(int duration)
         : base("Damage", duration)
     { }
