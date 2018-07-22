@@ -17,7 +17,8 @@ Code examples in this section show only code in the Main function. The code prov
 
 ```C#
 using GoRogue.DiceNotation;
-using GoRogue.Random;
+using Troschuetz.Random;
+using Troschuetz.Random.Generators;
 ```
 
 # Basic Dice Rolling
@@ -32,7 +33,7 @@ int result2 = Dice.Roll("d6");
 System.Console.WriteLine("Rolling 1d6 again: " + result2);
 
 // Custom RNG; see Random Number Generation docs for usage details
-IRandom customRNG = new DotNetRandom(); 
+IGenerator customRNG = new MT19937Generator();
 // Rolls 2d6 and adds 3 to the sum of the result.  We also specify a custom RNG to use
 // for rolling:
 int result3 = Dice.Roll("2d6+3", customRNG);
@@ -58,7 +59,7 @@ System.Console.WriteLine("Rolling 3d6k2: " + result6);
 
 // Rolls 1d12, adds 4.  Then, rolls a dice whose number of sides is equal
 // to the result of the first roll, and adds 3, and returns the result.
-int result7 = dice.Roll("1d(1d12+4)+3");
+int result7 = Dice.Roll("1d(1d12+4)+3");
 ```
 
 See general information on [Dice Notation syntax](https://en.wikipedia.org/wiki/Dice_notation) for details.
