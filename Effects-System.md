@@ -21,7 +21,7 @@ At its core, the `Effect` class is an abstract class that should be subclassed i
 Different effects may need vastly different types and numbers of parameters passed to the `Trigger()` function in order to work properly.  For this reason, `Effect` is a template class.  The template parameter represents the type of the (single) argument that will be passed to the `Trigger` function.  In order to enable some advanced functionality with [EffectTriggers](#duration-of-effects-and-effecttrigger), all template types for `Effect` must inherit from the class `EffectArgs`.  Taking this template parameter makes it possible to pass multiple parameters to the `Trigger` function -- simply create a class/struct that wraps all the values you need to pass into one class, and use that as the template parameter when subclassing.  This will be demonstrated in a later code example.
 
 ## Constructing Effects
-Each effect takes a string parameter representing its name (for display purposes), and an integer variable representing its duration.  Duration (including infinite and instant duration effects), are covered in more depth [TODO: BELOW].
+Each effect takes a string parameter representing its name (for display purposes), and an integer variable representing its duration.  Duration (including infinite and instant duration effects), are covered in more depth below.
 
 ## Creating a Subclass
 For the sake of a concise code example, we will create a small code example which takes a Monster class with an HP field, and creates an effect to apply basic damage.
