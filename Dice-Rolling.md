@@ -62,7 +62,7 @@ int result7 = Dice.Roll("1d(1d12+4)+3");
 See general information on [Dice Notation syntax](https://en.wikipedia.org/wiki/Dice_notation) for details.
 
 # IDiceExpression
-In the case where a given dice expression is used multiple times, the Dice.Parse function may prove useful.  It can generate an IDiceExpression instance that can later be used to roll the expression one or more times, thus avoiding expensive parsing of a dice notation expression for each roll:
+Even in the case where we use [Basic Dice Rolling](#basic-dice-rolling), for reasonable expressions, performance is typically very fast.  However, in the case where the dice expression is extremely complex, and/or a given dice expression is used multiple times and performance is critical, the Dice.Parse function may prove useful.  It can generate an IDiceExpression instance that can later be used to roll the expression one or more times, thus avoiding expensive parsing of a dice notation expression for each roll:
 
 ```C#
 IDiceExpression expr = Dice.Parse("2d6+2");
