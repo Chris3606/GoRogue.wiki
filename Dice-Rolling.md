@@ -80,8 +80,8 @@ For convenience, IDiceExpression instances also provide MaxRoll and MinRoll func
 ```C#
 IDiceExpression expr = Dice.Parse("2d6+2");
 
-int minResult = expr.MinRoll(); // Gets the minimum possible result (3)
-int maxResult = expr.MaxRoll(); // Gets the maximum possible result (8)
+int minResult = expr.MinRoll(); // Gets the minimum possible result (4)
+int maxResult = expr.MaxRoll(); // Gets the maximum possible result (14)
 
 System.Console.WriteLine("Min for 2d6+2: " + minResult);
 System.Console.WriteLine("Max for 2d6+2: " + maxResult);
