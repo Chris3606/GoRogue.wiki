@@ -28,9 +28,6 @@ Basic dice rolls are easy to perform with the Dice.Roll function.  This function
 // Rolls 1 6-sided die.  When no RNG is specified, SingletonRandom.DefaultRNG is used.
 int result = Dice.Roll("1d6");
 System.Console.WriteLine("Rolling 1d6: " + result);
-// Also rolls 1 6-sided die; we can omit the number of dice to roll if it should be 1.
-int result2 = Dice.Roll("d6");
-System.Console.WriteLine("Rolling 1d6 again: " + result2);
 
 // Custom RNG; see Random Number Generation docs for usage details
 IGenerator customRNG = new MT19937Generator();
