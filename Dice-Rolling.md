@@ -68,7 +68,7 @@ Even in the case where we use [Basic Dice Rolling](#basic-dice-rolling), for rea
 IDiceExpression expr = Dice.Parse("2d6+2");
 
 int result1 = expr.Roll(); // Rolls 2d6+2 with the default RNG
-IRandom rng = new DotNetRandom();
+IGenerator rng = new MT19937Generator();
 int result2 = expr.Roll(rng); // Rolls 2d6+2, using the RNG specified.
 // Prints the result of the rolls
 System.Console.WriteLine("result1 result: " + result1);
