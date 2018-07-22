@@ -210,4 +210,6 @@ class Program
 ```
 
 # Conditional-Duration Effects
-We can also represent effects that have arbitrary, or conditional durations, via the infinite-duration capability.  Consider an effe (TBC)
+We can also represent effects that have arbitrary, or conditional durations, via the infinite-duration capability.
+
+For example, consider an healing effect that heals the player, but only when there is one enemy within a certain radius at the beginning of a turn.  We could easily implement such an effect by giving this effect infinite duration and adding it to an `EffectTrigger` that has its `TriggerEffects` function called at the beginning of the turn.  The `onTrigger` implementation could do any relevant checking as to whether or not an enemy is in range.  Furthermore, if we wanted to permanently cancel this effect as soon as there was no longer an enemy within the radius, we could simply set the effect's duration to 0 in the `onTrigger` implementation when it does not detect an enemy, and the effect would be automatically removed from its `EffectTrigger`.
