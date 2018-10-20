@@ -257,8 +257,27 @@ foreach (var position in arrayMap.Positions())
 
 System.Console.WriteLine("arrayMap with manual beginning text:");
 System.Console.WriteLine(arrayMap.ExtendToString());
+System.Console.WriteLine();
 
 System.Console.WriteLine(arrayMap.ExtendToString(begin: "arrayMap using begin:\n"));
+```
+
+### beginRow Parameter
+The beginRow parameter (optional) specifies text to insert before each row in the print-out:
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("arrayMap with no beginning row text:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+System.Console.WriteLine();
+
+System.Console.WriteLine("\narrayMap with row marker:");
+System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "row"));
 ```
 
 # Provided Interface Implementations
