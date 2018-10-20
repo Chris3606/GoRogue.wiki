@@ -117,11 +117,11 @@ System.Console.WriteLine("myMap.Positions(): " + myMap.Positions());
 // Remember that Viewport implements IMapView, so calling Positions() on a viewport gets
 // you the sub-view relative positions.  If you're looking for base map-relative positions,
 // use ViewArea.Positions().  If you're looking for all positions in the base map view, use
-// BaseMap.Positions().
-Viewport<int> myViewport = new Viewport<int>(myMap, new Rectangle(1, 1, 1, 1);
+// MapView.Positions().
+Viewport<int> myViewport = new Viewport<int>(myMap, new Rectangle(1, 1, 1, 1));
 System.Console.WriteLine("myViewport.Positions: " + myViewport.Positions());
 System.Console.WriteLine("myViewport.ViewArea.Positions: " + myViewport.ViewArea.Positions());
-System.Console.WriteLine("myViewport.BaseMap.Positions: " + myViewport.BaseMap.Positions());
+System.Console.WriteLine("myViewport.MapView.Positions: " + myViewport.MapView.Positions());
 ```
 
 ## Random Positions
