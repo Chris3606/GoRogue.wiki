@@ -1,4 +1,4 @@
-GoRogue offers numerous random number generation interfaces, including both wrappers around existing .NET random number generators, and custom distributions.
+GoRogue relies on the excellent Troschuetz.Random library for fast and easy random number generation.  The currentdocumentation can be found [here](https://github.com/pomma89/Troschuetz.Random).
 
 # Table of Contents
 <!--ts-->
