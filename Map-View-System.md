@@ -3,6 +3,13 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 <!--ts-->
 <!--te-->
 
+# Code Examples
+Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
+
+``` C#
+using GoRogue.MapViews;
+```
+
 # Introduction
 GoRogue offers many different algorithms that either help to generate or operate on maps -- path-finding, map generation, FOV, sense-mapping, and other algorithms all need to extract some sort of data from a map to function.  However, the data the algorithms need from the map (eg. how a given algorithm "views" a map) may differ in all of these cases.
 
@@ -10,5 +17,34 @@ For example, in the case of path-finding, these algorithms view a map as a boole
 
 Furthermore, since GoRogue is designed to be a highly portable library that doesn't require the use of any particular code architecture or arrangement of data, its algorithms must view the map in the appropriate way without any real knowledge of how the data is stored or acquired.  For example in the case of path-finding algorithms, its boolean data could be stored in a simple 2D array of boolean values.  It could also be a boolean value out of some MapObject class, or even not directly stored but rather the result of an operation such as raycasting.  One of the goals of GoRogue is to allow all these options (and any other that a user might create) to be valid, without necessitating code modifications, and without being difficult to use.  This is the purpose of the members of the GoRogue.MapViews namespace.
 
-# IMapView<T>
-The IMapView interface is the basis of a very simple solution to passing maps to GoRogue algorithms.  
+# Representing a View of a Map
+The `IMapView` interface is the basis of a very simple solution to passing maps to GoRogue algorithms.  an implementation of `IMapView<T>` uses [indexers](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/indexers/using-indexers) to take in a Coord (or an x and y value), and return the value of type T corresponding to that location.  This allows, for example, pathfinding algorithms to take a map in as a parameter of type `IMapView<bool>`, and an FOV or sense-mapping algorithm to take a map as a parameter of type `IMapView<double>`.  In this way, GoRogue requires no knowledge of how the data is actually stored or retrieved.  An implementing class simply creates the required indexers to perform whatever operations are required to extract data of the proper type.
+
+# Representing a Settable View of a Map
+`IMapView` works very well with algorithms such as path-finding, where the algorithm does not modify the map.  However, if an algorithm needs to modify the map, we must use `ISettableMapView<T>`.  This interface is exactly like `IMapView<T>` (in fact, it itself implements `IMapView<T>`, however its indexers must also define _set_ functions.  These functions take a value of type T, and apply whatever changes are necessary to map structure, etc. to implement that change.
+
+Note that while custom implementations of `ISettableMapView` can easily be created, in many cases for performance reasons it is advisable to use `ArrayMap` with map generation algorithms.  See [Map Generation](https://github.com/Chris3606/GoRogue/wiki/Map-Generation) documentation for details.
+
+# Representing a Sub-View of a Map
+(TODO: Viewport)
+
+# Useful Extensions
+(TODO: Extension methods for IMapView)
+
+# Provided Interface Implementations
+While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
+
+## ArrayMap<T>
+(TODO)
+
+## LambdaMapView<T>/LambdaSettableMapView<T>
+(TODO)
+
+## TranslationMap<T1, T2>/SettableTranslationMap<T1, T2>
+(TODO)
+
+## LambdaTranslationMap<T1,T2>/LambdaSettableTranslationMap<T1, T2>
+(TODO)
+
+# Examples
+The following provide some use cases and examples of using the Map View system (TODO).
