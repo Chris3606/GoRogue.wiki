@@ -245,6 +245,22 @@ System.Console.WriteLine("arrayMap left-align:");
 System.Console.WriteLine(arrayMap.ExtendToString(fieldSize: -4));
 ```
 
+### begin Parameter
+The begin parameter (optional) simply specifies text to insert before the actual data print-out:
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("myArray with manual title:");
+System.Console.WriteLine(myArray.ExtendToString());
+
+System.Console.WriteLine(myArray.ExtendToString(begin: "myArray using begin:\n"));
+```
+
 # Provided Interface Implementations
 While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
 
