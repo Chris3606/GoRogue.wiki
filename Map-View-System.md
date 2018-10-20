@@ -113,6 +113,7 @@ The `Positions()` function can be used as a substitute for the typical nested fo
 Depending on use case, it may have a small performance penalty compared to a traditional manual nested-for loop, so be aware of this if performance becomes an issue in tight loops.
 
 ```C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(3, 3);
 // Extension method that prints IEnumerable like a python list
 System.Console.WriteLine("myMap.Positions(): " + myMap.Positions().ExtendToString());
@@ -133,6 +134,7 @@ The various `RandomPositions()` function overloads provide convenient ways to ge
 The simplest way is to simply call the `RandomPositions()` function with no arguments, which uses the default RNG (see [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation) documentation for details).  An RNG can also be specified.
 
 ``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
 System.Console.WriteLine("Default RNG: " + myMap.RandomPosition());
 
@@ -143,6 +145,7 @@ System.Console.WriteLine("Custom RNG: " + myMap.RandomPosition(gen));
 We can also provide a function that acts as a "selector".  A random position is generated, and then the position selected (and value at that location) are passed to the selector.  If the selector returns true, the position is returned.  If the selector returns false, another position is generated, and we retry the selector.  This can be useful for selecting random positions while ensuring that the position selected satisfies a certain requirement:
 
 ``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
 // Select a random coordinate in an even column
 Coord pos = myMap.RandomPosition((coord, value) => coord.X % 2 == 0);
@@ -157,7 +160,8 @@ System.Console.WriteLine("Even random Coord with custom RNG: " + pos);
 Similarly, instead of specifying a selector function, we can simply specify a value of type `T` that is considered valid.  This is a more simplistic approach, but may be useful for example, in selecting a random tile that is walkable from an `IMapView<bool>` representing a walkability map:
 
 ``` C#
-IMapView<bool> myMap = new ArrayMap<bool>(100, 100);
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<bool> myMap = new ArrayMap<bool>(100, 100);
 // See MapGeneration documentation for details, but sets myMap such that walls
 // are false (unwalkable), and floors are true (walkable)
 RectangleMapGenerator.Generate(myMap);
@@ -175,6 +179,7 @@ System.Console.WriteLine("Walkable Pos with custom RNG: " + pos);
 Finally, we can pass in a list of acceptable values for the selected position as an `IEnumerable<T>`:
 
 ``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(5, 5);
 // Set even columns to value of either 2 or 3, for sake of example
 for (int x = 0; x < myMap.Width; x+=2)
