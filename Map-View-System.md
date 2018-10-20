@@ -1,5 +1,6 @@
 GoRogue offers a comprehensive, simple to use system that allows game maps to be represented in many different ways to GoRogue algorithms.
 
+# Table of Contents
 <!--ts-->
 * [Code Examples](#code-examples)
 * [Introduction](#introduction)
@@ -8,7 +9,7 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 * [Representing a Sub-View of a Map](#representing-a-sub-view-of-a-map)
 * [Useful Extensions](#useful-extensions)
 * [Provided Interface Implementations](#provided-interface-implementations)
-    * [ArrayMap<T>](#arraymapt)
+    * [ArrayMap<T>](#arraymap<t>)
         * [Code Example](#code-example)
     * [LambdaMapView<T>/LambdaSettableMapView<T>](#lambdamapviewtlambdasettablemapviewt)
         * [Code Example](#code-example)
