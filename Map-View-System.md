@@ -25,6 +25,7 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
 
 ``` C#
+using GoRogue;
 using GoRogue.MapViews;
 ```
 
@@ -63,13 +64,13 @@ System.Console.WriteLine("myMap:");
 System.Console.WriteLine(myMap.ToString(4));
 
 // Viewport implements IMapView, and represents a sub-view of an existing map view
-IMapView<int> myViewport = new Viewport(myMap, new Rectangle(2, 2, 4, 4));
+IMapView<int> myViewport = new Viewport<int>(myMap, new Rectangle(2, 2, 4, 4));
 System.Console.WriteLine("\nmyViewPort:");
 System.Console.WriteLine(myViewport.ExtendToString(4));
 
 // We can use a settable viewport (which implements ISettableMapView) to represent a sub-view of,
 // and set values to, a sub-view of an existing map view
-ISettableMapView<int> settableViewport = new SettableViewport(myMap, new Rectangle(2, 2, 4, 4));
+ISettableMapView<int> settableViewport = new SettableViewport<int>(myMap, new Rectangle(2, 2, 4, 4));
 settableViewport[2, 1] = 501; // (2, 1) in viewport is (4, 3) in original MapView
 System.Console.WriteLine("\nsettableViewport after change:");
 System.Console.WriteLine(settableViewport.ExtendToString(4));
