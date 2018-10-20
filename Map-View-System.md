@@ -2,6 +2,7 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 
 # Table of Contents
 <!--ts-->
+* [Table of Contents](#table-of-contents)
 * [Code Examples](#code-examples)
 * [Introduction](#introduction)
 * [Representing a View of a Map](#representing-a-view-of-a-map)
@@ -11,11 +12,11 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 * [Provided Interface Implementations](#provided-interface-implementations)
     * [ArrayMap\<T\>](#arraymapt)
         * [Code Example](#code-example)
-    * [LambdaMapView<T>/LambdaSettableMapView<T>](#lambdamapviewtlambdasettablemapviewt)
+    * [LambdaMapView\<T\>/LambdaSettableMapView\<T\>](#lambdamapviewtlambdasettablemapviewt)
         * [Code Example](#code-example)
     * [TranslationMap\<T1, T2\>/SettableTranslationMap\<T1, T2\>](#translationmapt1-t2settabletranslationmapt1-t2)
         * [Code Example](#code-example)
-    * [LambdaTranslationMap\<T1,T2\>/LambdaSettableTranslationMap\<T1, T2\>](#lambdatranslationmapt1t2lambdasettabletranslationmapt1-t2)
+    * [LambdaTranslationMap\<T1, T2\>/LambdaSettableTranslationMap\<T1, T2\>](#lambdatranslationmapt1-t2lambdasettabletranslationmapt1-t2)
         * [Code Example](#code-example)
 * [Examples](#examples)
 <!--te-->
