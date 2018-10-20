@@ -131,6 +131,7 @@ System.Console.WriteLine("myViewport.MapView.Positions: " + myViewport.MapView.P
 ## RandomPositions
 The various `RandomPositions()` function overloads provide convenient ways to get random positions from the bounds of an IMapView.
 
+### Basic Selection
 The simplest way is to simply call the `RandomPositions()` function with no arguments, which uses the default RNG (see [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation) documentation for details).  An RNG can also be specified.
 
 ``` C#
@@ -142,6 +143,7 @@ IGenerator gen = new XorShift128Generator();
 System.Console.WriteLine("Custom RNG: " + myMap.RandomPosition(gen));
 ```
 
+### Using a Selector Function
 We can also provide a function that acts as a "selector".  A random position is generated, and then the position selected (and value at that location) are passed to the selector.  If the selector returns true, the position is returned.  If the selector returns false, another position is generated, and we retry the selector.  This can be useful for selecting random positions while ensuring that the position selected satisfies a certain requirement:
 
 ``` C#
@@ -157,6 +159,7 @@ pos = myMap.RandomPosition((coord, value) => coord.X % 2 == 0, gen);
 System.Console.WriteLine("Even random Coord with custom RNG: " + pos);
 ```
 
+### Specifying an Acceptable Value
 Similarly, instead of specifying a selector function, we can simply specify a value of type `T` that is considered valid.  This is a more simplistic approach, but may be useful for example, in selecting a random tile that is walkable from an `IMapView<bool>` representing a walkability map:
 
 ``` C#
@@ -176,6 +179,7 @@ pos = myMap.RandomPosition(true, gen);
 System.Console.WriteLine("Walkable Pos with custom RNG: " + pos);
 ```
 
+### Specifying Multiple Acceptable Values
 Finally, we can pass in a list of acceptable values for the selected position as an `IEnumerable<T>`:
 
 ``` C#
@@ -201,7 +205,45 @@ System.Console.WriteLine("Random coord with custom RNG: " + pos);
 ```
 
 ## ExtendToString
-(TODO)
+Although it is possible to take the data from properties of an `IMapView` and stringify it using `ToString` methods, since `IMapView` is an interface, we cannot implement an override of `object.ToString`.  Thus, functionality to stringify an `IMapView` in 2D-grid like manner is provided via the extension method `IMapView<T>.ExtendToString`.  It is also worthy of note that all built-in concrete implementations of `IMapView` do provide an appropriate `ToString` override that forwards to the `ExtendToString` function.
+
+### Basic Usage
+The `IMapView<T>.ExtendToString` function takes many parameters and is highly customizable, however all the parameters are optional, so basic usage simply involves calling the function:
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("arrayMap:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+```
+
+### fieldSize Parameter
+One optional parameter available in this function is `fieldSize`.  This performs `String.format` like functions, wherein each value that is printed is given exactly `fieldSize` characters on screen, and padded with spaces to fill any unused spaces.  This ensures that the values are lined up with each other properly.  Notice how in the first output statement below, the numbers on each row do not line up properly since they are of different lengths.  In the second and third examples, they line up neatly:
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("arrayMap:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+
+// We use field size of 4, because our arrayMap values range from 0 to 99 (max 2 characters long).
+// This ensures that each one has enough space, plus some extra.  A positive number as specified
+// here right-aligns the text  
+System.Console.WriteLine("arrayMap right-align:");
+System.Console.WriteLine(arrayMap.ExtendToString(fieldSize: 4));
+
+// A negative number as specified here left-aligns the text  
+System.Console.WriteLine("arrayMap left-align:");
+System.Console.WriteLine(arrayMap.ExtendToString(fieldSize: -4));
+```
 
 # Provided Interface Implementations
 While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
