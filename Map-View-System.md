@@ -107,7 +107,7 @@ System.Console.WriteLine("viewport.ViewArea: " + viewport.ViewArea);
 ## Positions
 The `Positions()` function can be used as a substitute for the typical nested for-loop to iterate over all locations in a `MapView` in many cases.  It returns an `IEnumerable<Coord>` of all `Coords` within the `MapView` bounds.
 
-It may have a small performance penalty compared to a traditional manual nested-for loop, so be aware of this if performance becomes an issue in tight loops.
+Depending on use case, it may have a small performance penalty compared to a traditional manual nested-for loop, so be aware of this if performance becomes an issue in tight loops.
 
 ```C#
 ArrayMap<int> myMap = new ArrayMap<int>(3, 3);
@@ -125,8 +125,10 @@ System.Console.WriteLine("myViewport.MapView.Positions: " + myViewport.MapView.P
 ```
 
 ## Random Positions
+(TODO)
 
 ## ExtendToString
+(TODO)
 
 # Provided Interface Implementations
 While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
