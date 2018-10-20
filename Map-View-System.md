@@ -277,7 +277,7 @@ System.Console.WriteLine(arrayMap.ExtendToString());
 System.Console.WriteLine();
 
 System.Console.WriteLine("\narrayMap with row marker:");
-System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "row"));
+System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "row: "));
 ```
 
 # Provided Interface Implementations
