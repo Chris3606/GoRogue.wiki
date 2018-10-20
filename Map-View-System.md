@@ -27,6 +27,7 @@ Code examples in this section show only code in the Main function. The code prov
 ``` C#
 using GoRogue;
 using GoRogue.MapViews;
+using Troschuetz.Random;
 using Troschuetz.Random.Generators;
 ```
 
