@@ -255,10 +255,10 @@ ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 foreach (var position in arrayMap.Positions())
     arrayMap[position] = position.ToIndex(arrayMap.Width);
 
-System.Console.WriteLine("myArray with manual title:");
-System.Console.WriteLine(myArray.ExtendToString());
+System.Console.WriteLine("arrayMap with manual title:");
+System.Console.WriteLine(arrayMap.ExtendToString());
 
-System.Console.WriteLine(myArray.ExtendToString(begin: "myArray using begin:\n"));
+System.Console.WriteLine(arrayMap.ExtendToString(begin: "myArray using begin:\n"));
 ```
 
 # Provided Interface Implementations
