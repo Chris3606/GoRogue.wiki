@@ -57,17 +57,17 @@ While some cases may involve complex map structure where some sort of translatio
 
 ### Code Example
 
-## LambdaMapView\<T\>/LambdaSettableMapView\<T\>
+## LambdaMapView\<T\> and LambdaSettableMapView\<T\>
 (TODO)
 
 ### Code Example
 
-## TranslationMap\<T1, T2\>/SettableTranslationMap\<T1, T2\>
+## TranslationMap\<T1, T2\> and SettableTranslationMap\<T1, T2\>
 (TODO)
 
 ### Code Example
 
-## LambdaTranslationMap\<T1, T2\>/LambdaSettableTranslationMap\<T1, T2\>
+## LambdaTranslationMap\<T1, T2\> and LambdaSettableTranslationMap\<T1, T2\>
 (TODO)
 
 ### Code Example
