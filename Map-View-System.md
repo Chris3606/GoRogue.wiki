@@ -167,7 +167,7 @@ ArrayMap<bool> myMap = new ArrayMap<bool>(100, 100);
 RectangleMapGenerator.Generate(myMap);
 
 // Select a random coordinate whose value in the ArrayMap is set to true -- eg. select a "walkable" tile
-Coord pos = myMap.RandomPosition(myMap, true);
+Coord pos = myMap.RandomPosition(true);
 System.Console.WriteLine("Walkable Pos: " + pos);
 
 // Similarly to other overloads, we can also use a custom RNG
