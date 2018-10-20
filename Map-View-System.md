@@ -66,7 +66,7 @@ While some cases may involve complex map structure where some sort of translatio
 
 ### Code Example
 
-## LambdaTranslationMap\<T1,T2\>/LambdaSettableTranslationMap\<T1, T2\>
+## LambdaTranslationMap\<T1, T2\>/LambdaSettableTranslationMap\<T1, T2\>
 (TODO)
 
 ### Code Example
