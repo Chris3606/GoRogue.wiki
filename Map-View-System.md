@@ -124,8 +124,17 @@ System.Console.WriteLine("myViewport.ViewArea.Positions: " + myViewport.ViewArea
 System.Console.WriteLine("myViewport.MapView.Positions: " + myViewport.MapView.Positions().ExtendToString());
 ```
 
-## Random Positions
-(TODO)
+## RandomPositions
+The various `RandomPositions()` function overloads provide convenient ways to get random positions from the bounds of an IMapView.
+
+The simplest way is to simply call the `RandomPositions()` function with no arguments, which uses the default RNG (see [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation) documentation for details).  An RNG can also be specified.
+
+``` C#
+ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
+Coord pos = myMap.RandomPosition();
+
+
+```
 
 ## ExtendToString
 (TODO)
