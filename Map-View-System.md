@@ -27,6 +27,7 @@ Code examples in this section show only code in the Main function. The code prov
 ``` C#
 using GoRogue;
 using GoRogue.MapViews;
+using Troschuetz.Random.Generators;
 ```
 
 # Introduction
@@ -131,9 +132,65 @@ The simplest way is to simply call the `RandomPositions()` function with no argu
 
 ``` C#
 ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
-Coord pos = myMap.RandomPosition();
+System.Console.WriteLine("Default RNG: " + myMap.RandomPosition());
 
+IGenerator gen = new XorShift128Generator();
+System.Console.WriteLine("Custom RNG: " + myMap.RandomPosition(gen));
+```
 
+We can also provide a function that acts as a "selector".  A random position is generated, and then the position selected (and value at that location) are passed to the selector.  If the selector returns true, the position is returned.  If the selector returns false, another position is generated, and we retry the selector.  This can be useful for selecting random positions while ensuring that the position selected satisfies a certain requirement:
+
+``` C#
+ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
+// Select a random coordinate in an even column
+Coord pos = myMap.RandomPosition((coord, value) => coord.X % 2 == 0);
+System.Console.WriteLine("Even random Coord: " + pos);
+
+// We can also specify a custom RNG
+IGenerator gen = new XorShift128Generator();
+pos = myMap.RandomPosition((coord, value) => coord.X % 2 == 0, gen);
+System.Console.WriteLine("Even random Coord with custom RNG: " + pos);
+```
+
+Similarly, instead of specifying a selector function, we can simply specify a value of type `T` that is considered valid.  This is a more simplistic approach, but may be useful for example, in selecting a random tile that is walkable from an `IMapView<bool>` representing a walkability map:
+
+``` C#
+IMapView<bool> myMap = new ArrayMap<bool>(100, 100);
+// See MapGeneration documentation for details, but sets myMap such that walls
+// are false (unwalkable), and floors are true (walkable)
+RectangleMapGenerator.Generate(myMap);
+
+// Select a random coordinate whose value in the ArrayMap is set to true -- eg. select a "walkable" tile
+Coord pos = myMap.RandomPosition(myMap, true);
+System.Console.WriteLine("Walkable Pos: " + pos);
+
+// Similarly to other overloads, we can also use a custom RNG
+IGenerator gen = new XorShift128Generator();
+pos = myMap.RandomPosition(true, gen);
+System.Console.WriteLine("Walkable Pos with custom RNG: " + pos);
+```
+
+Finally, we can pass in a list of acceptable values for the selected position as an `IEnumerable<T>`:
+
+``` C#
+ArrayMap<int> myMap = new ArrayMap<int>(5, 5);
+// Set even columns to value of either 2 or 3, for sake of example
+for (int x = 0; x < myMap.Width; x+=2)
+    for (int y = 0; y < myMap.Height; y++)
+        if (y % 2 == 0)
+            myMap[x, y] = 2;
+        else
+            myMap[x, y] = 3;
+
+// Select a random coordinate wherein the value at the selected location is 2 or 3
+int[] acceptableValues = new int[] { 2, 3 };
+Coord pos = myMap.RandomPosition(acceptableValues);
+System.Console.WriteLine("Random Coord: " + pos);
+
+// Similarly to all the other overloads, we can also specify a custom RNG
+IGenerator gen = new XorShift128Generator();
+pos = myMap.RandomPosition(acceptableValues, gen);
+System.Console.WriteLine("Random coord with custom RNG: " + pos);
 ```
 
 ## ExtendToString
