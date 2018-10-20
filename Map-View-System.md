@@ -13,9 +13,9 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
         * [Code Example](#code-example)
     * [LambdaMapView<T>/LambdaSettableMapView<T>](#lambdamapviewtlambdasettablemapviewt)
         * [Code Example](#code-example)
-    * [TranslationMap<T1, T2>/SettableTranslationMap<T1, T2>](#translationmapt1-t2settabletranslationmapt1-t2)
+    * [TranslationMap\<T1, T2\>/SettableTranslationMap\<T1, T2\>](#translationmapt1-t2settabletranslationmapt1-t2)
         * [Code Example](#code-example)
-    * [LambdaTranslationMap<T1,T2>/LambdaSettableTranslationMap<T1, T2>](#lambdatranslationmapt1t2lambdasettabletranslationmapt1-t2)
+    * [LambdaTranslationMap\<T1,T2\>/LambdaSettableTranslationMap\<T1, T2\>](#lambdatranslationmapt1t2lambdasettabletranslationmapt1-t2)
         * [Code Example](#code-example)
 * [Examples](#examples)
 <!--te-->
@@ -56,17 +56,17 @@ While some cases may involve complex map structure where some sort of translatio
 
 ### Code Example
 
-## LambdaMapView<T>/LambdaSettableMapView<T>
+## LambdaMapView\<T\>/LambdaSettableMapView\<T\>
 (TODO)
 
 ### Code Example
 
-## TranslationMap<T1, T2>/SettableTranslationMap<T1, T2>
+## TranslationMap\<T1, T2\>/SettableTranslationMap\<T1, T2\>
 (TODO)
 
 ### Code Example
 
-## LambdaTranslationMap<T1,T2>/LambdaSettableTranslationMap<T1, T2>
+## LambdaTranslationMap\<T1,T2\>/LambdaSettableTranslationMap\<T1, T2\>
 (TODO)
 
 ### Code Example
