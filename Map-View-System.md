@@ -112,16 +112,16 @@ It may have a small performance penalty compared to a traditional manual nested-
 ```C#
 ArrayMap<int> myMap = new ArrayMap<int>(3, 3);
 // Extension method that prints IEnumerable like a python list
-System.Console.WriteLine("myMap.Positions(): " + myMap.Positions());
+System.Console.WriteLine("myMap.Positions(): " + myMap.Positions().ExtendToString());
 
 // Remember that Viewport implements IMapView, so calling Positions() on a viewport gets
 // you the sub-view relative positions.  If you're looking for base map-relative positions,
 // use ViewArea.Positions().  If you're looking for all positions in the base map view, use
 // MapView.Positions().
 Viewport<int> myViewport = new Viewport<int>(myMap, new Rectangle(1, 1, 1, 1));
-System.Console.WriteLine("myViewport.Positions: " + myViewport.Positions());
-System.Console.WriteLine("myViewport.ViewArea.Positions: " + myViewport.ViewArea.Positions());
-System.Console.WriteLine("myViewport.MapView.Positions: " + myViewport.MapView.Positions());
+System.Console.WriteLine("myViewport.Positions: " + myViewport.Positions().ExtendToString());
+System.Console.WriteLine("myViewport.ViewArea.Positions: " + myViewport.ViewArea.Positions().ExtendToString());
+System.Console.WriteLine("myViewport.MapView.Positions: " + myViewport.MapView.Positions().ExtendToString());
 ```
 
 ## Random Positions
