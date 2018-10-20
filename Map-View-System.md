@@ -9,7 +9,7 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 * [Representing a Sub-View of a Map](#representing-a-sub-view-of-a-map)
 * [Useful Extensions](#useful-extensions)
 * [Provided Interface Implementations](#provided-interface-implementations)
-    * [ArrayMap<T>](#arraymap<t>)
+    * [ArrayMap\<T\>](#arraymapt)
         * [Code Example](#code-example)
     * [LambdaMapView<T>/LambdaSettableMapView<T>](#lambdamapviewtlambdasettablemapviewt)
         * [Code Example](#code-example)
