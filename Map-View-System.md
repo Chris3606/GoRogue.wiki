@@ -51,7 +51,7 @@ Note that while custom implementations of `ISettableMapView` can easily be creat
 # Provided Interface Implementations
 While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
 
-## ArrayMap<T>
+## ArrayMap\<T\>
 (TODO)
 
 ### Code Example
