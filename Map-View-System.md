@@ -49,6 +49,8 @@ The Map View system also provide a convenient way to represent a subsection of a
 
 `Viewport<T>` also implements its indexers as `virtual`, so that custom functionality can be introduced if needed.
 
+Finally, Viewport has a `ViewArea` property that gets you get and set the area of the map being referenced.
+
 In similar fashion to `ISettableMapView`, for cases when you need the sub-view of the map to be settable, a `SettableMapView` class is provided, which implements `ISettableMapView`.
 
 ## Code Example
@@ -64,9 +66,9 @@ System.Console.WriteLine("myMap:");
 System.Console.WriteLine(myMap.ToString(4));
 
 // Viewport implements IMapView, and represents a sub-view of an existing map view
-IMapView<int> myViewport = new Viewport<int>(myMap, new Rectangle(2, 2, 4, 4));
+Viewport<int> myViewport = new Viewport<int>(myMap, new Rectangle(2, 2, 4, 4));
 System.Console.WriteLine("\nmyViewPort:");
-System.Console.WriteLine(myViewport.ExtendToString(4));
+System.Console.WriteLine(myViewport.ToString(4));
 
 // We can use a settable viewport (which implements ISettableMapView) to represent a sub-view of,
 // and set values to, a sub-view of an existing map view
@@ -77,10 +79,54 @@ System.Console.WriteLine(settableViewport.ExtendToString(4));
 
 System.Console.WriteLine("\nmyViewport after change:");
 System.Console.WriteLine(myMap.ToString(4));
+
+// We can also set the view area via the ViewArea property, since its getter returns a ref Rectangle
+myViewport.ViewArea = myViewport.ViewArea.Move(1, 2);
+System.Console.WriteLine("\nmyViewport after move:");
+System.Console.WriteLine(myViewport.ToString(4));
 ```
 
-# Useful Extensions
-(TODO: Extension methods for IMapView)
+# Useful Extension Methods
+Given only the properties of a `MapView`, it is possible to implement some useful helper functions.  However, since `IMapView` is an interface, it cannot have implemented methods.  As a result, any such functionality is offered via extension methods.
+
+## Bounds
+The `Bounds()` function provides a convenient way to get a Rectangle representing the bounding box of a map.
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> myMap = new ArrayMap<int>(10, 12);
+System.Console.WriteLine(myMap.Bounds());
+
+// Remember that a Viewport is just an IMapView, so if you call Bounds, you get the sub-view's size.
+// If you want the bounds of the viewport relative to the complete map, you want the ViewArea
+Viewport<int> viewport = new Viewport<int>(myMap, new Rectangle(4, 4, 2, 3));
+System.Console.WriteLine("viewport.Bounds: " + viewport.Bounds());
+System.Console.WriteLine("viewport.ViewArea: " + viewport.ViewArea);
+```
+
+## Positions
+The `Positions()` function can be used as a substitute for the typical nested for-loop to iterate over all locations in a `MapView` in many cases.  It returns an `IEnumerable<Coord>` of all `Coords` within the `MapView` bounds.
+
+It may have a small performance penalty compared to a traditional manual nested-for loop, so be aware of this if performance becomes an issue in tight loops.
+
+```C#
+ArrayMap<int> myMap = new ArrayMap<int>(3, 3);
+// Extension method that prints IEnumerable like a python list
+System.Console.WriteLine("myMap.Positions(): " + myMap.Positions());
+
+// Remember that Viewport implements IMapView, so calling Positions() on a viewport gets
+// you the sub-view relative positions.  If you're looking for base map-relative positions,
+// use ViewArea.Positions().  If you're looking for all positions in the base map view, use
+// BaseMap.Positions().
+Viewport<int> myViewport = new Viewport<int>(myMap, new Rectangle(1, 1, 1, 1);
+System.Console.WriteLine("myViewport.Positions: " + myViewport.Positions());
+System.Console.WriteLine("myViewport.ViewArea.Positions: " + myViewport.ViewArea.Positions());
+System.Console.WriteLine("myViewport.BaseMap.Positions: " + myViewport.BaseMap.Positions());
+```
+
+## Random Positions
+
+## ExtendToString
 
 # Provided Interface Implementations
 While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
