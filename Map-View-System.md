@@ -280,6 +280,44 @@ System.Console.WriteLine("\narrayMap with row marker:");
 System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "row: "));
 ```
 
+
+### elementStringifier Parameter
+The `elementStringifier` parameter (optional) allows you to specify a custom function to generate a string for each value.  In the example below, we use a custom function to display `true` as `.` and `false` as `#`:
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<bool> arrayMap = new ArrayMap<bool>(10, 10);
+// See MapGeneration documentation for details, but sets myMap such that walls
+// are false (unwalkable), and floors are true (walkable)
+RectangleMapGenerator.Generate(arrayMap);
+
+System.Console.WriteLine("arrayMap:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+System.Console.WriteLine();
+
+// Here, we stringify an element as "." if it is true, and "#" if it is false
+System.Console.WriteLine("arrayMap custom:");
+System.Console.WriteLine(arrayMap.ExtendToString(elementStringifier: v => v ? "." : "#"));
+```
+
+### rowSeparator Parameter
+The `rowSeparator` parameter (optional) specifies text to be inserted at the end of each row:
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("arrayMap with no ending row text:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+System.Console.WriteLine();
+
+System.Console.WriteLine("\narrayMap with end of row marker:");
+System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: ":row"));
+```
+
 # Provided Interface Implementations
 While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
 
