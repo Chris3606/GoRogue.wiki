@@ -50,6 +50,15 @@ The Map View system also provide a convenient way to represent a subsection of a
 
 In similar fashion to `ISettableMapView`, for cases when you need the sub-view of the map to be settable, a `SettableMapView` class is provided, which implements `ISettableMapView`.
 
+## Code Example
+Since `Viewport<T>` concretely implements `IMapView<T>`, we can finally produce a simple, relevant code example!  The following illustrates the concept of a `Viewport`:
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+IMapView<int> myMap = new ArrayMap<int>(10, 10);
+
+// TODO: DOOOOOOO
+```
+
 # Useful Extensions
 (TODO: Extension methods for IMapView)
 
