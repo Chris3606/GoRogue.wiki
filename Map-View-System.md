@@ -54,9 +54,28 @@ In similar fashion to `ISettableMapView`, for cases when you need the sub-view o
 Since `Viewport<T>` concretely implements `IMapView<T>`, we can finally produce a simple, relevant code example!  The following illustrates the concept of a `Viewport`:
 ``` C#
 // ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
-IMapView<int> myMap = new ArrayMap<int>(10, 10);
+ArrayMap<int> myMap = new ArrayMap<int>(10, 10);
+// We simply use the ToIndex function to assign each element a unique number
+foreach (var position in myMap.Positions())
+    myMap[position] = position.ToIndex(myMap.Width);
 
-// TODO: DOOOOOOO
+System.Console.WriteLine("myMap:");
+System.Console.WriteLine(myMap.ToString(4));
+
+// Viewport implements IMapView, and represents a sub-view of an existing map view
+IMapView<int> myViewport = new Viewport(myMap, new Rectangle(2, 2, 4, 4));
+System.Console.WriteLine("\nmyViewPort:");
+System.Console.WriteLine(myViewport.ExtendToString(4));
+
+// We can use a settable viewport (which implements ISettableMapView) to represent a sub-view of,
+// and set values to, a sub-view of an existing map view
+ISettableMapView<int> settableViewport = new SettableViewport(myMap, new Rectangle(2, 2, 4, 4));
+settableViewport[2, 1] = 501; // (2, 1) in viewport is (4, 3) in original MapView
+System.Console.WriteLine("\nsettableViewport after change:");
+System.Console.WriteLine(settableViewport.ExtendToString(4));
+
+System.Console.WriteLine("\nmyViewport after change:");
+System.Console.WriteLine(myMap.ToString(4));
 ```
 
 # Useful Extensions
