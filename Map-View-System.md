@@ -122,7 +122,7 @@ System.Console.WriteLine(newMap.ToString(v => v ? "." : "#"));
 newMap[1, 2] = false;
 System.Console.WriteLine("\nnewMap after set:");
 System.Console.WriteLine(newMap.ToString(v => v ? "." : "#"));
-System.Console.WriteLine("myMap after newMap set has not changed:");
+System.Console.WriteLine("\nmyMap after newMap set has not changed:");
 System.Console.WriteLine(myMap.ToString(v => v ? "." : "#"));
 ```
 
