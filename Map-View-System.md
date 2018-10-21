@@ -222,7 +222,7 @@ System.Console.WriteLine(arrayMap.ExtendToString());
 ```
 
 ### fieldSize Parameter
-One optional parameter available in this function is `fieldSize`.  This performs `String.format` like functions, wherein each value that is printed is given exactly `fieldSize` characters on screen, and padded with spaces to fill any unused spaces.  This ensures that the values are lined up with each other properly.  Notice how in the first output statement below, the numbers on each row do not line up properly since they are of different lengths.  In the second and third examples, they line up neatly:
+The `fieldSize` parameter (optional) performs `String.Format` like functions, wherein each value that is printed is given exactly `fieldSize` characters on screen, and padded with spaces to fill any unused spaces.  This ensures that the values are lined up with each other properly.  Notice how in the first output statement below, the numbers on each row do not line up properly since they are of different lengths.  In the second and third examples, they line up neatly:
 
 ``` C#
 // ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
@@ -357,6 +357,23 @@ System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: "rowsep:\n"));
 
 System.Console.WriteLine("\nbeginRow, endRow, and rowSeparator make more sense when used in conjunction:");
 System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "[", endRow: "]", rowSeparator: ",\n"));
+```
+
+### end Parameter
+The end parameter (optional) simply specifies text to insert after the actual data print-out:
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("arrayMap with manual end text:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+System.Console.WriteLine("My manual ending text");
+
+System.Console.WriteLine(arrayMap.ExtendToString(end: "automatic ending text:\n"));
 ```
 
 # Provided Interface Implementations
