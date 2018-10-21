@@ -372,8 +372,10 @@ foreach (var position in arrayMap.Positions())
 System.Console.WriteLine("arrayMap with manual end text:");
 System.Console.WriteLine(arrayMap.ExtendToString());
 System.Console.WriteLine("My manual ending text");
+System.Console.WriteLine();
 
-System.Console.WriteLine(arrayMap.ExtendToString(end: "\nautomatic ending text:\n"));
+System.Console.WriteLine("arrayMap with automatic ending text: ");
+System.Console.WriteLine(arrayMap.ExtendToString(end: "\nmy automatic ending text:\n"));
 ```
 
 # Provided Interface Implementations
