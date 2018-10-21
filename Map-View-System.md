@@ -111,19 +111,19 @@ RectangleMapGenerator.Generate(myMap);
 // Prints '.' for true values, '#' for false values in map view.  See ExtendToString/ToString section
 // for details
 System.Console.WriteLine("myMap:");
-System.Console.WriteLine(myMap.ToString(v => v ? '.' : '#');
+System.Console.WriteLine(myMap.ToString(v => v ? "." : "#");
 
 // Instances of ArrayMap implement ICloneable to do a deep copy
 ArrayMap<bool> newMap = (ArrayMap<bool>)myMap.Clone();
 System.Console.WriteLine("newMap is identical to myMap:");
-System.Console.WriteLine(newMap.ToString(v => v ? '.' : '#');
+System.Console.WriteLine(newMap.ToString(v => v ? "." : "#");
 
 // After set, newMap has changed, myMap has not
 newMap[1, 2] = false;
 System.Console.WriteLine("newMap after set:");
-System.Console.WriteLine(newMap.ToString(v => v ? '.' : '#');
+System.Console.WriteLine(newMap.ToString(v => v ? "." : "#");
 System.Console.WriteLine("myMap after newMap set has not changed:");
-System.Console.WriteLine(myMap.ToString(v => v ? '.' : '#');
+System.Console.WriteLine(myMap.ToString(v => v ? "." : "#");
 ```
 
 ## LambdaMapView\<T\> and LambdaSettableMapView\<T\>
