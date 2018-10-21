@@ -144,7 +144,7 @@ System.Console.WriteLine(myMap.ToString(v => v ? "." : "#"));
 ```
 
 ## LambdaMapView\<T\> and LambdaSettableMapView\<T\>
-In many cases, extracting the proper data type per location for a `MapView` may be a simple matter of a call to an already existing function, or extracting a property from a field.  Instead of requiring that you create a completely custom `IMapView` or `ISettableMapView` implementation in these cases, GoRogue provides `LambdaMapView` and `LambdaSettableMapView` classes to simplify this.  In addition to Width and Height, these functions take as parameters at construction a functions that are used to perform get and set operations, respectively.  Width and height may either be specified as constants, or as functions that retrieve them.
+In many cases, extracting the proper data type per location for a `MapView` may be a simple matter of a call to an already existing function, or extracting a property from a field.  Instead of requiring that you create a completely custom `IMapView` or `ISettableMapView` implementation in these cases, GoRogue provides `LambdaMapView` and `LambdaSettableMapView` classes to simplify this.  In addition to Width and Height, these classes take as parameters at construction functions that are used to perform get and set operations, respectively.  Width and height may either be specified as constants, or as functions that retrieve them.
 
 ### Code Example
 In this example we will create a LambdaSettableMapView that extracts data from a simple `Tile` class.
