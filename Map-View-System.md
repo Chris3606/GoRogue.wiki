@@ -21,7 +21,7 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 * [Useful Extension Methods](#useful-extension-methods)
     * [Bounds](#bounds)
     * [Positions](#positions)
-    * [RandomPositions](#randompositions)
+    * [RandomPosition](#randomposition)
         * [Basic Selection](#basic-selection)
         * [Using a Selector Function](#using-a-selector-function)
         * [Specifying an Acceptable Value](#specifying-an-acceptable-value)
@@ -295,11 +295,11 @@ System.Console.WriteLine("myViewport.ViewArea.Positions: " + myViewport.ViewArea
 System.Console.WriteLine("myViewport.MapView.Positions: " + myViewport.MapView.Positions().ExtendToString());
 ```
 
-## RandomPositions
-The various `RandomPositions()` function overloads provide convenient ways to get random positions from the bounds of an IMapView.
+## RandomPosition
+The various `RandomPosition()` function overloads provide convenient ways to get random positions from the bounds of an IMapView.
 
 ### Basic Selection
-The simplest way is to simply call the `RandomPositions()` function with no arguments, which uses the default RNG (see [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation) documentation for details).  An RNG can also be specified.
+The simplest way is to simply call the `RandomPosition()` function with no arguments, which uses the default RNG (see [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation) documentation for details).  An RNG can also be specified.
 
 ``` C#
 ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
