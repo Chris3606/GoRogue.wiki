@@ -15,7 +15,7 @@
 - [Effects System](https://github.com/Chris3606/GoRogue/wiki/Effects-System/)
 - [Field of View](https://github.com/Chris3606/GoRogue/wiki/Field-Of-View/) (docs coming soon)
 - [Map Generation](https://github.com/Chris3606/GoRogue/wiki/Map-Generation) (docs coming soon)
-- [Map View System](https://github.com/Chris3606/GoRogue/wiki/Map-View-System) (docs coming soon)
+- [Map View System](https://github.com/Chris3606/GoRogue/wiki/Map-View-System)
 - [Pathfinding](https://github.com/Chris3606/GoRogue/wiki/Pathfinding) (docs coming soon)
 - [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation/) (docs coming soon)
 - [Sense Mapping](https://github.com/Chris3606/GoRogue/wiki/Sense-Mapping/) (docs coming soon)
