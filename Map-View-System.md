@@ -11,7 +11,7 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
     * [Code Example](#code-example)
 * [Provided Interface Implementations](#provided-interface-implementations)
     * [ArrayMap\<T\>](#arraymapt)
-        * [Code Example](#code-example)
+        * [Code Example](#code-example-1)
     * [LambdaMapView\<T\> and LambdaSettableMapView\<T\>](#lambdamapviewt-and-lambdasettablemapviewt)
         * [Code Example](#code-example)
     * [TranslationMap\<T1, T2\> and SettableTranslationMap\<T1, T2\>](#translationmapt1-t2-and-settabletranslationmapt1-t2)
