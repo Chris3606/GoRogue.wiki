@@ -353,10 +353,10 @@ System.Console.WriteLine("\narrayMap with end of row marker:");
 System.Console.WriteLine(arrayMap.ExtendToString(endRow: "endrow:"));
 
 System.Console.WriteLine("\nThis differs from arrayMap with rowSeparator:");
-System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: "rowsep:"));
+System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: "rowsep:\n"));
 
-System.Console.WriteLine("\nbeginRow, endRow, and rowSeparator might often be used in conjunction:");
-System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "[", endRow: "]", rowSeparator: ","));
+System.Console.WriteLine("\nbeginRow, endRow, and rowSeparator make more sense when used in conjunction:");
+System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "[", endRow: "]", rowSeparator: ",\n"));
 ```
 
 # Provided Interface Implementations
