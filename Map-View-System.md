@@ -39,7 +39,7 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
 <!--te-->
 
 # Code Examples
-Code examples in this section show only code in the Main function. The code provided assumes that the following "using" statements are at the top of the code file:
+Code examples in this section do not show needed `using` statements. The code provided assumes that the following "using" statements are at the top of the code file:
 
 ``` C#
 using GoRogue;
