@@ -89,6 +89,40 @@ System.Console.WriteLine("\nmyViewport after move:");
 System.Console.WriteLine(myViewport.ToString(4));
 ```
 
+# Provided Interface Implementations
+While some cases may involve the need for Viewports, or complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
+
+## ArrayMap\<T\>
+`ArrayMap<T>` is one of the simplest concrete map views provided by GoRogue.  It implements `ISettableMapView<T>` by simply wrapping a 2D array of type `T`.  When it is created, you give it a width and a height, and it internally creates an array of type `T[,]`, and exposes that array to you via the indexer functions and `Width`/`Height` properties required to implement `ISettableMapView<T>`.
+
+While this data structure is not well suited to allowing GoRogue to interact with complex map structures, it can be useful for very simple examples or testing things, when you really do want the data that GoRogue interacts with to simply be 2D array of type `T`.  It is also useful for algorithms like [Map Generation](), where you may want to store GoRogue's data in a temporary data structure, and then transform it into a more complex map structure after generation algorithms have finished.
+
+### Code Example
+In the following example, we will demonstrate basic functionality of `ArrayMap`:
+
+``` C#
+ArrayMap<bool> myMap = new ArrayMap<bool>(10, 10);
+System.Console.WriteLine(
+```
+
+## LambdaMapView\<T\> and LambdaSettableMapView\<T\>
+(TODO)
+
+### Code Example
+(TODO)
+
+## TranslationMap\<T1, T2\> and SettableTranslationMap\<T1, T2\>
+(TODO)
+
+### Code Example
+(TODO)
+
+## LambdaTranslationMap\<T1, T2\> and LambdaSettableTranslationMap\<T1, T2\>
+(TODO)
+
+### Code Example
+(TODO)
+
 # Useful Extension Methods
 Given only the properties of a `MapView`, it is possible to implement some useful helper functions.  However, since `IMapView` is an interface, it cannot have implemented methods.  As a result, any such functionality is offered via extension methods.
 
@@ -96,12 +130,11 @@ Given only the properties of a `MapView`, it is possible to implement some usefu
 The `Bounds()` function provides a convenient way to get a Rectangle representing the bounding box of a map.
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(10, 12);
 System.Console.WriteLine(myMap.Bounds());
 
-// Remember that a Viewport is just an IMapView, so if you call Bounds, you get the sub-view's size.
-// If you want the bounds of the viewport relative to the complete map, you want the ViewArea
+// Remember that a Viewport is just an IMapView, so if you call Bounds, you get the bounds relative
+// to the sub-view. If you want the bounds of the viewport relative to the complete map, you want the ViewArea.
 Viewport<int> viewport = new Viewport<int>(myMap, new Rectangle(4, 4, 2, 3));
 System.Console.WriteLine("viewport.Bounds: " + viewport.Bounds());
 System.Console.WriteLine("viewport.ViewArea: " + viewport.ViewArea);
@@ -113,7 +146,6 @@ The `Positions()` function can be used as a substitute for the typical nested fo
 Depending on use case, it may have a small performance penalty compared to a traditional manual nested-for loop, so be aware of this if performance becomes an issue in tight loops.
 
 ```C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(3, 3);
 // Extension method that prints IEnumerable like a python list
 System.Console.WriteLine("myMap.Positions(): " + myMap.Positions().ExtendToString());
@@ -135,7 +167,6 @@ The various `RandomPositions()` function overloads provide convenient ways to ge
 The simplest way is to simply call the `RandomPositions()` function with no arguments, which uses the default RNG (see [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation) documentation for details).  An RNG can also be specified.
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
 System.Console.WriteLine("Default RNG: " + myMap.RandomPosition());
 
@@ -147,7 +178,6 @@ System.Console.WriteLine("Custom RNG: " + myMap.RandomPosition(gen));
 We can also provide a function that acts as a "selector".  A random position is generated, and then the position selected (and value at that location) are passed to the selector.  If the selector returns true, the position is returned.  If the selector returns false, another position is generated, and we retry the selector.  This can be useful for selecting random positions while ensuring that the position selected satisfies a certain requirement:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(100, 100);
 // Select a random coordinate in an even column
 Coord pos = myMap.RandomPosition((coord, value) => coord.X % 2 == 0);
@@ -163,7 +193,6 @@ System.Console.WriteLine("Even random Coord with custom RNG: " + pos);
 Similarly, instead of specifying a selector function, we can simply specify a value of type `T` that is considered valid.  This is a more simplistic approach, but may be useful for example, in selecting a random tile that is walkable from an `IMapView<bool>` representing a walkability map:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<bool> myMap = new ArrayMap<bool>(100, 100);
 // See MapGeneration documentation for details, but sets myMap such that walls
 // are false (unwalkable), and floors are true (walkable)
@@ -183,7 +212,6 @@ System.Console.WriteLine("Walkable Pos with custom RNG: " + pos);
 Finally, we can pass in a list of acceptable values for the selected position as an `IEnumerable<T>`:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> myMap = new ArrayMap<int>(5, 5);
 // Set even columns to value of either 2 or 3, for sake of example
 for (int x = 0; x < myMap.Width; x+=2)
@@ -211,7 +239,6 @@ Although it is possible to take the data from properties of an `IMapView` and st
 The `IMapView<T>.ExtendToString` function takes many parameters and is highly customizable, however all the parameters are optional, so basic usage simply involves calling the function:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -225,7 +252,6 @@ System.Console.WriteLine(arrayMap.ExtendToString());
 The `fieldSize` parameter (optional) performs `String.Format` like functions, wherein each value that is printed is given exactly `fieldSize` characters on screen, and padded with spaces to fill any unused spaces.  This ensures that the values are lined up with each other properly.  Notice how in the first output statement below, the numbers on each row do not line up properly since they are of different lengths.  In the second and third examples, they line up neatly:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -249,7 +275,6 @@ System.Console.WriteLine(arrayMap.ExtendToString(fieldSize: -4));
 The begin parameter (optional) simply specifies text to insert before the actual data print-out:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -266,7 +291,6 @@ System.Console.WriteLine(arrayMap.ExtendToString(begin: "arrayMap using begin:\n
 The beginRow parameter (optional) specifies text to insert before each row in the print-out:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -284,7 +308,6 @@ System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "row: "));
 The `elementStringifier` parameter (optional) allows you to specify a custom function to generate a string for each value.  In the example below, we use a custom function to display `true` as `.` and `false` as `#`:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<bool> arrayMap = new ArrayMap<bool>(10, 10);
 // See MapGeneration documentation for details, but sets myMap such that walls
 // are false (unwalkable), and floors are true (walkable)
@@ -303,7 +326,6 @@ System.Console.WriteLine(arrayMap.ExtendToString(elementStringifier: v => v ? ".
 The `rowSeparator` parameter (optional) specifies text to be inserted at the end of each row except the last (so the text that separates each row).  When not specified, it defaults to `"\n"` (newline):
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -321,7 +343,6 @@ System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: ":row\n"));
 The `elementSeparator` parameter (optional) specifies text to be inserted at the end of each value except the last one in a row (so the text that separates each element from the next).  When not specified, it defaults to `" "` (space):
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -339,7 +360,6 @@ System.Console.WriteLine(arrayMap.ExtendToString(elementSeparator: "|"));
 The endRow parameter (optional) specifies text to insert after each row in the print-out.  This differs from the `rowSeparator` parameter; this text is inserted at the end of _each_ row, whereas the `rowSeparator` is only placed `between two` rows.
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -363,7 +383,6 @@ System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "[", endRow: "]", row
 The end parameter (optional) simply specifies text to insert after the actual data print-out:
 
 ``` C#
-// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
 ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
 // Assign each value a unique integer for display purposes
 foreach (var position in arrayMap.Positions())
@@ -377,33 +396,3 @@ System.Console.WriteLine();
 System.Console.WriteLine("arrayMap with automatic ending text: ");
 System.Console.WriteLine(arrayMap.ExtendToString(end: "\nmy automatic ending text:\n"));
 ```
-
-# Provided Interface Implementations
-While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
-
-## ArrayMap\<T\>
-(TODO)
-
-### Code Example
-(TODO)
-
-## LambdaMapView\<T\> and LambdaSettableMapView\<T\>
-(TODO)
-
-### Code Example
-(TODO)
-
-## TranslationMap\<T1, T2\> and SettableTranslationMap\<T1, T2\>
-(TODO)
-
-### Code Example
-(TODO)
-
-## LambdaTranslationMap\<T1, T2\> and LambdaSettableTranslationMap\<T1, T2\>
-(TODO)
-
-### Code Example
-(TODO)
-
-# Examples
-The following provide some use cases and examples of using the Map View system (TODO).
