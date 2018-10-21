@@ -280,7 +280,6 @@ System.Console.WriteLine("\narrayMap with row marker:");
 System.Console.WriteLine(arrayMap.ExtendToString(beginRow: "row: "));
 ```
 
-
 ### elementStringifier Parameter
 The `elementStringifier` parameter (optional) allows you to specify a custom function to generate a string for each value.  In the example below, we use a custom function to display `true` as `.` and `false` as `#`:
 
@@ -314,7 +313,7 @@ System.Console.WriteLine("arrayMap with \\n ending row text:");
 System.Console.WriteLine(arrayMap.ExtendToString());
 System.Console.WriteLine();
 
-System.Console.WriteLine("\narrayMap with end of row marker:");
+System.Console.WriteLine("\narrayMap with row separation marker:");
 System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: ":row\n"));
 ```
 
@@ -334,6 +333,30 @@ System.Console.WriteLine();
 
 System.Console.WriteLine("\narrayMap with | ending element text:");
 System.Console.WriteLine(arrayMap.ExtendToString(elementSeparator: "|"));
+```
+
+### endRow Parameter
+The endRow parameter (optional) specifies text to insert after each row in the print-out.  This differs from the `rowSeparator` parameter; this text is inserted at the end of _each_ row, whereas the `rowSeparator` is only placed `between two` rows.
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("arrayMap with no ending row text:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+System.Console.WriteLine();
+
+System.Console.WriteLine("\narrayMap with end of row marker:");
+System.Console.WriteLine(arrayMap.ExtendToString(endRow: "endrow:"));
+
+System.Console.WriteLine("\nThis differs from arrayMap with rowSeparator:);
+System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: "rowsep:"));
+
+System.Console.WriteLine("\nbeginRow, endRow, and rowSeparator might often be used in conjunction:");
+System.Console.WriteLine(arraymap.ExtendToString(beginRow: "[", endRow: "]", rowSeparator: ","));
 ```
 
 # Provided Interface Implementations
