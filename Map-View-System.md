@@ -112,7 +112,7 @@ While some cases may involve the need for Viewports, or complex map structure wh
 ## ArrayMap\<T\>
 `ArrayMap<T>` is one of the simplest concrete map views provided by GoRogue.  It implements `ISettableMapView<T>` by simply wrapping a 2D array of type `T`.  When it is created, you give it a width and a height, and it internally creates an array of type `T[,]`, and exposes that array to you via the indexer functions and `Width`/`Height` properties required to implement `ISettableMapView<T>`.
 
-While this data structure is not well suited to allowing GoRogue to interact with complex map structures, it can be useful for very simple examples or testing things, when you really do want the data that GoRogue interacts with to simply be 2D array of type `T`.  It is also useful for algorithms like [Map Generation](), where you may want to store GoRogue's data in a temporary data structure, and then transform it into a more complex map structure after generation algorithms have finished.
+While this data structure is not well suited to allowing GoRogue to interact with complex map structures, it can be useful for simple use cases, when you really do want the data that GoRogue interacts with to simply be 2D array of type `T`.  It is also useful for algorithms like [Map Generation](https://github.com/Chris3606/GoRogue/wiki/Map-Generation), where you may want to store GoRogue's data in a temporary data structure, and then transform it into a more complex map structure after generation algorithms have finished.
 
 ### Code Example
 In the following example, we will demonstrate basic functionality of `ArrayMap`:
