@@ -102,7 +102,30 @@ In the following example, we will demonstrate basic functionality of `ArrayMap`:
 
 ``` C#
 ArrayMap<bool> myMap = new ArrayMap<bool>(10, 10);
-System.Console.WriteLine(
+
+// Sets all edges of the map to false (non-walkable), and all other locations to true (walkable).
+// See Map Generation documentation for details.  Notably, this function takes an `ISettableMapView`
+// as its parameter.
+RectangleMapGenerator.Generate(myMap);
+
+// ArrayMap implements ToString so we can easily print instances.  It also implements
+// overloads that optionally take an elementStringifier and fieldSize parameters, which
+// are identical to the ones described in the IMapView.ExtendToString documentation further
+// down on this wiki page.
+System.Console.WriteLine("myMap:");
+System.Console.WriteLine(myMap);
+
+// Instances of ArrayMap implement ICloneable to do a deep copy
+ArrayMap<bool> newMap = myMap.Clone();
+System.Console.WriteLine("newMap is identical to myMap:");
+System.Console.WriteLine(newMap);
+
+// After set, newMap has changed, myMap has not
+newMap[1, 2] = false;
+System.Console.WriteLine("newMap after set:");
+System.Console.WriteLine(newMap);
+System.Console.WriteLine("myMap after newMap set has not changed:");
+System.Console.WriteLine(myMap);
 ```
 
 ## LambdaMapView\<T\> and LambdaSettableMapView\<T\>
