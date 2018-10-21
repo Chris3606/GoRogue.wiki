@@ -301,7 +301,7 @@ System.Console.WriteLine(arrayMap.ExtendToString(elementStringifier: v => v ? ".
 ```
 
 ### rowSeparator Parameter
-The `rowSeparator` parameter (optional) specifies text to be inserted at the end of each row.  When not specified, it defaults to `"\n"` (newline):
+The `rowSeparator` parameter (optional) specifies text to be inserted at the end of each row except the last (so the text that separates each row).  When not specified, it defaults to `"\n"` (newline):
 
 ``` C#
 // ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
