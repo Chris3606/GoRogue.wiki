@@ -373,7 +373,7 @@ System.Console.WriteLine("arrayMap with manual end text:");
 System.Console.WriteLine(arrayMap.ExtendToString());
 System.Console.WriteLine("My manual ending text");
 
-System.Console.WriteLine(arrayMap.ExtendToString(end: "automatic ending text:\n"));
+System.Console.WriteLine(arrayMap.ExtendToString(end: "\nautomatic ending text:\n"));
 ```
 
 # Provided Interface Implementations
