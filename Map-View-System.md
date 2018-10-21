@@ -318,6 +318,24 @@ System.Console.WriteLine("\narrayMap with end of row marker:");
 System.Console.WriteLine(arrayMap.ExtendToString(rowSeparator: ":row\n"));
 ```
 
+### elementSeparator Parameter
+The `elementSeparator` parameter (optional) specifies text to be inserted at the end of each value except the last one in a row (so the text that separates each element from the next).  When not specified, it defaults to `" "` (space):
+
+``` C#
+// ArrayMap is a simple, GoRogue-provided implementation of IMapView.  The specifics are covered later in documentation.
+ArrayMap<int> arrayMap = new ArrayMap<int>(10, 10);
+// Assign each value a unique integer for display purposes
+foreach (var position in arrayMap.Positions())
+    arrayMap[position] = position.ToIndex(arrayMap.Width);
+
+System.Console.WriteLine("arrayMap with space ending element text:");
+System.Console.WriteLine(arrayMap.ExtendToString());
+System.Console.WriteLine();
+
+System.Console.WriteLine("\narrayMap with | ending element text:");
+System.Console.WriteLine(arrayMap.ExtendToString(elementSeparator: "|"));
+```
+
 # Provided Interface Implementations
 While some cases may involve complex map structure where some sort of translation has to occur to retrieve values of the proper type, in many simple (or prototyping) cases, such data might be stored in an actual 2D array, or require only very simple translation (like returning a field of a class).  For these cases, GoRogue provides a number of concrete implementations of `IMapView` and `ISettableMapView`.
 
