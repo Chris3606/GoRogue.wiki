@@ -127,22 +127,119 @@ System.Console.WriteLine(myMap.ToString(v => v ? "." : "#"));
 ```
 
 ## LambdaMapView\<T\> and LambdaSettableMapView\<T\>
-(TODO)
+In many cases, extracting the proper data type per location for a `MapView` may be a simple matter of a call to an already existing function, or extracting a property from a field.  Instead of requiring that you create a completely custom `IMapView` or `ISettableMapView` implementation in these cases, GoRogue provides `LambdaMapView` and `LambdaSettableMapView` classes to simplify this.  In addition to Width and Height, these functions take as parameters at construction a functions that are used to perform get and set operations, respectively.  Width and height may either be specified as constants, or as functions that retrieve them.
 
 ### Code Example
-(TODO)
+In this example we will create a LambdaSettableMapView that extracts data from a simple `Tile` class.
+
+``` C#
+struct Tile
+{
+    public bool IsWalkable;
+    public bool IsTransparent;
+
+    public Tile(bool isWalkable = true, bool isTransparent = true)
+    {
+        IsWalkable = isWalkable;
+        IsTransparent = isTransparent;
+    }
+}
+class Program
+{
+    static void Main(string[] args)
+    {
+        // For the sake of example, our Map is a 2D array of Tile structs.
+        Tile[,] realMap = new Tile[10, 10];
+
+        // We pass in as parameters simple functions that access the above array.
+        // The functions we give are used to implement get and set functionality for IMapView
+        var mapView = new LambdaSettableMapView<bool>(10, 10, pos => realMap[pos.X, pos.Y].IsWalkable, (pos, val) => realMap[pos.X, pos.Y].IsWalkable = val);
+
+        // This Map Generation algorithm takes a ISettableMapView and sets all the edges to true, and all the rest of the values to false.
+        RectangleMapGenerator.Generate(mapView);
+
+        // Our tiles were updated via the map view
+        for (int y = 0; y < 10; y++)
+        {
+            for (int x = 0; x < 10; x++)
+                System.Console.Write(realMap[x, y].IsWalkable ? ". " : "# ");
+            System.Console.WriteLine();
+        }
+
+    }
+}
+```
+
+`LambdaMapView<T>` is exactly like the above example, you just don't supply a setter function.
 
 ## TranslationMap\<T1, T2\> and SettableTranslationMap\<T1, T2\>
-(TODO)
+In some cases, when we already have something that implements `IMapView<T>`, particularly where `T` is a complex type, it may be convenient to simply define "translation" functions that translate between `IMapView<T>`, and `IMapView<bool>` or whatever type you need to feed to an algorithm.  This is the purpose of `TranslationMap<T1, T2>` and `SettableTranslationMap<T1, T2>` -- they allow you to define methods that perform translation from `IMapView<T1>` to `IMapView<T2>`, and then simply pass in as a constructor parameter an `IMapView<T1>` or `ISettableMapView<T1>` instance.  The translation functions are used automatically to implement the required `IMapView<T2>` or `ISettableMap<T2>`, as appropriate.
 
 ### Code Example
-(TODO)
+In this example, we will implement a "map" as an `ArrayMap<bool>` instance.  We will then use a custom `TranslationMap<bool, double>` implementation to translate to a map of doubles that [FOV](https://github.com/Chris3606/GoRogue/wiki/Field-Of-View), for instance, could understand.  Although we only use `TranslationMap` here, `SettableTranslatonMap` would function in the exact same way, except that it would also require the implementation of a `TranslateSet` function that goes from `T2` to `T1`.
+
+``` C#
+    class DoubleTranslator : TranslationMap<bool, double>
+    {
+        public DoubleTranslator(IMapView<bool> baseMap)
+            : base(baseMap) { }
+
+        // Return 0.0 for true values, 1.0 for false values.
+        protected override double TranslateGet(bool value) => value ? 0.0 : 1.0;
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // For the sake of example, our Map is a 2D array of bools.
+            ArrayMap<bool> realMap = new ArrayMap<bool>(10, 10);
+            // Sets all edges to false, and remaining locations to true.  See Map Generation documentation for details
+            RectangleMapGenerator.Generate(realMap);
+
+            // Prints '.' for true values, '#' for false values in map view.  See ExtendToString/ToString section
+            // for details
+            System.Console.WriteLine("realMap: ");
+            System.Console.WriteLine(realMap.ToString(v => v ? "." : "#"));
+
+
+            var doubleTranslator = new DoubleTranslator(realMap);
+            System.Console.WriteLine("\nDouble Translation Map: ");
+            System.Console.WriteLine(doubleTranslator);
+        }
+    }
+```
+
+In a more realistic example, the `ArrayMap` would likely be `IMapView<Tile>` or some complex type other than `bool`, however for the sake of brevity in this example, it is simply `bool`.
 
 ## LambdaTranslationMap\<T1, T2\> and LambdaSettableTranslationMap\<T1, T2\>
-(TODO)
+[Translation maps](#translationmapt1-t2-and-settabletranslationmapt1-t2) as described above can be very useful.  However, in many cases, like the one presented in the code example for Translation Maps above, the translation is extremely simple to perform.  Thus, GoRogue provides the `LambdaTranslationMap<T1, T2>` and `LambdaSettableTranslationMap<T1, T2>` types.  These types take as constructor parameters functions that define the translations.  In this way, when the translation is simple, a user is not required to implement an entire subclass for only a few lines of actual functionality.
 
 ### Code Example
-(TODO)
+This code example is precisely the same as the one given for Translation Maps, however it uses lambdas to define the translation functions, instead of subclasses.  `LambdaSettableTranslationMap would work in the same way, except you would also supply a setter function.
+
+``` C#
+class Program
+    {
+        static void Main(string[] args)
+        {
+            // For the sake of example, our Map is a 2D array of bools.
+            ArrayMap<bool> realMap = new ArrayMap<bool>(10, 10);
+            // Sets all edges to false, and remaining locations to true.  See Map Generation documentation for details
+            RectangleMapGenerator.Generate(realMap);
+
+            // Prints '.' for true values, '#' for false values in map view.  See ExtendToString/ToString section
+            // for details
+            System.Console.WriteLine("realMap: ");
+            System.Console.WriteLine(realMap.ToString(v => v ? "." : "#"));
+
+
+            var doubleTranslator = new LambdaTranslationMap<bool, double>(realMap, b => b ? 0.0 : 1.0);
+            System.Console.WriteLine("\nDouble Translation Map: ");
+            System.Console.WriteLine(doubleTranslator);
+        }
+	
+```
 
 # Useful Extension Methods
 Given only the properties of a `MapView`, it is possible to implement some useful helper functions.  However, since `IMapView` is an interface, it cannot have implemented methods.  As a result, any such functionality is offered via extension methods.
