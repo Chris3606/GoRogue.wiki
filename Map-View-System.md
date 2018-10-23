@@ -344,12 +344,12 @@ System.Console.WriteLine("Walkable Pos with custom RNG: " + pos);
 ```
 
 ### Specifying Multiple Acceptable Values
-Finally, we can pass in a list of acceptable values for the selected position as an `IEnumerable<T>`:
+Finally, we can pass in a list of acceptable values for the selected position as an `IEnumerable<T>`, a `HashSet<T>` for added efficiency, or a `params[]` list:
 
 ``` C#
 ArrayMap<int> myMap = new ArrayMap<int>(5, 5);
 // Set even columns to value of either 2 or 3, for sake of example
-for (int x = 0; x < myMap.Width; x+=2)
+for (int x = 0; x < myMap.Width; x += 2)
     for (int y = 0; y < myMap.Height; y++)
         if (y % 2 == 0)
             myMap[x, y] = 2;
@@ -361,10 +361,91 @@ int[] acceptableValues = new int[] { 2, 3 };
 Coord pos = myMap.RandomPosition(acceptableValues);
 System.Console.WriteLine("Random Coord: " + pos);
 
-// Similarly to all the other overloads, we can also specify a custom RNG
+// Select similar values, just using a HashSet, which may be useful if there is a large
+// number of values to select from
+HashSet<int> acceptableHash = new HashSet<int> { 2, 3 };
+pos = myMap.RandomPosition(acceptableHash);
+System.Console.WriteLine("Random Coord Hash: " + pos);
+
+// Finally, we can simply pass the parameters in as an arbitrary-length params list
+pos = myMap.RandomPosition(null, 2, 3);
+System.Console.WriteLine("Random Coord params: " + pos);
+
+// Using any of the above methods, we can also specify a custom RNG:
 IGenerator gen = new XorShift128Generator();
 pos = myMap.RandomPosition(acceptableValues, gen);
 System.Console.WriteLine("Random coord with custom RNG: " + pos);
+```
+
+## RandomItem
+Instead of retrieving a randomly generated position as with [RandomPosition](#randomposition), in some cases it may be more convenient to retrieve the actual value at that position.  For these cases, the `RandomItem` function is provided.  You may optionally pass a selector function that determines whether a position is valid as a return value, and a custom RNG:
+
+``` C#
+class Tile
+{
+    public bool IsWalkable;
+    public bool IsTransparent;
+
+    public Tile(bool isWalkable, bool isTransparent)
+    {
+        IsWalkable = isWalkable;
+        IsTransparent = isTransparent;
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        ArrayMap<Tile> myMap = new ArrayMap<Tile>(5, 5);
+        // Set even columns to walkable, odd to not, every third tile transparent, the rest opaque, 
+        // for sake of example
+        for (int x = 0; x < myMap.Width; x += 2)
+            for (int y = 0; y < myMap.Height; y++)
+            {
+                bool walkable = false;
+
+                if (y % 2 == 0)
+                    walkable = true;
+
+                bool transparent = false;
+                if (y % 3 == 0)
+                    transparent = true;
+
+                myMap[x, y] = new Tile(walkable, transparent);
+            }
+
+        // Select a random tile from the map
+        Tile tile = myMap.RandomItem();
+        System.Console.WriteLine("Random tile walkability: ");
+        System.Console.WriteLine(tile.IsWalkable);
+
+        // Select a random, transparent tile
+        Tile transparentTile = myMap.RandomItem((pos, val) => val.IsTransparent);
+        System.Console.WriteLine("Random tile walkability: ");
+        System.Console.WriteLine(transparentTile.IsWalkable);
+    }
+}
+```
+
+## ApplyOverlay
+Since `ISettableMapView<T>` allows setting of the values at positions via indexers, GoRogue provides the `ApplyOverlay` extension method that allows you to copy values from one `IMapView<T>` onto another of the same size:
+
+``` C#
+ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
+RectangleMapGenerator.Generate(map);
+
+// overlay has the center value set to false, unlike map
+ArrayMap<bool> overlay = new ArrayMap<bool>(10, 10);
+RectangleMapGenerator.Generate(overlay);
+overlay[5, 5] = false;
+
+// Values in map get set to values in overlay
+map.ApplyOverlay(overlay);
+System.Console.WriteLine("Original map: ");
+// Prints "." for true values, "#" for false values.  See ExtendToString
+// documentation for details
+System.Console.WriteLine(map.ToString(v => v ? "." : "#"));
 ```
 
 ## ExtendToString/ToString
