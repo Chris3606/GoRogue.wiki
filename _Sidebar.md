@@ -19,5 +19,5 @@
 - [Pathfinding](https://github.com/Chris3606/GoRogue/wiki/Pathfinding) (docs coming soon)
 - [Random Number Generation](https://github.com/Chris3606/GoRogue/wiki/Random-Number-Generation/) (docs coming soon)
 - [Sense Mapping](https://github.com/Chris3606/GoRogue/wiki/Sense-Mapping/) (docs coming soon)
-- [Spatial Map](https://github.com/Chris3606/GoRogue/wiki/Spatial-Map/) (docs coming soon)
+- [Spatial Map](https://github.com/Chris3606/GoRogue/wiki/Spatial-Maps/) (docs coming soon)
 - [Utility/Miscellaneous](https://github.com/Chris3606/GoRogue/wiki/UtilityMiscellaneous/) (docs coming soon)
