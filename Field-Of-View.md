@@ -304,4 +304,45 @@ System.Console.WriteLine(fov.BooleanFOV.ExtendToString(fieldSize: 5));
 ```
 
 # Exposing FOV as Read-Only
-In a complex map structure, it may be useful to expose a "read-only" view of an `FOV` instance -- that is, an instance that exposes only the `FOV` properties and methods that do not modify the `FOV`.  GoRogue's `FOV` implements `IReadOnlyFOV`, which exposes the `CurrentFOV`, `NewlySeen`, `NewlyUnseen`, and `BooleanFOV` properties, as well as the indexers/width/height functions from `IMapView<double>`
+In a complex map structure, it may be useful to expose a "read-only" view of an `FOV` instance -- that is, an instance that exposes only the `FOV` properties and methods that do not modify the `FOV`.  GoRogue's `FOV` implements `IReadOnlyFOV`, which exposes the `CurrentFOV`, `NewlySeen`, `NewlyUnseen`, and `BooleanFOV` properties, as well as all functionality from `IMapView<double>`:
+
+``` C#
+class Map
+    {
+        private FOV _fov;
+        public IReadOnlyFOV FOV { get => _fov; }
+
+        public Map(ArrayMap<bool> generatedTerrain)
+        {
+            _fov = new FOV(generatedTerrain);
+        }
+
+        public void CalculateFOV(Coord start, int radius)
+        {
+            _fov.Calculate(start, radius);
+
+            // Here you might perform other functions that should happen each time FOV is calculated,
+            // such as updating explored tiles, etc.
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            ArrayMap<bool> terrainMap = new ArrayMap<bool>(10, 10);
+            // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
+            RectangleMapGenerator.Generate(terrainMap);
+
+            Map map = new Map(terrainMap);
+            map.CalculateFOV(Coord.Get(5, 5), 3);
+
+            System.Console.WriteLine("Current FOV:");
+            System.Console.WriteLine(map.FOV);
+
+            // Uncommenting this would produce a compile-time error, since Calculate modifies the FOV state
+            // map.FOV.Calculate(Coord.Get(5, 5), 3);
+        }
+    }
+
+```
