@@ -5,7 +5,7 @@ GoRogue provides `SpatialMap` and `MultiSpatialMap` as convenient data structure
 <!--te-->
 
 # Background
-For the sake of demonstrating `SpatialMap`, let us consider a typical roguelike map and break it down into data structures.  We'll say that our typical map has two components -- terrain and entities.  Terrain will represent... Well... Terrain!  Things like walls, floors, grass, etc. Entities will represent most everything else, such as monsters, items and the player.
+For the sake of demonstrating `SpatialMap`, let us consider a simplified typical roguelike map and break it down into data structures.  We'll say that our typical map has two components -- terrain and entities.  Terrain will represent... Well... Terrain!  Things like walls, floors, grass, etc. Entities will represent most everything else, such as monsters, items and the player.
 
 For our example, each map location will have exactly one piece of terrain.  This makes storing terrain objects/data in a traditional data structure like a 2D array a good option -- it doesn't waste space (since every location has a piece of terrain), getting the terrain at a given location is `O(1)` (just an array access), and iterating over all terrain is `O(n)` (simply iterating over each location in the 2D array).
 
