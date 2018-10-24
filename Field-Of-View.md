@@ -322,7 +322,7 @@ class Map
             _fov.Calculate(start, radius);
 
             // Here you might perform other functions that should happen each time FOV is calculated,
-            // such as updating explored tiles, etc.
+            // such as updating explored locations, etc.
         }
     }
 
