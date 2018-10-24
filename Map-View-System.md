@@ -26,6 +26,8 @@ GoRogue offers a comprehensive, simple to use system that allows game maps to be
         * [Using a Selector Function](#using-a-selector-function)
         * [Specifying an Acceptable Value](#specifying-an-acceptable-value)
         * [Specifying Multiple Acceptable Values](#specifying-multiple-acceptable-values)
+    * [RandomItem](#randomitem)
+    * [ApplyOverlay](#applyoverlay)
     * [ExtendToString/ToString](#extendtostringtostring)
         * [Basic Usage](#basic-usage)
         * [fieldSize Parameter](#fieldsize-parameter)
