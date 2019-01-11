@@ -45,7 +45,7 @@ Code examples in this section do not show needed `using` statements. The code pr
 
 ``` C#
 using GoRogue;
-using GoRogue.MapGeneration.Generators;
+using GoRogue.MapGeneration;
 using GoRogue.MapViews;
 using Troschuetz.Random;
 using Troschuetz.Random.Generators;
@@ -125,7 +125,7 @@ ArrayMap<bool> myMap = new ArrayMap<bool>(10, 10);
 // Sets all edges of the map to false (non-walkable), and all other locations to true (walkable).
 // See Map Generation documentation for details.  Notably, this function takes an `ISettableMapView`
 // as its parameter.
-RectangleMapGenerator.Generate(myMap);
+QuickGenerators.GenerateRectangleMap(myMap);
 
 // Prints '.' for true values, '#' for false values in map view.  See ExtendToString/ToString section
 // for details
