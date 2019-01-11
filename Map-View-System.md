@@ -64,8 +64,6 @@ The `IMapView` interface is the basis of a very simple solution to passing maps 
 # Representing a Settable View of a Map
 `IMapView` works very well with algorithms such as path-finding, where the algorithm does not modify the map.  However, if an algorithm needs to modify the map, we must use `ISettableMapView<T>`.  This interface is exactly like `IMapView<T>` (in fact, it itself implements `IMapView<T>`), however its indexers must also define _set_ functions.  These functions take a value of type T, and apply whatever changes are necessary to map structure, etc. to implement that change.
 
-Note that while custom implementations of `ISettableMapView` can easily be created, in many cases for performance reasons it is advisable to use `ArrayMap` with map generation algorithms.  See [Map Generation](https://github.com/Chris3606/GoRogue/wiki/Map-Generation) documentation for details.
-
 # Representing a Sub-View of a Map
 The Map View system also provides a convenient way to represent a subsection of a map.  For instance, suppose you had a [Goal Map](https://github.com/Chris3606/GoRogue/wiki/Pathfinding), and you wanted to compute the goal map for only a portion of the actual map (perhaps for performance reasons).  You could do this by using the `Viewport<T>` class.  This class takes an `IMapView<T>` instance, and a `Rectangle` representing the area of the given `IMapView` that is initially represented by the `Viewport`.  `Viewport<T>` then implements `IMapView<T>`, such that the indexers perform coordinate translation between the sub-view and the overall `IMapView` it was given.  This allows for a "sub-view" of an existing `IMapView` to be presented to an algorithm as easily as the entire map could be.
 
