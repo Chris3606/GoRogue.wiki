@@ -192,7 +192,7 @@ class Program
 `LambdaMapView<T>` is exactly like the above example, you just don't supply a setter function.
 
 ## TranslationMap\<T1, T2\> and SettableTranslationMap\<T1, T2\>
-In some cases, when we already have something that implements `IMapView<T>`, particularly where `T` is a complex type, it may be convenient to simply define "translation" functions that translate between `IMapView<T>`, and `IMapView<bool>` or whatever type you need to feed to an algorithm.  This is the purpose of `TranslationMap<T1, T2>` and `SettableTranslationMap<T1, T2>` -- they allow you to define methods that perform translation from `IMapView<T1>` to `IMapView<T2>`, and then simply pass in as a constructor parameter an `IMapView<T1>` or `ISettableMapView<T1>` instance.  The translation functions are used automatically to implement the required `IMapView<T2>` or `ISettableMap<T2>`, as appropriate.
+In some cases, when we already have something that implements `IMapView<T>`, particularly where `T` is a complex type, it may be convenient to simply define "translation" functions that translate between `IMapView<T>`, and `IMapView<bool>` or whatever type you need to feed to an algorithm.  This is the purpose of `TranslationMap<T1, T2>` and `SettableTranslationMap<T1, T2>` -- they allow you to define methods that perform translation from `IMapView<T1>` to `IMapView<T2>`, and then simply pass in as a constructor parameter an `IMapView<T1>` or `ISettableMapView<T1>` instance.  The translation functions are used automatically to implement the required `IMapView<T2>` or `ISettableMap<T2>`, as appropriate.  We can also override an overload of `TranslateGet`/`TranslateSet` that take the position of the item being translated as well, if the positional context is necessary.
 
 ### Code Example
 In this example, we will implement a "map" as an `ArrayMap<bool>` instance.  We will then use a custom `TranslationMap<bool, double>` implementation to translate to a map of doubles that [Semse Maps](https://github.com/Chris3606/GoRogue/wiki/Sense-Mapping), for instance, could understand.  Although we only use `TranslationMap` here, `SettableTranslationMap` would function in the exact same way, except that it would also require the implementation of a `TranslateSet` function that goes from `T2` to `T1`.
@@ -204,6 +204,8 @@ In this example, we will implement a "map" as an `ArrayMap<bool>` instance.  We 
             : base(baseMap) { }
 
         // Return 0.0 for true values, 1.0 for false values.
+        // Here we do not need the position of the value being translated to perform the translation.
+        // If we did, we could override double TranslationGet(Coord position, bool value) instead.
         protected override double TranslateGet(bool value) => value ? 0.0 : 1.0;
     }
 
