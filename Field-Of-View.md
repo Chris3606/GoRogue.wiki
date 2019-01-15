@@ -72,7 +72,7 @@ fov.Calculate(start);
 // We can also specify the source as x/y value, rather than a Coord:
 // fov.Calculate(start.X, start.Y);
 
-// See documentation of Stringifying FOV for details.  In this output, '+' means a valueis in FOV,
+// See documentation of Stringifying FOV for details.  In this output, '+' means a value is in FOV,
 // and '-' means it is outside.  Notice how the walls on the visible edges are considered in FOV -- as
 // per standard, walls in FOV are considered "lit"
 System.Console.WriteLine(fov.ToString()); 
@@ -95,14 +95,14 @@ fov.Calculate(start, 3);
 // We can also specify the source as x/y value, rather than a Coord:
 // fov.Calculate(start.X, start.Y, 3);
 
-// See documentation of Stringifying FOV for details.  In this output, '+' means a valueis in FOV,
+// See documentation of Stringifying FOV for details.  In this output, '+' means a value is in FOV,
 // and '-' means it is outside.  Notice how the walls on the visible edges are considered in FOV -- as
 // per standard, walls in FOV are considered "lit"
 System.Console.WriteLine(fov.ToString()); 
 ```
 
 ## Specifying a Shape
-Finally, we may also specify a [Radius](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes) instance to `Calculate` to specify the shape of the resulting FOV (provided it is unobstructed.  Since [Radius and Distance are implicitly convertable to each other](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes#implicit-conversions), we can also specify a [Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance) instance that determines the radius shape:
+Finally, we may also specify a [Radius](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes) instance to `Calculate` to specify the shape of the resulting FOV (provided it is unobstructed).  Since [Radius and Distance are implicitly convertable to each other](https://github.com/Chris3606/GoRogue/wiki/Radius-Shapes#implicit-conversions), we can also specify a [Distance](https://github.com/Chris3606/GoRogue/wiki/Measuring-Distance) instance that determines the radius shape:
 
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
