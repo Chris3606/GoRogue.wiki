@@ -33,7 +33,7 @@ using GoRogue.MapViews;
 ```
 
 # FOV vs SenseMap
-The FOV class is designed to implement a single-source, more or less roguelike-standard FOV algorithm in a simplistic way.  GoRogue does offer support for light/multiple FOV sources, however -- see the [Sense Mapping](https://github.com/Chris3606/GoRogue/wiki/Sense-Mapping) system for these use cases.
+The FOV class is designed to implement a single-source, more or less roguelike-standard FOV algorithm in a simplistic way.  GoRogue does offer support for light/multiple sensory-based sources, however -- see the [Sense Mapping](https://github.com/Chris3606/GoRogue/wiki/Sense-Mapping) system for these use cases.
 
 # Constructing an FOV Instance
 To create an `FOV` instance, you must simply give it an `IMapView<bool>` instance (see [Map View documentation](https://github.com/Chris3606/GoRogue/wiki/Map-View-System) for details). The `IMapView` should produce a value of true for locations that are transparent (do _not_ block FOV), and false for locations that _do_ block FOV.  Alternatively, for convenience you may pass it an `IMapView<double>` like the views that [Sense Mapping](https://github.com/Chris3606/GoRogue/wiki/Sense-Mapping) takes as input.
