@@ -1,4 +1,4 @@
-Several classes in GoRogue, as an aggregate, act to represent and assist with operations on a 2D grid.
+Several classes in GoRogue, as an aggregate, act to represent and assist with operations on a grid.
 # [Grid Positions](https://github.com/Chris3606/GoRogue/wiki/Grid-Positions)
 The Coord class represents a point on a 2D grid.  It provides the capability to efficiently storing and retrieving these values, as well as various operators and utility functions to assist with position-related math/operations.
 
