@@ -28,7 +28,7 @@ Code examples in this section show only code in the Main function.  The code pro
 
 ```C#
 using GoRogue;
-using GoRogue.MapGeneration.Generators;
+using GoRogue.MapGeneration;
 using GoRogue.MapViews;
 ```
 
@@ -41,7 +41,7 @@ To create an `FOV` instance, you must simply give it an `IMapView<bool>` instanc
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 
 FOV fov = new FOV(map);
 
@@ -61,7 +61,7 @@ In its most basic form, you simply pass to `Calculate` a source location.  The r
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 // Create an obstacle for FOV demonstration right next to the source
 map[4, 5] = false;
 
@@ -84,7 +84,7 @@ You may also pass to `Calculate` a radius for the resulting FOV.  Any location o
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 // Create an obstacle for FOV demonstration right next to the source
 map[4, 5] = false;
 
@@ -107,7 +107,7 @@ Finally, we may also specify a [Radius](https://github.com/Chris3606/GoRogue/wik
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 // Create an obstacle for FOV demonstration right next to the source
 map[4, 5] = false;
 
@@ -132,7 +132,7 @@ The above examples calculate FOV as 360 degree shapes.  You may, in addition to 
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 // Create an obstacle for FOV demonstration right next to the source
 map[4, 5] = false;
 
@@ -161,7 +161,7 @@ The simplest way to access the current FOV is via the `FOV.BooleanFOV` property.
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 // Create an obstacle for FOV demonstration right next to the source
 map[4, 5] = false;
 
@@ -180,7 +180,7 @@ The `FOV` class itself also implements `IMapView<double>`, in order to expose th
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 // Create an obstacle for FOV demonstration right next to the source
 map[4, 5] = false;
 
@@ -203,7 +203,7 @@ The `FOV` class also has a property `CurrentFOV`, which is a `HashSet<Coord>` co
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 // Create an obstacle for FOV demonstration right next to the source
 map[4, 5] = false;
 
@@ -222,7 +222,7 @@ GoRogue FOV also provides an easy methods to iterate over values that are _visib
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 
 FOV fov = new FOV(map);
 Coord start = Coord.Get(5, 5);
@@ -243,7 +243,7 @@ Similar to `NewlySeen`, GoRogue also provides a convenient method to get any coo
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 
 FOV fov = new FOV(map);
 Coord start = Coord.Get(5, 5);
@@ -267,7 +267,7 @@ The no-parameter version of `FOV.ToString` simply prints the FOV in a grid to th
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 
 FOV fov = new FOV(map);
 Coord start = Coord.Get(5, 5);
@@ -290,7 +290,7 @@ The `ToString` functions of `FOV` can cover many common cases, however because `
 ``` C#
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
 // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-RectangleMapGenerator.Generate(map);
+QuickGenerators.GenerateRectangleMap(map);
 
 FOV fov = new FOV(map);
 Coord start = Coord.Get(5, 5);
@@ -332,7 +332,7 @@ class Map
         {
             ArrayMap<bool> terrainMap = new ArrayMap<bool>(10, 10);
             // Sets edges to false, and all other locations to true.  See Map Generation documentation for details
-            RectangleMapGenerator.Generate(terrainMap);
+            QuickGenerators.GenerateRectangleMap(terrainMap);
 
             Map map = new Map(terrainMap);
             map.CalculateFOV(Coord.Get(5, 5), 3);
