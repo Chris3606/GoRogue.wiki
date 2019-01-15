@@ -3,7 +3,7 @@ Several classes in GoRogue, as an aggregate, act to represent and assist with op
 The Coord class represents a point on a 2D grid.  It provides the capability to efficiently storing and retrieving these values, as well as various operators and utility functions to assist with position-related math/operations.
 
 # [Dealing with Directions](https://github.com/Chris3606/GoRogue/wiki/Dealing-with-Directions)
-The Direction class provides a convenient representation of "directions" on a grid, up, down, left, right, etc.  It defines the "coordinate plane", provides operators that allow Directions to interact with Coords in convenient ways, and as well offers various utility functions that assist with direction-related math/operations.
+The Direction class provides a convenient representation of "directions" on a grid; up, down, left, right, up_right etc.  It defines the "coordinate plane", provides operators that allow Directions to interact with Coords in convenient ways, and as well offers various utility functions that assist with direction-related math/operations.
 
 # [Getting Neighbors](https://github.com/Chris3606/GoRogue/wiki/Getting-Neighbors)
 GoRogue provides convenient methods to get the neighboring grid locations of a given location, via the AdjacencyRule class.  This class also provides methods to get the Direction instances that lead to neighbors.
