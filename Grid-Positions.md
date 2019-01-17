@@ -154,7 +154,7 @@ System.Console.WriteLine(yValue); // Prints 2
 ```
 
 # Utility
-The Coord also offers a number of utility functions to assist with common point-related functions.
+The Coord class also offers a number of utility functions to assist with common point-related functions.
 
 ## Bearing of a Line
 The BearingOfLine function can retrieve the heading in degrees of a straight line drawn between the two points specified.  0 degrees is considered to be a line consistent with Direction.UP -- as such, the exact output of this function is dependent on the setting of the Direction.YIncreasesUpwards flag.  See [Direction](https://github.com/Chris3606/GoRogue/wiki/Direction) documentation for details.
