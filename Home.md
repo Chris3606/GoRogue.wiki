@@ -1,1 +1,3 @@
 Welcome to the GoRogue wiki!  The wiki provides [getting started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/) instructions, as well as overviews and demos of the various features of GoRogue.  See the Table of Contents sidebar for details on all the feature/overviews/demos available on this Wiki.
+
+NOTE: This wiki will be undergoing significant development/changes soon -- much documentation will change after the 2.0 release!
