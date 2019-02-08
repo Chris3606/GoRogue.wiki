@@ -1,4 +1,6 @@
-GoRogue is a .NET Standard library, and as such, can be used with .NET projects running on either a .NET Framework implementation (including Mono), or .NET Core.  The library is distributed as a NuGet package, so installation is exactly like that of any other NuGet package.  Instructions below outline the process for popular platforms.
+GoRogue is a .NET Standard library, and as such, can be used with any .NET projects running on a platform that supports .NET Standard 2.0.  Compatible platforms include, but are not limited to, .NET Framework 4.6.1 or higher, Mono 5.4 or higher, and .NET Core 2.0 or higher.  Additional compatibility information for .NET Standard 2.0 can be found at Microsoft's site [here](https://docs.microsoft.com/en-us/dotnet/standard/net-standard).
+
+The library is distributed as a NuGet package, so installation is exactly like that of any other NuGet package.  Instructions below outline the process for popular platforms.
 
 # Platforms
 - [Windows](#windows)
