@@ -7,11 +7,23 @@ The following are changes to the way things function that may break existing cod
 `Coord` has been changed from a reference type (C# class) to a value type (C# struct).  That produces the following breaking changes:
 1. The `Coord.Get` function no longer exists, you just use `new`, eg. `Coord c = new Coord(1, 2)`.  There are some syntactic shortcuts for this covered in the New Features section.
 2. `Coord` is no longer nullable, so if you need to assign a "None" value, you'll need to use `Coord?`, or use the new `Coord.NONE` static field, which is set to (x, y) values `(int.MinValue, int.MinValue)`.  This also means a `Coord` with those coordinates is technically indistinguishable from `NONE` to GoRogue functions.  Basically, replace `Coord c = null` with `Coord c = Coord.NONE`, or `Coord? c = null` if you absolutely need nullable types.
-3. Generally minor: If you are exposing `Coord` instances as properties (not fields), the change to value type means there is some unintended copying going on when you access that property.  Consider making the property of type `ref Coord` or `ref readonly Coord` if that copy absolutely matters.  If you're not sure about that C# feature set, generally speaking just leave it -- it's so small it really doesn't matter most of the time, though it _can_ have performance implications in that 1% of cases.
+3. Generally minor: If you are exposing `Coord` instances as properties (not fields), the change to value type means there is very likely some unintended copying going on when you access that property.  Consider making the property of type `ref Coord` or `ref readonly Coord` if that copy absolutely matters.  If you're not sure about that C# feature set, or don't know whether its necessary, generally speaking just leave it -- the type is so small it really doesn't matter most of the time, though it _can_ have performance implications in that 1% of cases.
 
 ## GameObject/Map Changes
-- No Templates
-- IGameObject
+This system has changed its structure significantly.
+1. `GameObject` and `Map` no longer take template parameters.  A GoRogue 1.0 implementation of:
+```CSharp
+class MyGameObject : GameObject<MyGameObject> { ... }
+// Stored in instance of Map<MyGameObject>
+```
+in 2.0 becomes simply:
+```CSharp
+class MyGameObject : GameObject { ... }
+// Store in instance of Map
+```
+
+This also means that all functions of `Map` that return objects from the map (`GetObjects`, etc) now return objects of base type `IGameObject` (this is functionally equivalent to `GameObject` in interface, see number 2 below).  If you need them as your derived type, each function that returns an object also provides a templated overload that automatically performs the cast, and returns the object if and only if it is castable to the type you give it.  So, if you have `foreach (var mObject in myMap.GetObjects(myPos))` in 1.0, and you are OK with `mObject` being of type `IGameObject` instead of `WhateverMyDerivedTypeIs`, it can stay as it is.  If you need access to things from the derived type, this line becomes `foreach (var mObject in myMap.GetObjects<WhateverMyDerivedTypeIs>(myPos))`.  This also has the advantage that this will work even if not _all_ the objects at `myPos` are of type `WhateverMyDerivedTypeIs`.  If that's the case, you get only the ones that can successfully cast to `WhateverMyDerivedTypeIs`.
+2. `GameObject` now has its entire interface implemented as `IGameObject`, and `Map` holds and returns `IGameObject` instances from functions.  Becuase every bit of the public interface was pulled from `GameObject` to `IGameObject`, this shouldn't break code in itself, except for explicit type declarations, eg. `foreach (GameObject myObj in myMap.GetObjects(myPos))` must now be `foreach (IGameObject myObj in myMap.GetObjects(myPos))`.  This interface change also may make it _much_, _much_ easier to implement the `GameObject`/`Map` system in an environment where your game's base `GameObject` type needs to inherit from some type other than `GameObject`.  This is covered in detail in the New Features section.
 
 ## FOV Accepts Only Boolean Inputs
 
@@ -32,6 +44,7 @@ The following are completely new features in GoRogue 2.0.0.  They may change the
 
 ## Primitive-Type Implicit Conversion to/from other Common Libraries
 
+## IGameObject Interface
 
 ## SenseSource now has Configurable Starting Intensity
 
