@@ -41,7 +41,7 @@ A number of `Rectangle functions changed names:
 ```
 Rectangle.CreateWithExtents => Rectangle.WithExtents
 Rectangle.CreateWithRadius => Rectangle.WithRadius
-Rectangle.CreateWithSize => Rectangle.WithPositionSize
+Rectangle.CreateWithSize => Rectangle.WithPositionAndSize
 Rectangle.CenterOn => Rectangle.WithCenter
 Rectangle.Move => Rectangle.WithPosition
 Rectangle.MoveX => Rectangle.WithX
