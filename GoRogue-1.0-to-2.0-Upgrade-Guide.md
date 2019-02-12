@@ -195,7 +195,7 @@ In GoRogue 1.0, sense maps had all sources starting at a value of 1.0 at their o
 
 In GoRogue 2.0, you can think of this functionality as exactly the same, except the maximum "intensity" of 1.0 can now be an arbitrary value.  `SenseSource` instances now have an `Intensity` property, which defaults to 1.0 if unspecified, that notes the starting intensity.  The resistance maps, then, can have any positive double value for a given square.
 
-In the case of sources that use `RIPPLE` and variations, the resistance value is, like before, subtracted from the source value as it spreads.  So,  a source with an `Intensity` of 2.5 can potentially go through two cells where the resistance is 1.0 (although its intensity would be significantly reduced), but a third cell with that resistance would block it.
+In the case of sources that use `RIPPLE` and variations, the resistance value is, like before, subtracted from the source value as it spreads.  So,  a source with an `Intensity` of 2.5 can potentially go through two cells where the resistance is 1.0 (although its intensity, and thus its spreading distance in that direction, would be significantly reduced), but a third cell with that resistance would block it.
 
 In the case of sources using `SHADOW`, any cell with a resistance value greater than or equal to the source's starting intensity will block the source, and any value less than the sources starting intensity will not block it.
 
