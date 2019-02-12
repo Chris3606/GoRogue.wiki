@@ -191,7 +191,7 @@ ArrayMap<bool> otherMap = new ArrayMap<bool>(otherArray, 10);
 ```
 
 ## Addition of ArrayMap2D
-`ArrayMap` was sufficient for those cases where you needed an array-like structure in GoRogue 1.0.  In GoRogue 2.0, however, `ArrayMap` implicitly converts to a 1D array.  This is useful for cases where you want to interact with code that expects 1D arrays, however it may also be useful to do have implicit conversions to 2D arrays.  Unfortunately, it is not possible to have `ArrayMap` convert to both 1D array and 2D array, and still guarantee that changes made to the array also show up in the `ArrayMap`.  Thus, for cases where you need to interact with 2D arrays, `ArrayMap2D` has been added.  It is identical to `ArrayMap`, except that it implicitly converts to _2D_ arrays, and the overload of its constructor that takes an array takes a _2D_ array:
+`ArrayMap` was sufficient for those cases where you needed an array-like structure in GoRogue 1.0.  In GoRogue 2.0, however, `ArrayMap` implicitly converts to a 1D array.  This is useful for cases where you want to interact with code that expects 1D arrays, however it may also be useful to have the capability for implicit conversions to 2D arrays.  Unfortunately, it is not possible to have `ArrayMap` convert to both 1D array and 2D array, and still guarantee that changes made to the resulting arrays also show up in the `ArrayMap`.  Thus, for cases where you need to interact with 2D arrays, `ArrayMap2D` has been added.  It is identical to `ArrayMap`, except that it implicitly converts to _2D_ arrays, and the overload of its constructor that takes an array takes a _2D_ array:
 
 ```CSharp
 ArrayMap2D<bool> map = new ArrayMap2D<bool>(10, 10);
@@ -204,4 +204,22 @@ bool[,] otherArray = new bool[10, 10];
 ArrayMap2D<bool> otherMap = new ArrayMap2D<bool>(otherArray);
 ```
 
+There is no difference between `ArrayMap` and `ArrayMap2D`, other than the underlying data structure used and thus the types it implicitly converts to.  Thus, if you aren't interacting with code that expects any sort of actual array, feel free to just use `ArrayMap`.
+
 ## Addition of UnboundedViewport
+In GoRogue 1.0, there was the `Viewport` class, which is an `IMapView` implementation that exposed a section of the underlying map view.  The area of the map exposed was automatically bounded to the edges of the underlying map, so that no part of the exposed rectangle could ever be "off the map".
+
+This is useful in many situations, however in other cases the bounding behavior is undesireable, and you would rather it just return a default value for any position out of range of the underlying map.  This is precisely what `UnboundedViewport` does:
+
+```CSharp
+ArrayMap<bool> map = new ArrayMap<bool>(100, 100);
+map[0, 0] = true;
+// False will be returned for any value accessed that's outside the actual map.
+// If this value isn't specified, it defaults to default(T)
+UnboundedViewport<bool> viewport = new UnboundedViewport(map, (-4, -4, 10, 10), false);
+
+// Accesses (-4, -4) of the underlying map, which doesn't exist, so we get false
+Console.WriteLine(map[0, 0]);
+// Accesses 0, 0 of the underlying map, so we get true
+Console.WriteLine(map[4, 4]);
+```
