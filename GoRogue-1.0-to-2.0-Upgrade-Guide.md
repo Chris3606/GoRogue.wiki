@@ -247,4 +247,4 @@ Console.WriteLine(viewport[0, 0]);
 Console.WriteLine(viewport[4, 4]);
 ```
 
-This might be useful, for instance, if you are creating a system wherein you have one `FOV` instance per monster, and want to minimize the amount of memory used for each instance.  You would simply hand each `FOV` instance an `UnboundedViewport<bool>` where the area is restricted to a fov-radius sized-area around the player.  If you did this with `Viewport`, the `FOV`s wouldn't follow their respective monsters to the edge of the map.
+This might be useful, for instance, if you are creating a system wherein you have one `FOV` instance per monster, and want to minimize the amount of memory used for each instance.  You would simply hand each `FOV` instance an `UnboundedViewport<bool>` where the area is restricted to a fov-radius sized-area around the corresponding monster.  If you did this with `Viewport`, the `FOV`s wouldn't follow their respective monsters to the edge of the map.
