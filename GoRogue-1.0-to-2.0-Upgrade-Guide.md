@@ -27,18 +27,36 @@ This also means that all functions of `Map` that return objects from the map (`G
 2. `GameObject` now has its entire interface implemented as `IGameObject`, and `Map` holds and returns `IGameObject` instances from functions.  Because every bit of the public interface was pulled from `GameObject` to `IGameObject`, this shouldn't break code in itself, except for explicit type declarations, eg. `foreach (GameObject myObj in myMap.GetObjects(myPos))` must now be `foreach (IGameObject myObj in myMap.GetObjects(myPos))`.  This interface change also may make it _much_, _much_ easier to implement the `GameObject`/`Map` system in an environment where your game's base `GameObject` type needs to inherit from some type other than `GameObject`.  This is covered in detail in the New Features section.
 
 ## FOV Accepts Only Boolean Inputs
-Previously, `FOV` constructors accepted either `IMapView<bool>`, where `true` indicated a tile was see-through and `false` indicated a sight-blocking tile, or an `IMapView<double>` where the definitions of values were the same as a resistance map for `SenseMap`.  In 2.0, `FOV` accepts only `IMapView<bool>`.  Because the `SenseMap`'s definition of a resistance map changed (see below section on `SenseMap`), it no longer makes sense to provide this interpretation in `FOV`, and in most cases was excessive anyway.  If you absolutely must use GoRogue 1.0-style double values for the input data, you can hand `FOV` a `LambdaTranslationMap` that performs the translation:
+Previously, `FOV` constructors accepted either `IMapView<bool>`, where `true` indicated a tile was see-through and `false` indicated a sight-blocking tile, or an `IMapView<double>` where the definitions of values were the same as a resistance map for `SenseMap`.  In 2.0, `FOV` accepts only `IMapView<bool>`.  Because the `SenseMap`'s definition of a resistance map has been expanded (see new New Features section for details), it no longer makes sense to provide this interpretation in `FOV`, and in most cases was excessive anyway.  If you absolutely must use GoRogue 1.0-style double values for the input data, you can hand `FOV` a `LambdaTranslationMap` that performs the translation:
 ```CSharp
 // This is something you could hand FOV before, but now can't
 var oldResistanceMap = new ArrayMap<double>(10, 10);
 
 var fovMap = new LambdaTranslationMap<double, bool>(oldResistanceMap, d => d < 1.0 : true : false);
-var fov = new FOV(fovMap, /*whatever else*/);
+var fov = new FOV(fovMap);
 ```
 
-## SenseMap Resistance Map is now Values of Arbitrary Scale
-
 ## Rectangle Creation/Modification Functions Refactored
+A number of `Rectangle functions changed names:
+```
+Rectangle.CreateWithExtents => Rectangle.WithExtents
+Rectangle.CreateWithRadius => Rectangle.WithRadius
+Rectangle.CreateWithSize => Rectangle.WithPositionSize
+Rectangle.CenterOn => Rectangle.WithCenter
+Rectangle.Move => Rectangle.WithPosition
+Rectangle.MoveX => Rectangle.WithX
+Rectangle.MoveY => Rectangle.WithY
+Rectangle.SetHeight => Rectangle.WithHeight
+Rectangle.SetMaxExtent => Rectangle.WithMaxExtent
+Rectangle.SetMaxExtentX => Rectangle.WithMaxX
+Rectangle.SetMaxExtentY = Rectangle.WithMaxY
+Rectangle.SetMinExtent => Rectangle.WithMinExtent
+Rectangle.SetMaxExtentX => Rectangle.WithMinX
+Rectangle.SetMaxExtentY = Rectangle.WithMinY
+Rectangle.SetSize => Rectangle.WithSize
+Rectangle.SetWidth => Rectangle.WithWidth
+Rectangle.MoveIn => Rectangle.Translate
+```
 
 ## BasicRoomsGenerator Returns Rectangles Representing Interior of Rooms
 
@@ -55,7 +73,8 @@ The following are completely new features in GoRogue 2.0.0.  They may change the
 
 ## IGameObject Interface
 
-## SenseSource now has Configurable Starting Intensity
+## SenseSource now has Configurable Starting Intensity and Resistance Map values can be Arbitrary Positive Doubles
+In 1.0, GoRogue sense maps had all sources starting at a value of 1.0 at their source.  The resistance map values also varied between `0.0` and `1.0`.  In the case of sources using `RIPPLE` and variations, values between 0.0 and 1.0 mattered -- it indicated "partial" resistance to the source spreading.  When using `SHADOW` sources, TO BE CONTINUED!!!
 
 ## ArrayMap Implicit Conversion to 1D Array
 
