@@ -239,7 +239,7 @@ ArrayMap<bool> map = new ArrayMap<bool>(100, 100);
 map[0, 0] = true;
 // False will be returned for any value accessed that's outside the actual map.
 // If this value isn't specified, it defaults to default(T)
-UnboundedViewport<bool> viewport = new UnboundedViewport<bool>(map, (-4, -4, 10, 10), false);
+UnboundedViewport<bool> viewport = new UnboundedViewport<bool>(map, new Rectangle(-4, -4, 10, 10), false);
 
 // Accesses (-4, -4) of the underlying map, which doesn't exist, so we get false
 Console.WriteLine(viewport[0, 0]);
