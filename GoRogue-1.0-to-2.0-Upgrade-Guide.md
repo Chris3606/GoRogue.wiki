@@ -2,7 +2,25 @@ This wiki page is intended to be a useful resource for those familiar with the l
 
 # Table of Contents
 <!--ts-->
-
+* [Table of Contents](#table-of-contents)
+* [Breaking Changes](#breaking-changes)
+    * [Coord is a Value Type](#coord-is-a-value-type)
+    * [GameObject/Map Changes](#gameobjectmap-changes)
+    * [FOV Accepts Only Boolean Inputs](#fov-accepts-only-boolean-inputs)
+    * [Rectangle Creation/Modification Functions Refactored](#rectangle-creationmodification-functions-refactored)
+    * [BasicRoomsGenerator Returns Rectangles Representing Interior of Rooms](#basicroomsgenerator-returns-rectangles-representing-interior-of-rooms)
+    * [IMapView Now Requires Implementation of 1D Indexer](#imapview-now-requires-implementation-of-1d-indexer)
+* [New Features](#new-features)
+    * [Coord Syntactic Sugar](#coord-syntactic-sugar)
+    * [Rectangle Syntactic Sugar](#rectangle-syntactic-sugar)
+    * [Primitive-Type Implicit Conversion to/from other Common Libraries](#primitive-type-implicit-conversion-tofrom-other-common-libraries)
+        * [A Code Example](#a-code-example)
+    * [IMapView and ISettableMapView Implementations and 1D Indexers](#imapview-and-isettablemapview-implementations-and-1d-indexers)
+    * [IGameObject Interface](#igameobject-interface)
+    * [SenseSource now has Configurable (Arbitrary) Starting Intensity Resistance Map Values](#sensesource-now-has-configurable-arbitrary-starting-intensity-resistance-map-values)
+    * [ArrayMap Implicit Conversion to 1D Array](#arraymap-implicit-conversion-to-1d-array)
+    * [Addition of ArrayMap2D](#addition-of-arraymap2d)
+    * [Addition of UnboundedViewport](#addition-of-unboundedviewport)
 <!--te-->
 
 # Breaking Changes

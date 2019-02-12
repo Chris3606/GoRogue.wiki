@@ -2,6 +2,8 @@ GoRogue provides `SpatialMap` and `MultiSpatialMap` as convenient data structure
 
 # Table of Contents
 <!--ts-->
+* [Table of Contents](#table-of-contents)
+* [Background](#background)
 <!--te-->
 
 # Background
