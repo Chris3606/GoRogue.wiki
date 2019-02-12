@@ -1,4 +1,4 @@
-This wiki page is intended to be a useful resource for those familiar with the last GoRogue 1.8.2, looking to upgrade to 2.0.
+This wiki page is intended to be a useful resource for those that are familiar with GoRogue 1.8.2 (the last 1.x release), and are looking to upgrade to 2.0.
 
 # Table of Contents
 <!--ts-->
