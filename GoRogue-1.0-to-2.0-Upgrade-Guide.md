@@ -177,7 +177,31 @@ In the case of sources that use `RIPPLE` and variations, the resistance value is
 In the case of sources using `SHADOW`, any cell with a resistance value greater than or equal to the source's starting intensity will block the source, and any value less than the sources starting intensity will not block it.
 
 ## ArrayMap Implicit Conversion to 1D Array
+In order to increase ease of use with libraries using traditional data structures, GoRogue's `ArrayMap` is implictly convertible to a 1-dimensional array.  The values are not copied into an array when this is done -- any modification of the array will also modify the `ArrayMap`.  If you already have a 1D array, because the width is needed to convert it to an array map, it will not implicitly convert.  However, there is a constructor of `ArrayMap` that takes a 1D array.
+
+```CSharp
+ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
+bool[] array = map;
+
+// Assuming we have a function Process(bool[] array1D, int width)
+Process(map, map.Width);
+
+bool[] otherArray = new bool[10*10];
+ArrayMap<bool> otherMap = new ArrayMap<bool>(otherArray, 10);
+```
 
 ## Addition of ArrayMap2D
+`ArrayMap` was sufficient for those cases where you needed an array-like structure in GoRogue 1.0.  In GoRogue 2.0, however, `ArrayMap` implicitly converts to a 1D array.  This is useful for cases where you want to interact with code that expects 1D arrays, however it may also be useful to do have implicit conversions to 2D arrays.  Unfortunately, it is not possible to have `ArrayMap` convert to both 1D array and 2D array, and still guarantee that changes made to the array also show up in the `ArrayMap`.  Thus, for cases where you need to interact with 2D arrays, `ArrayMap2D` has been added.  It is identical to `ArrayMap`, except that it implicitly converts to _2D_ arrays, and the overload of its constructor that takes an array takes a _2D_ array:
+
+```CSharp
+ArrayMap2D<bool> map = new ArrayMap2D<bool>(10, 10);
+bool[,] array = map;
+
+// Assuming we have a function Process(bool[,] array)
+Process(map);
+
+bool[,] otherArray = new bool[10, 10];
+ArrayMap2D<bool> otherMap = new ArrayMap2D<bool>(otherArray);
+```
 
 ## Addition of UnboundedViewport
