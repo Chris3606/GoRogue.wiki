@@ -140,7 +140,7 @@ Console.WriteLine("Printing X: " + x);
 ## Primitive-Type Implicit Conversion to/from other Common Libraries
 GoRogue now allows its primitive types to be implicitly converted to and from equivalent types from (some) other libraries.  Currently, GoRogue `Coord`/`Rectangle` are implicitly convertible to and from both MonoGame's equivalent types, and equivalent types from the `System.Drawing` namespace.  Long story short, if you have a function or variable, either in your own code or in some other library that you're using, that takes MonoGame's `Point`, `System.Drawing.Point`, or `System.Drawing.Size`, feel free to pass it a GoRogue `Coord` and it will just work (and vice versa!).  The same goes for `GoRogue.Rectangle` and MonoGame's `Rectangle`, or System.Drawing's `Rectangle`.
 
-In the case of `System.Drawing`, you can also pass `GoRogue.Coord` as `System.Drawing.PointF`, but NOT the other way around (since the floating point values would be truncated).  The same goes for `GoRogue.Rectangle` and `System.Drawing.RectangleF`.
+In the case of `System.Drawing`, you can also pass `GoRogue.Coord` to a function or variable taking `System.Drawing.PointF`, but NOT the other way around (since the floating point values would be truncated).  The same goes for `GoRogue.Rectangle` and `System.Drawing.RectangleF`.
 
 Even in the case of the `MonoGame` conversions, GoRogue 2.0 DOES NOT depend on MonoGame in any way.  The conversions simply work if any appropriate `MonoGame` assembly is present, and affect nothing if no such assembly is present in a project.
 
