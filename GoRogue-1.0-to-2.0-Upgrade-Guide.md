@@ -133,10 +133,22 @@ Process(new GoRogue.Coord(1, 2));
 myEntity.Position = new GoRogue.Coord(3, 5);
 
 ArrayMap<bool> map = new ArrayMap(10, 10);
-map[new Microsoft.Xna.Point(1, 3)] = true; // This indexer takes Coord, we can give it point no problem
+map[new Microsoft.Xna.Point(1, 3)] = true; // This indexer takes Coord, but we can give it Point
 ```
 
 ## IMapView and ISettableMapView Implementations and 1D Indexers
+All `IMapView` and `ISettableMapView` implementations now have 1D-array style indexers, in addition to the 2d ones present previously.  This actually requires the addition of this indexer in custom implementations, see the appropriate portion of the Breaking Changes section.  However, this also means that all built in implementations also have these indexers:
+```CSharp
+ArrayMap<bool> boolMap = new ArrayMap<bool>(10, 10);
+int index = Coord.ToIndex(2, 3, boolMap.Width); // 1D index for position (2, 3)
+Console.WriteLine(boolMap[index]);
+
+// This indexer is present in all IMapViews and ISettableMapViews, not just ArrayMap
+LambdaTranslationMap<bool, int> intMap = new LambdaTranslationMap(boolMap, b => b ? 1 : 0);
+Console.WriteLine(intMap[index]);
+```
+
+Built-in objects implementing `IMapView`/`ISettableMapView` include `FOV`, `SenseMap`, and everything in the `GoRogue.IMapViews` namespace.
 
 ## IGameObject Interface
 
