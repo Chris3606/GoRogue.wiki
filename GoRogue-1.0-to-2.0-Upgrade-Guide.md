@@ -171,7 +171,7 @@ LambdaTranslationMap<bool, int> intMap = new LambdaTranslationMap(boolMap, b => 
 Console.WriteLine(intMap[index]);
 ```
 
-Built-in objects implementing `IMapView`/`ISettableMapView` include `FOV`, `SenseMap`, and everything in the `GoRogue.IMapViews` namespace.
+Built-in objects implementing `IMapView`/`ISettableMapView` include `FOV`, `SenseMap`, and everything in the `GoRogue.MapViews` namespace.
 
 ## IGameObject Interface
 The `Map` class now holds objects of type `IGameObject`, rather than `GameObject`, while `GameObject` implements `IGameObject`.  This, along with the lack of the template parameters to `Map` and `GameObject`, creates breaking changes -- see the appropriate portion of the Breaking Changes section for details.  However, while it doesn't force you to change an existing structure where you inherit from `GameObject`, this feature can make it much easier to integrate with object structures that make inheriting from `GameObject` difficult.
