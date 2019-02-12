@@ -24,9 +24,17 @@ class MyGameObject : GameObject { ... }
 
 This also means that all functions of `Map` that return objects from the map (`GetObjects`, etc) now return objects of base type `IGameObject` (this is functionally equivalent to `GameObject` in interface, see number 2 below).  If you need them as your derived type, each function that returns an object also provides a templated overload that automatically performs the cast, and returns the object if and only if it is castable to the type you give it.  So, if you have `foreach (var mObject in myMap.GetObjects(myPos))` in 1.0, and you are OK with `mObject` being of type `IGameObject` instead of `WhateverMyDerivedTypeIs`, it can stay as it is.  If you need access to things from the derived type, this line becomes `foreach (var mObject in myMap.GetObjects<WhateverMyDerivedTypeIs>(myPos))`.  This also has the advantage that this will work even if not _all_ the objects at `myPos` are of type `WhateverMyDerivedTypeIs`.  If that's the case, you get only the ones that can successfully cast to `WhateverMyDerivedTypeIs`.
 
-2. `GameObject` now has its entire interface implemented as `IGameObject`, and `Map` holds and returns `IGameObject` instances from functions.  Becuase every bit of the public interface was pulled from `GameObject` to `IGameObject`, this shouldn't break code in itself, except for explicit type declarations, eg. `foreach (GameObject myObj in myMap.GetObjects(myPos))` must now be `foreach (IGameObject myObj in myMap.GetObjects(myPos))`.  This interface change also may make it _much_, _much_ easier to implement the `GameObject`/`Map` system in an environment where your game's base `GameObject` type needs to inherit from some type other than `GameObject`.  This is covered in detail in the New Features section.
+2. `GameObject` now has its entire interface implemented as `IGameObject`, and `Map` holds and returns `IGameObject` instances from functions.  Because every bit of the public interface was pulled from `GameObject` to `IGameObject`, this shouldn't break code in itself, except for explicit type declarations, eg. `foreach (GameObject myObj in myMap.GetObjects(myPos))` must now be `foreach (IGameObject myObj in myMap.GetObjects(myPos))`.  This interface change also may make it _much_, _much_ easier to implement the `GameObject`/`Map` system in an environment where your game's base `GameObject` type needs to inherit from some type other than `GameObject`.  This is covered in detail in the New Features section.
 
 ## FOV Accepts Only Boolean Inputs
+Previously, `FOV` constructors accepted either `IMapView<bool>`, where `true` indicated a tile was see-through and `false indicated a sight-blocking tile, or an `IMapView<double>` where the definitions of values were the same as a resistance map for `SenseMap`.  In 2.0, `FOV` accepts only `IMapView<bool>`.  Because the `SenseMap`'s definition of a resistance map changed (see below section on `SenseMap`), it no longer makes sense to provide this interpretation in `FOV`, and in most cases was excessive anyway.  If you absolutely must use GoRogue 1.0-style double values for the input data, you can hand `FOV` a `LambdaTranslationMap` that performs the translation:
+```CSharp
+// This is something you could hand FOV before, but now can't
+var oldResistanceMap = new ArrayMap<double>(10, 10);
+
+var fovMap = new LambdaTranslationMap<double, bool>(oldResistanceMap, d => d < 1.0 : true : false);
+var fov = new FOV(fovMap, /*whatever else*/);
+```
 
 ## SenseMap Resistance Map is now Values of Arbitrary Scale
 
