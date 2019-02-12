@@ -209,7 +209,7 @@ bool[] array = map;
 // Assuming we have a function Process(bool[] array1D, int width)
 Process(map, map.Width);
 
-bool[] otherArray = new bool[10*10];
+bool[] otherArray = new bool[10*15];
 ArrayMap<bool> otherMap = new ArrayMap<bool>(otherArray, 10);
 ```
 
