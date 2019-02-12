@@ -160,7 +160,7 @@ map[new Microsoft.Xna.Point(1, 3)] = true; // This indexer takes Coord, but we c
 ```
 
 ## IMapView and ISettableMapView Implementations and 1D Indexers
-All `IMapView` and `ISettableMapView` implementations now have 1D-array style indexers, in addition to the 2d ones present previously.  This actually requires the addition of this indexer in custom implementations; see the appropriate portion of the Breaking Changes section.  However, this also means that all built in implementations also have these indexers:
+All `IMapView` and `ISettableMapView` implementations now have 1D-array style indexers, in addition to the 2d ones present previously.  This actually requires the addition of this indexer in custom implementations; see the appropriate portion of the Breaking Changes section for details.  However, this also means that all built in implementations also have these indexers:
 ```CSharp
 ArrayMap<bool> boolMap = new ArrayMap<bool>(10, 10);
 int index = Coord.ToIndex(2, 3, boolMap.Width); // 1D index for position (2, 3)
@@ -174,7 +174,7 @@ Console.WriteLine(intMap[index]);
 Built-in objects implementing `IMapView`/`ISettableMapView` include `FOV`, `SenseMap`, and everything in the `GoRogue.MapViews` namespace.
 
 ## IGameObject Interface
-The `Map` class now holds objects of type `IGameObject`, rather than `GameObject`, while `GameObject` implements `IGameObject`.  This, along with the lack of the template parameters to `Map` and `GameObject`, creates breaking changes -- see the appropriate portion of the Breaking Changes section for details.  However, while it doesn't force you to change an existing structure where you inherit from `GameObject`, this feature can make it much easier to integrate with object structures that make inheriting from `GameObject` difficult.
+The `Map` class now holds objects of type `IGameObject`, rather than `GameObject`, while `GameObject` implements `IGameObject`.  This, along with the lack of the template parameters to `Map` and `GameObject`, creates breaking changes; see the appropriate portion of the Breaking Changes section for details.  However, while it doesn't force you to change an existing structure where you inherit from `GameObject`, this feature can make it much easier to integrate with object structures that make inheriting from `GameObject` difficult.
 
 Consider a case where you want to create a base map object type for your game, but you cannot or do not want to inherit from `GameObject`.  This could occur, for instance, because you need to inherit from some other class, because C# does not allow multiple inheritance.  SadConsole's `Entity` class, for instance, is a good example of this, or any other class you may want to create or use from an existing structure.  In this case, in GoRogue 1.0, to use the GameObject/Map system, you would have needed to have either `GameObject` or the other class that you wanted to inherit from be a "component" of your base object, but then you need to have a way to get back to the "parent" object from the component, and your architecture can get unnecessarily complicated.
 
