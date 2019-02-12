@@ -17,7 +17,7 @@ This wiki page is intended to be a useful resource for those that are familiar w
         * [A Code Example](#a-code-example)
     * [IMapView and ISettableMapView Implementations and 1D Indexers](#imapview-and-isettablemapview-implementations-and-1d-indexers)
     * [IGameObject Interface](#igameobject-interface)
-    * [SenseSource now has Configurable (Arbitrary) Starting Intensity Resistance Map Values](#sensesource-now-has-configurable-arbitrary-starting-intensity-resistance-map-values)
+    * [SenseSource now has Configurable (Arbitrary) Starting Intensity and Resistance Map Values](#sensesource-now-has-configurable-arbitrary-starting-intensity-and-resistance-map-values)
     * [ArrayMap Implicit Conversion to 1D Array](#arraymap-implicit-conversion-to-1d-array)
     * [Addition of ArrayMap2D](#addition-of-arraymap2d)
     * [Addition of UnboundedViewport](#addition-of-unboundedviewport)
@@ -190,7 +190,7 @@ class MyBaseObject : ClassINeedToInheritFrom, IGameObject
 }
 ```
 
-## SenseSource now has Configurable (Arbitrary) Starting Intensity Resistance Map Values
+## SenseSource now has Configurable (Arbitrary) Starting Intensity and Resistance Map Values
 In GoRogue 1.0, sense maps had all sources starting at a value of 1.0 at their origin.  The resistance map values also varied between `0.0` and `1.0`.  In the case of sources using `RIPPLE` and variations, values between 0.0 and 1.0 mattered -- it indicated "partial" resistance to the source spreading.  When using `SHADOW` sources, any value less than 1.0 didn't block, and a value of 1.0 did block (since shadowcasting must use on-off blocking).
 
 In GoRogue 2.0, you can think of this functionality as exactly the same, except the maximum "intensity" of 1.0 can now be an arbitrary value.  Sources now have an `Intensity` property, which defaults to 1.0 if unspecified, that notes the starting intensity.  The resistance maps, then, can have any positive double value for a given square.
