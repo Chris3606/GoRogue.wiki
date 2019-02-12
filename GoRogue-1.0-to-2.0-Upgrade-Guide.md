@@ -95,7 +95,7 @@ Console.WriteLine("Printing X: " + x);
 ## Rectangle Syntactic Sugar
 Similarly to `Coord`, `Rectangle` also now offers implicit conversions from tuple to `Rectangle` and back, and a deconstructor.
 
-We can omit the `new Rectangle` part of creating a rectangle when the type is obvious
+1. We can omit the `new Rectangle` part of creating a rectangle when the type is obvious
 ```CSharp
 Rectangle rect = (1, 2, 5, 10); // Rectangle with pos (1, 2), width/height of 5/10
 // Assuming we have a function Process(Rectangle rect) we can call
@@ -106,7 +106,7 @@ Process((1, 2, 10, 15));
 // These will be added in later releases.
 ```
 
-We can also deconstruct into local variables, as we can with `Coord`:
+2. We can also deconstruct into local variables, as we can with `Coord`:
 ```CSharp
 // Assuming myMap as a property BoundingBox of type Rectangle
 var (x, y, width, height) = myMap.BoundingBox;
@@ -115,6 +115,26 @@ Console.WriteLine("Printing X: " + x);
 ```
 
 ## Primitive-Type Implicit Conversion to/from other Common Libraries
+GoRogue now allows its primitive types to be implicitly converted to and from equivalent types from (some) other libraries.  Currently, GoRogue `Coord`/`Rectangle` are implicitly convertible to and from both MonoGame's equivalent types, and equivalent types from the `System.Drawing` namespace.  Long story short, if you have a function or variable that takes MonoGame's `Point`, `System.Drawing.Point`, or `System.Drawing.Size`, feel free to pass it a GoRogue `Coord` and it will just work (and vice versa!).  The same goes for `GoRogue.Rectangle` and MonoGame's `Rectangle`, or System.Drawing's `Rectangle`.
+
+In the case of System.Drawing, you can also pass `GoRogue.Coord` as `System.Drawing.PointF`, but NOT the other way around (since the floating point values would be truncated).  The same goes for `GoRogue.Rectangle` and `System.Drawing.RectangleF`.
+
+Even in the case of the `MonoGame` conversions, GoRogue 2.0 DOES NOT depend on MonoGame in any way.  The conversions simply work if any appropriate `MonoGame` assembly is present, and affect nothing if no such assembly is present in a project.
+
+### A Code Example
+If using GoRogue in a MonoGame project, we can convert implicitly to/from MonoGame Point/Rectangle:
+```CSharp
+Microsoft.Xna.Point p = new Point(1, 2);
+p = new GoRogue.Coord(1, 5); // This works fine.
+// Assuming we have a function Process(Microsoft.Xna.Point p) we can call
+Process(new GoRogue.Coord(1, 2));
+
+// Assuming myEntity has a Position property of type Microsoft.Xna.Point.
+myEntity.Position = new GoRogue.Coord(3, 5);
+
+ArrayMap<bool> map = new ArrayMap(10, 10);
+map[new Microsoft.Xna.Point(1, 3)] = true; // This indexer takes Coord, we can give it point no problem
+```
 
 ## IMapView and ISettableMapView Implementations and 1D Indexers
 
