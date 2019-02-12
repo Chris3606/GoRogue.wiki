@@ -160,7 +160,7 @@ map[new Microsoft.Xna.Point(1, 3)] = true; // This indexer takes Coord, but we c
 ```
 
 ## IMapView and ISettableMapView Implementations and 1D Indexers
-All `IMapView` and `ISettableMapView` implementations now have 1D-array style indexers, in addition to the 2d ones present previously.  This actually requires the addition of this indexer in custom implementations, see the appropriate portion of the Breaking Changes section.  However, this also means that all built in implementations also have these indexers:
+All `IMapView` and `ISettableMapView` implementations now have 1D-array style indexers, in addition to the 2d ones present previously.  This actually requires the addition of this indexer in custom implementations; see the appropriate portion of the Breaking Changes section.  However, this also means that all built in implementations also have these indexers:
 ```CSharp
 ArrayMap<bool> boolMap = new ArrayMap<bool>(10, 10);
 int index = Coord.ToIndex(2, 3, boolMap.Width); // 1D index for position (2, 3)
