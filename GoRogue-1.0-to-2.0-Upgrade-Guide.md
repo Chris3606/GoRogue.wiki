@@ -200,7 +200,7 @@ In the case of sources that use `RIPPLE` and variations, the resistance value is
 In the case of sources using `SHADOW`, any cell with a resistance value greater than or equal to the source's starting intensity will block the source, and any value less than the sources starting intensity will not block it.
 
 ## ArrayMap Implicit Conversion to 1D Array
-In order to increase ease of use with libraries using traditional data structures, GoRogue's `ArrayMap` is implictly convertible to a 1-dimensional array.  The values are not copied into an array when this is done -- any modification of the array will also modify the `ArrayMap`.  If you already have a 1D array, because the width is needed to convert it to an array map, it will not implicitly convert.  However, there is a constructor of `ArrayMap` that takes a 1D array.
+In order to increase ease of use with libraries that use traditional data structures, GoRogue's `ArrayMap` is implictly convertible to a 1-dimensional array.  The values are not copied into an array when this is done -- any modification of the array will also modify the `ArrayMap`.  If you already have a 1D array, because the width is needed to convert it to an array map, it will not implicitly convert.  However, there is a constructor of `ArrayMap` that takes a 1D array.
 
 ```CSharp
 ArrayMap<bool> map = new ArrayMap<bool>(10, 10);
