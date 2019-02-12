@@ -151,6 +151,21 @@ Console.WriteLine(intMap[index]);
 Built-in objects implementing `IMapView`/`ISettableMapView` include `FOV`, `SenseMap`, and everything in the `GoRogue.IMapViews` namespace.
 
 ## IGameObject Interface
+The `Map` class now holds objects of type `IGameObject`, rather than `GameObject`, while `GameObject` implements `IGameObject`.  This, along with the lack of the template parameters to `Map` and `GameObject`, creates breaking changes -- see the appropriate portion of the Breaking Changes section for details.  However, this also makes it much easier to integrate with existing object structures.
+
+Consider a case where you want to create a base map object type for your game, but you cannot or do not want to inherit from `GameObject`.  This could occur, for instance, because you need to inherit from some other class, because C# does not allow multiple inheritance.  SadConsole's `Entity` class, for instance, is a good example of this, or any other class you may want to create or use from an existing structure.  In this case, in GoRogue 1.0, to use the GameObject/Map system, you would have needed to have either `GameObject` or the other class that you wanted to inherit from be a "component" of your base object, but then you need to have a way to get back to the "parent" object from the component, and your architecture can get unnecessarily complicated.
+
+In GoRogue 2.0, we can simply implement `IGameObject` instead, which allows you to inherit from whatever other _class_ you need to.  Then, to avoid providing your own implementations of `IGameObject` functions, you can simply implement `IGameObject` via a (private) backing field of type `GameObject` -- something most IDEs can do for you automatically:
+
+```CSharp
+class MyBaseObject : ClassINeedToInheritFrom, IGameObject
+{
+    private GameObject _backingField;
+
+    /* Implements IGameObject by forwarding the function calls to the appropriate function in _backingField.
+     * Many IDEs can do this automatically. */
+}
+```
 
 ## SenseSource now has Configurable Starting Intensity and Resistance Map values can be Arbitrary Positive Doubles
 In 1.0, GoRogue sense maps had all sources starting at a value of 1.0 at their source.  The resistance map values also varied between `0.0` and `1.0`.  In the case of sources using `RIPPLE` and variations, values between 0.0 and 1.0 mattered -- it indicated "partial" resistance to the source spreading.  When using `SHADOW` sources, TO BE CONTINUED!!!
