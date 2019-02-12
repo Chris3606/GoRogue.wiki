@@ -20,6 +20,8 @@ The following are changes to the way things function that may break existing cod
 ## IMapView Now Requires Implementation of 1D Indexer
 
 # New Features
+The following are completely new features in GoRogue 2.0.0.  They may change the preferred way of doing things, but in and of themselves will not break existing code using GoRogue 1.8.2.
+
 ## Coord Syntactic Sugar
 
 ## Rectangle Syntactic Sugar
