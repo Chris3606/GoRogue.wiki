@@ -84,7 +84,7 @@ Coord c = (1, 2);
 Process((5, 6));
 ```
 
-2. `Coord`'s also offer a deconstructor now, which can simplify code that intends to use a `Coord`'s x/y values as local parameters
+2. `Coord`'s also offer a deconstructor now, which can simplify code that intends to use a `Coord`'s x/y values as local parameters:
 ```CSharp
 // Assuming myEntity has a Position field that is of type Coord
 var (x, y) = myEntity.Position;
@@ -155,15 +155,15 @@ The `Map` class now holds objects of type `IGameObject`, rather than `GameObject
 
 Consider a case where you want to create a base map object type for your game, but you cannot or do not want to inherit from `GameObject`.  This could occur, for instance, because you need to inherit from some other class, because C# does not allow multiple inheritance.  SadConsole's `Entity` class, for instance, is a good example of this, or any other class you may want to create or use from an existing structure.  In this case, in GoRogue 1.0, to use the GameObject/Map system, you would have needed to have either `GameObject` or the other class that you wanted to inherit from be a "component" of your base object, but then you need to have a way to get back to the "parent" object from the component, and your architecture can get unnecessarily complicated.
 
-In GoRogue 2.0, we can simply implement `IGameObject` instead, which allows you to inherit from whatever other _class_ you need to.  Then, to avoid providing your own implementations of `IGameObject` functions, you can simply implement `IGameObject` via a (private) backing field of type `GameObject` -- something most IDEs can do for you automatically:
+In GoRogue 2.0, we can simply implement `IGameObject` instead, which allows you to inherit from whatever other _class_ you need to.  Then, to avoid providing your own implementations of `IGameObject` functions, you can simply implement `IGameObject` by forwarding its functions/properties to those of a (private) backing field of type `GameObject` -- something most IDEs can do for you automatically:
 
 ```CSharp
 class MyBaseObject : ClassINeedToInheritFrom, IGameObject
 {
     private GameObject _backingField;
 
-    /* Implements IGameObject by forwarding the function calls to the appropriate function in _backingField.
-     * Many IDEs can do this automatically. */
+    /* Implements IGameObject by forwarding the function calls to the corresponding function in _backingField.
+     * Many IDEs can generate these automatically. */
 }
 ```
 
