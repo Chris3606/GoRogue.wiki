@@ -37,7 +37,7 @@ var fov = new FOV(fovMap);
 ```
 
 ## Rectangle Creation/Modification Functions Refactored
-A number of `Rectangle functions changed names:
+A number of `Rectangle` functions changed names:
 ```
 Rectangle.CreateWithExtents => Rectangle.WithExtents
 Rectangle.CreateWithRadius => Rectangle.WithRadius
@@ -59,8 +59,18 @@ Rectangle.MoveIn => Rectangle.Translate
 ```
 
 ## BasicRoomsGenerator Returns Rectangles Representing Interior of Rooms
+This one is straightforward -- `BasicRoomsGenerator` and `QuickGenerators.GenerateRandomRoomsMap` used to return an `IEnumerable<Rectangle>` where the `Rectangle` instances represented the rooms created, including their walls all around the outside.  The `Rectangle` instances returned now represent only the floor area of each room.  This means it now matches the convention used by `RoomsGenerator`, for maximum compatibility.  For code accessing these return values, if you need the room including walls, simply expand the rectangle by one on each side -- there's a built in function for that.  For example: `var roomIncludingWalls = returnedRect.Expand(1, 1);`.
 
 ## IMapView Now Requires Implementation of 1D Indexer
+This is also straightforward -- `IMapView` and `ISettableMapView` now require the implementation of a `this` indexer that takes a 1D array index and returns the value.  Thus, you will need to add such a function to any custom `IMapView` or `ISettableMapView` implementation you have. 
+ Because GoRogue offers functions to convert 2D to 1D array indexes, this should be straightforward:
+```CSharp
+class MyMapView : IMapView<bool> {
+    /* Existing functions from implementation using GoRogue 1.0 here */
+    public bool this[int array1DIndex] => this[Coord.ToCoord(array1DIndex, Width)];
+}
+```
+Unfortunately, since default interface implementations do not exist in C# until C# 8.0, and extension methods cannot be indexers, this cannot be provided automatically.  However, this does mean that all built in objects implementing `IMapView` (`FOV`, `SenseMap`, along with everything in the `GoRogue.MapViews` namespace) now possess this indexer, and can thus be accessed like both 1D arrays and 2D arrays.
 
 # New Features
 The following are completely new features in GoRogue 2.0.0.  They may change the preferred way of doing things, but in and of themselves will not break existing code using GoRogue 1.8.2.
@@ -70,6 +80,8 @@ The following are completely new features in GoRogue 2.0.0.  They may change the
 ## Rectangle Syntactic Sugar
 
 ## Primitive-Type Implicit Conversion to/from other Common Libraries
+
+## IMapView and ISettableMapView Implementations and 1D Indexers
 
 ## IGameObject Interface
 
