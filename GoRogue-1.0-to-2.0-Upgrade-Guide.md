@@ -118,14 +118,14 @@ Console.WriteLine("Printing X: " + x);
 ## Rectangle Syntactic Sugar
 Similarly to `Coord`, `Rectangle` also now offers implicit conversions from tuple to `Rectangle` and back, and a deconstructor.
 
-1. We can omit the `new Rectangle` part of creating a rectangle when the type is obvious
+1. We can omit the `new Rectangle` part of creating a rectangle when the type is obvious:
 ```CSharp
 Rectangle rect = (1, 2, 5, 10); // Rectangle with pos (1, 2), width/height of 5/10
 // Assuming we have a function Process(Rectangle rect) we can call
 Process((1, 2, 10, 15));
 
 // Currently we can't do Rectangle rect = (minExtent, maxExtent), nor
-// Rectangle rect = (center, horizontalRadius, verticalRadius.
+// Rectangle rect = (center, horizontalRadius, verticalRadius).
 // These will be added in later releases.
 ```
 
