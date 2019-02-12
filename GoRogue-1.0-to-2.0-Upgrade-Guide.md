@@ -1,4 +1,9 @@
-This wiki page is intended to be a useful resource for those familiar with the last GoRogue 1.8.2, looking to upgrad to 2.0
+This wiki page is intended to be a useful resource for those familiar with the last GoRogue 1.8.2, looking to upgrade to 2.0.
+
+# Table of Contents
+<!--ts-->
+
+<!--te-->
 
 # Breaking Changes
 The following are changes to the way things function that may break existing code.  Completely new features, unless they pertain to the discussion, are not covered in this section.
