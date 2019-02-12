@@ -73,11 +73,46 @@ class MyMapView : IMapView<bool> {
 Unfortunately, since default interface implementations do not exist in C# until C# 8.0, and extension methods cannot be indexers, this cannot be provided automatically.  However, this does mean that all built in objects implementing `IMapView` (`FOV`, `SenseMap`, along with everything in the `GoRogue.MapViews` namespace) now possess this indexer, and can thus be accessed like both 1D arrays and 2D arrays.
 
 # New Features
-The following are completely new features in GoRogue 2.0.0.  They may change the preferred way of doing things, but in and of themselves will not break existing code using GoRogue 1.8.2.
+The following are completely new features in GoRogue 2.0.0.  They may change the preferred way of doing things, but in and of themselves will not break existing code that uses GoRogue 1.8.2 (the last 1.x release).
 
 ## Coord Syntactic Sugar
+Since `Coord` is a value type now, GoRogue now provides a bunch of syntactic sugar to make them easier to deal with:
+1. `Coords` are implicitly convertible to value-tuples of two ints, and tuples are implicitly convertible to `Coord` instances.  So, when the type is obvious, say because of an explicit type declaration or a function definition, we can omit `new Coord` part of creating one:
+```CSharp
+Coord c = (1, 2);
+// Assuming I have a function Process(Coord position) that I can call
+Process((5, 6));
+```
+
+2. `Coord`'s also offer a deconstructor now, which can simplify code that intends to use a `Coord`'s x/y values as local parameters
+```CSharp
+// Assuming myEntity has a Position field that is of type Coord
+var (x, y) = myEntity.Position;
+// Do processing on x and y as local variables.  Example is printing to keep it succinct
+Console.WriteLine("Printing X: " + x); 
+```
 
 ## Rectangle Syntactic Sugar
+Similarly to `Coord`, `Rectangle` also now offers implicit conversions from tuple to `Rectangle` and back, and a deconstructor.
+
+We can omit the `new Rectangle` part of creating a rectangle when the type is obvious
+```CSharp
+Rectangle rect = (1, 2, 5, 10); // Rectangle with pos (1, 2), width/height of 5/10
+// Assuming we have a function Process(Rectangle rect) we can call
+Process((1, 2, 10, 15));
+
+// Currently we can't do Rectangle rect = (minExtent, maxExtent), nor
+// Rectangle rect = (center, horizontalRadius, verticalRadius.
+// These will be added in later releases.
+```
+
+We can also deconstruct into local variables, as we can with `Coord`:
+```CSharp
+// Assuming myMap as a property BoundingBox of type Rectangle
+var (x, y, width, height) = myMap.BoundingBox;
+// Do processing on x, y, width, and height as local variables.  Example is printing to keep it succinct
+Console.WriteLine("Printing X: " + x); 
+```
 
 ## Primitive-Type Implicit Conversion to/from other Common Libraries
 
