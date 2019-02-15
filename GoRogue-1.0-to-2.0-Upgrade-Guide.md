@@ -190,6 +190,41 @@ class MyBaseObject : ClassINeedToInheritFrom, IGameObject
 }
 ```
 
+## Map Creation Method
+In GoRogue 1.0, Map provided two different constructors for map creation -- one that simply took width/height (along with the other optional parameters), and one that took `ISettableMapView<GameObject>`.  These constructors still exist in GoRogue 2.0, although the parameter of the latter has changed to `ISettableMapView<IGameObject>`.  That much said, the fact that the constructor must take `ISettableMapView<IGameObject>`, rather than `ISettableMapView<T>` where `T` is any type that _implements_ `IGameObject`, can be limiting and difficult to work around.  GoRogue 2.0's implicit conversion of `ArrayMap<T>` to `T[]` helps a little, because this type of polymorphism _is_ allowed with arrays, however this still has issues, and obviously this implict conversion only applies if you are using `ArrayMap`.
+
+Thus, to solve this issue, in GoRogue 2.0 a method is provided that takes `ISettableMapView<T>`, where `T` can be any type that implements `IGameObject`. This can be very useful for integrating with an inheritance tree, or other code that requires that your map objects inherit from a given class:
+
+```CSharp
+class BaseClass
+{
+    public int BaseInt;
+    public BaseClass(int baseInt) { BaseInt = baseInt; }
+}
+
+class DerivedClass : BaseClass, IGameObject
+{
+    public int DerivedInt;
+    public DerivedClass(int baseInt, int derivedInt) : base(baseInt) { DerivedInt = derivedInt; }
+}
+
+class Program
+{
+    public static void Main(string[] args)
+    {
+        ArrayMap<DerivedClass> terrain = new ArrayMap<DerivedClass>(10, 10);
+        // We can't pass terrain to anything accepting `ISettableMapView<IGameObject>`, so we can't do
+        // Map map = new Map(terrain).  But, since DerivedClass implements `IGameObject`, we can use 
+        // the static CreateMap function:
+        Map map = Map.CreateMap(terrain);
+    }
+}
+```
+
+This function is implemented in such a way that the `Map` returned gets the _actual_ data you gave it.  The data isn't first copied into a separate array.  in the example above, this means that if, after you create the `Map`, you assign some value in `terrain` a new value, eg. `terrain[1, 2] = new Tile(1, 2);`, that change is automatically reflected in the `Terrain` property of the `Map`, and vice versa.
+
+TODO: Detail InvalidCastException if you set a value via `SetTerrain` that's not of type `DerivedClass`, and issues with `ObjectAdded` not being called if that cannot be fixed.
+
 ## SenseSource now has Configurable (Arbitrary) Starting Intensity and Resistance Map Values
 In GoRogue 1.0, sense maps had all sources starting at a value of 1.0 at their origin.  The resistance map values also varied between `0.0` and `1.0`.  In the case of sources using `RIPPLE` and variations, values between 0.0 and 1.0 mattered -- it indicated "partial" resistance to the source spreading.  When using `SHADOW` sources, any value less than 1.0 didn't block, and a value of 1.0 did block (since shadowcasting must use on-off blocking).
 
