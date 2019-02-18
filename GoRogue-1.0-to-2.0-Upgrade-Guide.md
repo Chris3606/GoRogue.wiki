@@ -192,6 +192,25 @@ class MyBaseObject : ClassINeedToInheritFrom, IGameObject
 }
 ```
 
+## Component System
+GoRogue 2.0 now offers an extremely flexible, type-safe system that allows you to efficiently attach components to your objects.  It offers functions for attaching and removing components, retrieving components, and checking whether a given object has one or more components.  `GameObject` implements this system, however the components system itself can be easily interfaced and used with any object.
+
+The bulk of the code relevant to the component system is in the `GameFramework.ComponentContainer` class.  This class is a container for components, and contains all the functions for adding, removing, querying, and retrieving components.  To implement the component system in your own structure, you may simply give your object a public field of type `ComponentContainer`, and access that field whenever you do anything related to components.  However, if you wish to avoid having to access that field each time, the entire public interface of `ComponentContainer` is contained within the `IHasComponents` interface.  Thus, you may have your object implement `IHasComponents` via a private backing field of type `ComponentContainer`, exactly as you would do with `IGameObject` and `GameObject in the `IGameObject`.  These "forwarding functions" can be generated automatically by many IDEs, and in this way, your object has the component-related functions as direct members, so you don't have to access them through a field every time you want to use them.
+
+```CSharp
+class MyObject : IHasComponents
+{
+    private ComponentContainer _backingField;
+
+    public MyObject() { _backingField = new ComponentContainer(); }
+    
+     /* Implements IHasComponents by forwarding the function calls to the corresponding function in _backingField.
+     * Many IDEs can generate these automatically. */
+}
+```
+
+The API documentation for `ComponentContainer` is relatively complete, and most of the functions are self-explanatory.  The system is extremely robust, as it requires no base class for components, and is capable of dealing with components with inheritance hierarchies and components that implement interfaces effectively.  For example, suppose you have a class `A`, class `B`, and interface `IZ`, where `B` inherits from `A`, and `A` implements `IZ`.  After you add a component of type `B` to an object `myObj`, then `myObj.GetComponent<A>()`, `myObj.GetComponent<B>()`, and `myObj.GetComponent<IZ>()` all return the instance of `B` that you added.  The same applies to the has component functions -- in the previous example, `myObj.HasComponent(typeof(A))`, `myObj.HasComponents(typeof(A), typeof(B))`, and `myObj.HasComponent<IZ>()` also return true.
+
 ## Map Creation Method
 In GoRogue 1.0, Map provided two different constructors for map creation -- one that simply took width/height (along with the other optional parameters), and one that took `ISettableMapView<GameObject>`.  These constructors still exist in GoRogue 2.0, although the parameter of the latter has changed to `ISettableMapView<IGameObject>`.  That much said, the fact that the constructor must take `ISettableMapView<IGameObject>`, rather than `ISettableMapView<T>` where `T` is any type that _implements_ `IGameObject`, can be limiting and difficult to work around.  GoRogue 2.0's implicit conversion of `ArrayMap<T>` to `T[]` helps a little, because this type of polymorphism _is_ allowed with arrays, however this still has issues, and obviously this implict conversion only applies if you are using `ArrayMap`.
 
