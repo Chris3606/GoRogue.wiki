@@ -209,7 +209,13 @@ class MyObject : IHasComponents
 }
 ```
 
-The API documentation for `ComponentContainer` is relatively complete, and most of the functions are self-explanatory.  The system is extremely robust, as it requires no base class for components, and is capable of dealing with components with inheritance hierarchies and components that implement interfaces effectively.  For example, suppose you have a class `A`, class `B`, and interface `IZ`, where `B` inherits from `A`, and `A` implements `IZ`.  After you add a component of type `B` to an object `myObj`, then `myObj.GetComponent<A>()`, `myObj.GetComponent<B>()`, and `myObj.GetComponent<IZ>()` all return the instance of `B` that you added.  The same applies to the has component functions -- in the previous example, `myObj.HasComponent(typeof(A))`, `myObj.HasComponents(typeof(A), typeof(B))`, and `myObj.HasComponent<IZ>()` also return true.
+The API documentation for `ComponentContainer` is relatively complete, and most of the functions are self-explanatory.  The system is extremely robust, as it requires no base class for components, and is capable of dealing with components with inheritance hierarchies and components that implement interfaces effectively.  For example, suppose you have the following class structure:
+```CSharp
+interface IZ {}
+class A : IZ {}
+class B : A {}
+```
+After you add a component of type `B` to an object `myObj`, then `myObj.GetComponent<A>()`, `myObj.GetComponent<B>()`, and `myObj.GetComponent<IZ>()` all return the instance of `B` that you added.  The same applies to the has component functions -- in the previous example, `myObj.HasComponent(typeof(A))`, `myObj.HasComponents(typeof(A), typeof(B))`, and `myObj.HasComponent<IZ>()` also return true.
 
 ## Map Creation Method
 In GoRogue 1.0, Map provided two different constructors for map creation -- one that simply took width/height (along with the other optional parameters), and one that took `ISettableMapView<GameObject>`.  These constructors still exist in GoRogue 2.0, although the parameter of the latter has changed to `ISettableMapView<IGameObject>`.  That much said, the fact that the constructor must take `ISettableMapView<IGameObject>`, rather than `ISettableMapView<T>` where `T` is any type that _implements_ `IGameObject`, can be limiting and difficult to work around.  GoRogue 2.0's implicit conversion of `ArrayMap<T>` to `T[]` helps a little, because this type of polymorphism _is_ allowed with arrays, however this still has issues, and obviously this implict conversion only applies if you are using `ArrayMap`.
