@@ -17,6 +17,8 @@ This wiki page is intended to be a useful resource for those that are familiar w
         * [A Code Example](#a-code-example)
     * [IMapView and ISettableMapView Implementations and 1D Indexers](#imapview-and-isettablemapview-implementations-and-1d-indexers)
     * [IGameObject Interface](#igameobject-interface)
+    * [Component System](#component-system)
+    * [Map Creation Method](#map-creation-method)
     * [SenseSource now has Configurable (Arbitrary) Starting Intensity and Resistance Map Values](#sensesource-now-has-configurable-arbitrary-starting-intensity-and-resistance-map-values)
     * [ArrayMap Implicit Conversion to 1D Array](#arraymap-implicit-conversion-to-1d-array)
     * [Addition of ArrayMap2D](#addition-of-arraymap2d)
