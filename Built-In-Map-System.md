@@ -1,1 +1,9 @@
-TODO: Document!
+# Overview
+There are two basic categories to GoRogue features -- core features, and game framework features.  The majority of the library, falls under the _core_ category.  This category is composed of the root `GoRogue` namespace and basically all sub-namespaces except `GoRogue.GameFramework`.  These _core_ features are designed to provide generic data structures and algorithm implementations that may assist you in creating your game.  These features, by design, work without asserting much of anything about what your game is or how it works, or what your code architecture looks like.  While some data structures, like `ISpatialMap` implementations, can be used to hold data related to a map or game, they purposefully avoid relying concrete data structures for maps, objects on maps, or even game data.  This ensures that these features can be used in the widest possible array of use cases, without the library needing to "specify" what your game architecture must be.
+
+The second, much newer, category of features, is the game framework category.  These features are all contained within the `GoRogue.GameFramework` namespace.  Unlike the core features, their purpose is to combine GoRogue core features into a coherent, concrete structure that can be used as a framework for your game, and build upon those features to create functionality that may apply to many use cases.  This includes providing a `GameObject` class that can be used to represent your world objects, a `Map` class that can be used to store those `GameObjects`, and a way to easily add components to your `GameObjects`.
+
+While this game framework set of features, by design, is not as situation-agnostic as the core features, it is still designed to be versatile, and can provide at least a beneficial starting setup, if not more, for many situations.  Furthermore, even in cases where the feature set need not apply, the code can still serve as an example of what some GoRogue data structures do, and how they can be set up to interact.
+
+# The Map Concept
+The `Map` class, at its core, pro {TO BE CONTINUED}
