@@ -31,7 +31,7 @@ The `Map` class, at its core, is simply a collection of `IGameObject` instances 
 
 More specifically, it is a collection of "layers" of `IGameObject` instances.  As stated above, each `IGameObject` resides on an integer "layer", which allows you to categories `IGameObjects` in ways like `Monster`, `Item`, `Terrain`, etc.  Each map has at least two layers -- a "terrain" layer, which consists of the integer layer 0, and one or more "entity" layers.  The terrain layer has some restrictions that are typically natural for terrain, namely that `IGameObjects` representing terrain cannot move, and must obviously reside on layer 0.  The number of entity (non-terrain) layers is customizable, and these layers do not have those restrictions.
 
-While terrain and entity layers can be treated separately, since both types of layers hold `IGameObject` instances, there are a number of functions provided by `Map` that consider the two equivalent.  For example, `GetObjects(Coord)` returns all objects at a given position, whether they be entities or terrain.
+While terrain layer and entity layer(s) can be treated separately, since both types of layers hold `IGameObject` instances, there are a number of functions provided by `Map` that consider the two equivalent.  For example, `GetObjects(Coord)` returns all objects at a given position, whether they be entities or terrain.
 
 # A Starting Example
 Let's see some code!  The simplest way to use the built-in `Map` system is to simply create `GameObject` instances, and add them to a map:
