@@ -1,3 +1,7 @@
+# Table of Contents
+<!--ts-->
+<!--te-->
+
 # Overview
 There are two basic categories to GoRogue features -- core features, and game framework features.  The majority of the library, falls under the _core_ category.  This category is composed of the root `GoRogue` namespace and basically all sub-namespaces except `GoRogue.GameFramework`.  These _core_ features are designed to provide generic data structures and algorithm implementations that may assist you in creating your game.  These features, by design, work without asserting much of anything about what your game is or how it works, or what your code architecture looks like.  While some data structures, like `ISpatialMap` implementations, can be used to hold data related to a map or game, they purposefully avoid relying concrete data structures for maps, objects on maps, or even game data.  This ensures that these features can be used in the widest possible array of use cases, without the library needing to "specify" what your game architecture must be.
 
