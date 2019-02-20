@@ -1,5 +1,17 @@
 # Table of Contents
 <!--ts-->
+* [Table of Contents](#table-of-contents)
+* [Overview](#overview)
+* [The GameObject Concept](#the-gameobject-concept)
+* [The Map Concept](#the-map-concept)
+* [A Starting Example](#a-starting-example)
+    * [Collision Detection](#collision-detection)
+    * [FOV and Tile Exploration](#fov-and-tile-exploration)
+    * [Basic A* Pathfinding](#basic-a-pathfinding)
+    * [Functions to Interact with Objects in the Map](#functions-to-interact-with-objects-in-the-map)
+    * [GameObject Components](#gameobject-components)
+* [Using Inheritance](#using-inheritance)
+* [Implementing IGameObject](#implementing-igameobject)
 <!--te-->
 
 # Overview
