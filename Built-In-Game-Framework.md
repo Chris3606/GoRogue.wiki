@@ -111,7 +111,7 @@ bool exploredFalse = map.Explored[40, 50]; // But, positions out of FOV were not
 ```
 
 ## Basic A* Pathfinding
-We even have basic A* pathfinding set up for us, based on the walkability values you pass in.  Pathfinding, by default, treats anything with `isWalkable` set to `false` as an obstacle to avoid, and determines whether or not to allow diagonal movement (and the cost therein) from the `Distance` calculation you passed in when you made the map.  If want to define some of this differently, you can assign a new `AStar` instance to the `Map.AStar` property.
+You even have basic A* pathfinding set up for you, based on the walkability values you pass in.  Pathfinding, by default, treats anything with `isWalkable` set to `false` as an obstacle to avoid, and determines whether or not to allow diagonal movement (and the cost therein) from the `Distance` calculation you passed in when you made the map.  If want to define some of this differently, you can assign a new `AStar` instance to the `Map.AStar` property.
 
 ``` CSharp
 var shortestPath = AStar.ShortestPath(player.Position, (5, 5));
