@@ -44,8 +44,8 @@ Let's see some code!  The simplest way to use the built-in `Map` system is to si
 static class TerrainFactory
 {
     // Note also that both objects have the parentObject flag set to null.  This is because they have no parent,
-    // as we are not inheriting from GameObject, nor are we using a GameObject as a backing field.  If these
-    // things were true, the parameter would be "this" instead.
+    // as we are not inheriting from GameObject, nor are we using a GameObject as a backing field.  If either
+    // of these things were true, the parameter would be "this" instead.
     public GameObject Wall(Coord position)
         => new GameObject(position, layer: 0, parentObject: null, isStatic: true, isWalkable: false, isTransparent: false)
 
