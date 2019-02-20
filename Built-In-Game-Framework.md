@@ -239,7 +239,7 @@ class Terrain : Cell, IGameObject
     /* Rest of forwarding functions would go here */
 }
 
-/* Entity from the SadConsole example would be implemented similarly */
+/* MyEntity from the above SadConsole example would be implemented similarly */
 ```
 
 The GoRogue `GameObject` class is specifically designed to support its use as a backing field like this, and to overcome the limitations you might traditionally encounter when doing so.  For example, in the above code, if you subscribe to the moved event, generally, you would want the `sender` parameter to reference the `Terrain` instance, not `_backingField`.  However, if `GameObject` was implemented traditionally, you might find the opposite -- that the `sender` in fact refers to the backing field.  These type of issues can cause difficult-to-find bugs, and as such `GameObject` has been written to ensure that these types of issues do not occur -- the `sender` parameter of the `Moved` event, for instance, will indeed refer to the `Terrain` instance in the above example.  This even applies to the component-parent interface -- if you attach a component implementing `IGameObjectComponent` to your `Terrain` class, the `Parent` field will accurately point to the `Terrain` instance as well.
