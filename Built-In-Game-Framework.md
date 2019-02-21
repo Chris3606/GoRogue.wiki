@@ -214,7 +214,7 @@ class MyTerrain : Cell { }
 class MyEntity : Entity { }
 ```
 
-Inheriting from `GoRogue.GameObject` in this situation would propose a problem, as C# will not allow you to inherit from both `Cell` and `GameObject`.  You could create a public field of type `GameObject` in `Terrain` and `Entity`, however this gets extremely complicated because, since then GoRogue only knows about the field, not the object itself, it can become challenging to access the data you want.
+Inheriting from `GoRogue.GameObject` in this situation would propose a problem, as C# will not allow you to inherit from two different base classes.  You could create a public field of type `GameObject` in `Terrain` and `Entity`, however this gets extremely complicated because, since then GoRogue only knows about the field, not the object itself, it can become challenging to access the data you want.
 
 ## The Solution
 To handle this case, GoRogue provides the `IGameObject` interface.  `IGameObject` is just an interface which includes the entirety of the public interface of the `GameObject` class.  The implementation of these functions is non-trivial, and it is the intent that you _never_ implement these manually.  Instead, you can implement this interface on your objects by using a private, backing field of type `GameObject`.  For each method/property required by `IGameObject`, you simply forward the call to the appropriate method/property in the `GameObject` backing field.  Many IDEs, including Visual Studio, can generate these forwarding functions for you automatically.
@@ -228,7 +228,7 @@ class Terrain : Cell, IGameObject
     {
         // Of note here is that the parentObject parameter is set to "this".  Because we are using a backing field,
         // we need to set the parentObject to the actual IGameObject that is added to the map, which is "this"
-        _backingField = new GameObject(position, layer: 0, parentObject: this, isStatic: true, isWalkable: isWalkable, isTransparent: isTransparent;
+        _backingField = new GameObject(position, layer: 0, parentObject: this, isStatic: true, isWalkable: isWalkable, isTransparent: isTransparent);
     }
 
     // These are some examples of forwarding functions.  Many IDEs can generate these for you automatically
