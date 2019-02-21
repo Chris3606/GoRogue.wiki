@@ -11,7 +11,10 @@
     * [Functions to Interact with Objects in the Map](#functions-to-interact-with-objects-in-the-map)
     * [GameObject Components](#gameobject-components)
 * [Using Inheritance](#using-inheritance)
+    * [Helpful Map Methods](#helpful-map-methods)
 * [Implementing IGameObject](#implementing-igameobject)
+    * [A Problematic Use Case](#a-problematic-use-case)
+    * [The Solution](#the-solution)
 <!--te-->
 
 # Overview
