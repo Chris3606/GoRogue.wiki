@@ -19,6 +19,7 @@ This wiki page is intended to be a useful resource for those that are familiar w
     * [IGameObject Interface](#igameobject-interface)
     * [Component System](#component-system)
         * [Overview](#overview)
+        * [Implementation in GameObject](#implementation-in-gameobject)
     * [Map Creation Method](#map-creation-method)
     * [SenseSource now has Configurable (Arbitrary) Starting Intensity and Resistance Map Values](#sensesource-now-has-configurable-arbitrary-starting-intensity-and-resistance-map-values)
     * [ArrayMap Implicit Conversion to 1D Array](#arraymap-implicit-conversion-to-1d-array)
@@ -229,12 +230,10 @@ class B : A {}
 ```
 After you add a component of type `B` to an object `myObj`, then `myObj.GetComponent<A>()`, `myObj.GetComponent<B>()`, and `myObj.GetComponent<IZ>()` all return the instance of `B` that you added.  The same applies to the `HasComponent(s)` functions -- in the case of the previous example, `myObj.HasComponent(typeof(A))`, `myObj.HasComponents(typeof(A), typeof(B))`, and `myObj.HasComponent<IZ>()` also return true.
 
-<!--
-### Implementation in `GameObject` (Coming soon to a 2.0 release near you!)
+### Implementation in `GameObject`
 The component system is already baked into a setup based on `IGameObject`/`GameObject`, as both `IGameObject` and `GameObject` both implement `IHasComponent`.  Therefore, if you either inherit from `GameObject`, or use a private backing field of type `GameObject` to implement `IGameObject` on your own objects, your object will have the functions from `ComponentContainer` directly as class members (`AddComponent`, `RemoveComponent`, etc), just as if you had inherited from `ComponentContainer` directly.
 
 Although these functions, like the ones that `ComponentContainer` possesses, will accept an object of any type as a component, you may optionally implement `IGameObjectComponent` on your component classes.  This interface contains a single field, `Parent`.  This field should not be assigned to manually.  Instead, when you call the `GameObject.AddComponent` or `GameObject.RemoveComponent(s)` functions, and pass them an object that implements `IGameObjectComponent`, this `Parent` field is updated automatically to point to the object it was added as a component to.  This applies even if you are using `GameObject` as a backing field to implement `IGameObject` on your own objects -- the `Parent` field will point to your object, not the backing field.  This can be useful if you need a component to know what it is attached to.
--->
 
 ## Map Creation Method
 In GoRogue 1.0, Map provided two different constructors for map creation -- one that simply took width/height (along with the other optional parameters), and one that took `ISettableMapView<GameObject>`.  These constructors still exist in GoRogue 2.0, although the parameter of the latter has changed to `ISettableMapView<IGameObject>`.  That much said, the fact that the constructor must take `ISettableMapView<IGameObject>`, rather than `ISettableMapView<T>` where `T` is any type that _implements_ `IGameObject`, can be limiting and difficult to work around.  GoRogue 2.0's implicit conversion of `ArrayMap<T>` to `T[]` helps a little, because this type of polymorphism _is_ allowed with arrays, however this still has issues, and obviously this implict conversion only applies if you are using `ArrayMap`.
