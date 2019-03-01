@@ -1,5 +1,5 @@
 # Overview
-Welcome to the GoRogue wiki!  This wiki is designed to provide some [getting started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/) instructions, as well as overviews and examples that should help you get started with GoRogue.  While the wiki examples are not comprehensive overviews of all functions of every feature (the API docs can be helpful in this regard), the pages are generally meant to provide you with a basic understanding of the feature they cover, and some examples that will help you get started.  The Table of Contents sidebar shows all the pages available on this Wiki.
+Welcome to the GoRogue wiki!  This wiki is designed to provide some [getting started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/) instructions, as well as overviews and examples that should help you get started with GoRogue.  While the wiki examples are not comprehensive overviews of all functions of every feature (the API docs can be helpful in this regard), the pages are generally meant to provide you with a basic understanding of the feature they cover, and some examples that will help you get started using the library.  The Table of Contents sidebar shows all the pages available on this Wiki.
 
 # Other Documentation
 In addition to this wiki, GoRogue has a few other forms of documentation.
