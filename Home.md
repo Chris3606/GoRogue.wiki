@@ -1,3 +1,6 @@
+# WARNING: Deprecated
+The articles on this wiki are outdated with respect to the 2.x version of GoRogue, and are in the process of being moved to the [new documentation website](https://chris3606.github.io/GoRogue/index.html).  The articles on the wiki are only present for the sake of preservation in the meantime and will be removed once this is complete.
+
 # Overview
 Welcome to the GoRogue wiki!  This wiki is designed to provide some [getting started](https://github.com/Chris3606/GoRogue/wiki/Getting-Started/) instructions, as well as overviews and examples that should help you get started with GoRogue.  While the wiki examples are not comprehensive overviews of all functions of every feature (the API docs can be helpful in this regard), the pages are generally meant to provide you with a basic understanding of the feature they cover, and some examples that will help you get started using the library.  The Table of Contents sidebar shows all the pages available on this Wiki.
 
